@@ -70,12 +70,14 @@ async function resolveGithub(src: SourceEntry & { acquisition: { method: 'github
   const page = await fetchRetry(src.sourcePage);
   const commit = (await (await fetchRetry(`https://api.github.com/repos/${repo}/commits/${ref}`)).json()) as { sha?: string };
   if (!commit.sha) throw new Error(`Cannot resolve ${repo}@${ref}`);
-  const license = await (await fetchRetry(`https://raw.githubusercontent.com/${repo}/${commit.sha}/LICENSE.txt`)).text();
-  const lic = /Creative Commons Zero|CC0/.test(license);
+  const base = `https://raw.githubusercontent.com/${repo}/${commit.sha}`;
+  const licRes = await fetchRetry(`${base}/LICENSE.txt`);
+  const licText = licRes.ok ? await licRes.text() : await (await fetchRetry(`${base}/LICENSE`)).text();
+  const lic = /Creative Commons Zero|CC0/i.test(licText);
   return {
     pageStatus: page.status,
     licenseVerified: lic,
-    licenseNote: `LICENSE.txt @ ${commit.sha.slice(0, 10)}: ${lic ? 'CC0' : 'NOT CC0 - review'}`,
+    licenseNote: `LICENSE @ ${commit.sha.slice(0, 10)}: ${lic ? 'CC0' : 'NOT CC0 - review'}`,
     // Pinned to the exact commit for reproducibility.
     files: [{ name: `${src.id}-${commit.sha.slice(0, 10)}.zip`, url: `https://codeload.github.com/${repo}/zip/${commit.sha}` }],
   };

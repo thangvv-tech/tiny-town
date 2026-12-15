@@ -7,6 +7,7 @@
   "bodyTints": ["#ffffff", "#ffffff", "#fff1e0", "#f0f4ff", "#ffe8ec", "#eefbea", "#fff8d6"],
   "guardBodyTint": "#7d8db8",
   "headTint": "#ffffff",
-  "mesh": { "body": "body-mesh", "head": "head-mesh", "headBone": "head", "faceSocket": { "y": 0.105, "z": 0.19 } },
+  "mesh": { "body": "body-mesh", "head": "head-mesh", "headBone": "head", "faceSocket": { "y": 0.06, "z": 0.09 }, "accessoryScale": 0.5 },
+  "accessoryTint": "#1a1a1a",
   "animations": { "idle": "idle", "authoredClips": true }
 }

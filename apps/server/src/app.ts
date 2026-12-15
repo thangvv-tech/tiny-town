@@ -1,6 +1,9 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
-import { LiveEvent } from '@scene-kit/asset-core';
+import { AssetRegistry, LiveEvent } from '@scene-kit/asset-core';
+import { ApartmentTemplate, WorldDesignSession } from '@scene-kit/world-engine';
+import { readFileSync } from 'node:fs';
+import ktt404 from '../../../configs/worlds/ktt-404.json' with { type: 'json' };
 import { AgentCommand, commandJsonSchema, MockLiveEventSource, SimSnapshot } from '@scene-kit/simulation-engine';
 import { z } from 'zod';
 import type { Db } from './db.ts';
@@ -16,12 +19,38 @@ export function buildServer(db: Db, opts: { mockLive?: boolean; mockIntervalMs?:
     for (const c of clients) c(e);
   };
   /** Latest world state pushed by the running game (the simulation runs in the game client). */
-  let agentState: { worldId: string; state: unknown; observations: Record<string, unknown>; events: unknown[]; receivedAt: number } | null = null;
+  const identity = z.object({ sessionId: z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/), worldId: z.string().min(1).max(100) });
+  type Identity = z.infer<typeof identity>;
+  const key = (id: Identity) => JSON.stringify([id.worldId, id.sessionId]);
+  const sessions = new Map<string, (data: unknown, event?: string) => void>();
+  const states = new Map<string, { worldId: string; sessionId: string; state: unknown; observations: Record<string, unknown>; events: unknown[]; receivedAt: number }>();
+  const pendingCmds = new Map<string, { cmd: unknown; id: string | undefined; sentAt: number }[]>();
   let stopMock: (() => void) | null = null;
   if (opts.mockLive) stopMock = new MockLiveEventSource('server-mock', opts.mockIntervalMs ?? 5000, opts.mockContent).start(broadcast);
   app.addHook('onClose', async () => stopMock?.());
 
   app.get('/api/health', async () => ({ ok: true, clients: clients.size }));
+
+  const prefabId = z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/);
+  const prefabRegistry = new AssetRegistry(JSON.parse(readFileSync(new URL('../../../assets/manifests/registry.json', import.meta.url), 'utf8')));
+  app.get('/api/prefabs', async () => ({ prefabs: db.listPrefabs() }));
+  app.get('/api/prefabs/:id', async (req, reply) => {
+    const id = prefabId.safeParse((req.params as { id: string }).id);
+    if (!id.success) return reply.code(400).send({ error: 'invalid prefab id' });
+    const prefab = db.getPrefab(id.data);
+    return prefab === null ? reply.code(404).send({ error: 'prefab not found' }) : prefab;
+  });
+  app.put('/api/prefabs/:id', async (req, reply) => {
+    const id = prefabId.safeParse((req.params as { id: string }).id);
+    if (!id.success) return reply.code(400).send({ error: 'invalid prefab id' });
+    const body = z.object({ prefab: ApartmentTemplate, expectedRevision: z.number().int().positive().nullable() }).safeParse(req.body);
+    if (!body.success) return reply.code(400).send({ error: 'invalid prefab', issues: body.error.issues });
+    const validation = WorldDesignSession.fromJSON(body.data.prefab).validateForRuntime(prefabRegistry, ktt404.props);
+    if (!validation.valid) return reply.code(400).send({ error: 'prefab validation failed', validation });
+    const revision = db.savePrefab(id.data, body.data.prefab, body.data.expectedRevision);
+    if (revision === null) return reply.code(409).send({ error: 'prefab revision conflict' });
+    return { ok: true, id: id.data, revision };
+  });
 
   app.post('/api/snapshots', async (req, reply) => {
     const body = z.object({ snapshot: SimSnapshot }).safeParse(req.body);
@@ -52,51 +81,86 @@ export function buildServer(db: Db, opts: { mockLive?: boolean; mockIntervalMs?:
   app.post('/api/agents/commands', async (req, reply) => {
     const body = z.union([AgentCommand, z.array(AgentCommand).max(50)]).safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: 'invalid command', issues: body.error.issues.slice(0, 5) });
-    if (!clients.size) return reply.code(503).send({ error: 'game not connected' });
+    const target = identity.safeParse(req.query);
+    if (!target.success) return reply.code(400).send({ error: 'sessionId and worldId required' });
+    const client = sessions.get(key(target.data));
+    if (!client) return reply.code(404).send({ error: 'game session not connected' });
     const cmds = Array.isArray(body.data) ? body.data : [body.data];
-    for (const c of clients) for (const cmd of cmds) c(cmd, 'command');
-    return { delivered: clients.size, commands: cmds.length };
+    const sessionKey = key(target.data);
+    const pending = pendingCmds.get(sessionKey) ?? [];
+    for (const cmd of cmds) {
+      client(cmd, 'command');
+      pending.push({ cmd, id: (cmd as { id?: string }).id, sentAt: Date.now() });
+    }
+    pendingCmds.set(sessionKey, pending);
+    return { delivered: 1, commands: cmds.length };
   });
 
   app.post('/api/agents/state', async (req, reply) => {
     const body = z
       .object({
-        worldId: z.string().min(1).max(100),
+        ...identity.shape,
         state: z.unknown(),
         observations: z.record(z.string(), z.unknown()),
         events: z.array(z.unknown()).max(500),
       })
       .safeParse(req.body);
     if (!body.success) return reply.code(400).send({ error: 'invalid state' });
-    // Keep recent command results across pushes so slow pollers still see them.
-    const events = [...(agentState?.events ?? []), ...body.data.events].slice(-200);
-    agentState = { ...body.data, events, receivedAt: Date.now() };
+    const id = key(body.data);
+    if (!sessions.has(id)) return reply.code(404).send({ error: 'game session not connected' });
+    const events = [...(states.get(id)?.events ?? []), ...body.data.events].slice(-200);
+    states.set(id, { ...body.data, events, receivedAt: Date.now() });
+    // Clear pending commands that the game reported completing (any status).
+    const ackedIds = new Set(body.data.events.map((e) => (e as { id?: string }).id).filter(Boolean));
+    if (ackedIds.size) {
+      const p = pendingCmds.get(id);
+      if (p) pendingCmds.set(id, p.filter((c) => !c.id || !ackedIds.has(c.id)));
+    }
     return { ok: true };
   });
 
-  app.get('/api/agents/state', async (_req, reply) => agentState ?? reply.code(404).send({ error: 'no state yet (is the game open?)' }));
+  app.get('/api/agents/sessions', async () => Array.from(sessions.keys(), (entry) => { const [worldId, sessionId] = JSON.parse(entry) as [string, string]; return { worldId, sessionId, receivedAt: states.get(entry)?.receivedAt ?? null }; }));
+
+  app.get('/api/agents/commands/pending', async (req, reply) => {
+    const target = identity.safeParse(req.query);
+    if (!target.success) return reply.code(400).send({ error: 'sessionId and worldId required' });
+    const now = Date.now();
+    const TIMEOUT_MS = 30_000;
+    return (pendingCmds.get(key(target.data)) ?? []).map((p) => ({ ...p, ageMs: now - p.sentAt, timedOut: now - p.sentAt > TIMEOUT_MS }));
+  });
+
+  app.get('/api/agents/state', async (req, reply) => {
+    const target = identity.safeParse(req.query);
+    if (!target.success) return reply.code(400).send({ error: 'sessionId and worldId required' });
+    return states.get(key(target.data)) ?? reply.code(404).send({ error: 'no state for session' });
+  });
 
   app.get('/api/agents/:id', async (req, reply) => {
+    const target = identity.safeParse(req.query);
+    if (!target.success) return reply.code(400).send({ error: 'sessionId and worldId required' });
     const { id } = req.params as { id: string };
-    const obs = agentState?.observations[id];
-    if (!obs) return reply.code(404).send({ error: `no agent ${id}` });
-    return {
-      observation: obs,
-      events: agentState!.events.filter((e) => (e as { agent?: string }).agent === id).slice(-20),
-      receivedAt: agentState!.receivedAt,
-    };
+    const state = states.get(key(target.data));
+    const obs = state?.observations[id];
+    if (!state || !obs) return reply.code(404).send({ error: `no agent ${id}` });
+    return { observation: obs, events: state.events.filter((e) => (e as { agent?: string }).agent === id).slice(-20), receivedAt: state.receivedAt };
   });
 
   /** Server-sent events stream consumed by the game. */
   app.get('/api/live/stream', (req, reply) => {
+    const target = identity.safeParse(req.query);
+    if (!target.success) return reply.code(400).send({ error: 'sessionId and worldId required' });
+    const sessionKey = key(target.data);
+    if (sessions.has(sessionKey)) return reply.code(409).send({ error: 'session already connected' });
     reply.raw.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' });
     reply.raw.write(': connected\n\n');
     const send = (data: unknown, event?: string) => reply.raw.write(`${event ? `event: ${event}\n` : ''}data: ${JSON.stringify(data)}\n\n`);
     clients.add(send);
+    sessions.set(sessionKey, send);
     const ping = setInterval(() => reply.raw.write(': ping\n\n'), 15000);
     req.raw.on('close', () => {
       clearInterval(ping);
       clients.delete(send);
+      if (sessions.get(sessionKey) === send) { sessions.delete(sessionKey); states.delete(sessionKey); pendingCmds.delete(sessionKey); }
     });
   });
 

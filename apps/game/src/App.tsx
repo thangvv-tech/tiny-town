@@ -1,8 +1,10 @@
 import { Suspense, useEffect, useRef } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { buildWorldContext } from '@scene-kit/world-engine';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { NeutralToneMapping, PCFShadowMap, SRGBColorSpace } from 'three';
 import type { GameWorld } from './world.ts';
-import { Building } from './scene/Building.tsx';
+import { Building } from '@scene-kit/world-renderer';
+import { animatedPiece } from './scene/Ambient.tsx';
 import { Residents } from './scene/Residents.tsx';
 import { Lighting, type Atmos } from './scene/Lighting.tsx';
 import { Effects } from './scene/Effects.tsx';
@@ -18,12 +20,29 @@ import { connectLive, restoreSnapshot, saveSnapshot } from './live.ts';
 
 const SIM_INTERVAL_MS = 50;
 
+function SceneReadySignal() {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === 2) {
+      (window as unknown as { sceneReady?: boolean }).sceneReady = true;
+    }
+  });
+  return null;
+}
+
 export function App({ world }: { world: GameWorld }) {
   const presentation = useUi((s) => s.presentation);
   const showNav = useUi((s) => s.showNav);
   const view = useUi((s) => s.view);
   const safeFrame = useUi((s) => s.safeFrame);
   const quality = useUi((s) => s.quality);
+  const isolate = useUi((s) => s.isolate && !!s.focusApartment);
+  const focusApartment = useUi((s) => s.focusApartment);
+  const lowWalls = useUi((s) => s.lowWalls);
+  const focusFloor = useUi((s) => s.focusFloor);
+  const focusRoom = useUi((s) => s.focusRoom);
+  const cameraMode = useUi((s) => s.cameraMode);
   const atmos = useRef<Atmos>({ night: 0, rain: 0, weather: 'clear', hour: -1 });
 
   // Restore before ticking or accepting commands; otherwise a slow snapshot response overwrites live actions.
@@ -33,14 +52,21 @@ export function App({ world }: { world: GameWorld }) {
     let ticker: ReturnType<typeof setInterval> | undefined;
     let save: ReturnType<typeof setInterval> | undefined;
     (window as unknown as { sceneWorld: GameWorld }).sceneWorld = world; // devtools + e2e inspection
+    (window as unknown as { sceneWorldContext: ReturnType<typeof buildWorldContext> }).sceneWorldContext = buildWorldContext(world.layout);
+    let onVisibility: (() => void) | undefined;
     void restoreSnapshot(world.sim).then(() => {
       if (disposed) return;
       stop = connectLive(world.sim);
       // Fixed-step simulation remains independent of requestAnimationFrame when OBS throttles rendering.
+      // Cap delta to 4× step to prevent time-warp when the tab is throttled or the browser pauses JS.
+      const MAX_DELTA_S = (SIM_INTERVAL_MS / 1000) * 4;
       let last = performance.now();
+      onVisibility = () => { if (document.visibilityState === 'visible') last = performance.now(); };
+      document.addEventListener('visibilitychange', onVisibility);
       ticker = setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
         const now = performance.now();
-        world.sim.advance((now - last) / 1000);
+        world.sim.advance(Math.min((now - last) / 1000, MAX_DELTA_S));
         last = now;
       }, SIM_INTERVAL_MS);
       save = setInterval(() => void saveSnapshot(world.sim), 30_000);
@@ -50,6 +76,7 @@ export function App({ world }: { world: GameWorld }) {
       stop?.();
       clearInterval(ticker);
       clearInterval(save);
+      if (onVisibility) document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [world]);
 
@@ -78,10 +105,13 @@ export function App({ world }: { world: GameWorld }) {
   }, [world, presentation]);
 
   return (
-    <div className={presentation ? 'layout obs' : 'layout studio'}>
-      {!presentation && <Toolbar world={world} />}
-      {!presentation && <Hierarchy world={world} />}
-      <main className="stage" data-testid="stage">
+    <div
+      className={presentation ? 'layout obs' : 'layout studio'}
+      style={isolate ? { gridTemplateColumns: '1fr', gridTemplateRows: '1fr', width: '100vw', height: '100vh' } : undefined}
+    >
+      {!presentation && !isolate && <Toolbar world={world} />}
+      {!presentation && !isolate && <Hierarchy world={world} />}
+      <main className="stage" data-testid="stage" style={isolate ? { gridColumn: '1 / -1', gridRow: '1 / -1' } : undefined}>
         <Canvas
           shadows={{ type: PCFShadowMap }}
           dpr={Math.min(window.devicePixelRatio || 1, QUALITY[quality].dpr)}
@@ -98,21 +128,29 @@ export function App({ world }: { world: GameWorld }) {
               registry={world.registry}
               atmos={atmos}
               art={world.art}
+              visibility={{ cameraMode, focusFloor, focusRoom, focusApartment, isolate, lowWalls, exterior: view === 'exterior' }}
+              options={{ animatedPiece }}
               levels={roomLevels(world).texture}
               doorOpenness={(id) => world.sim.doorOpenness(id)}
             />
-            <Residents sim={world.sim} registry={world.registry} appearanceConfig={world.appearance} />
-            <Ambient world={world} atmos={atmos} />
+            <Residents
+              sim={world.sim}
+              registry={world.registry}
+              appearanceConfig={world.appearance}
+              isolatedApartment={isolate ? focusApartment : null}
+            />
+            {!isolate && <Ambient world={world} atmos={atmos} />}
+            <SceneReadySignal />
           </Suspense>
           {(showNav || view === 'circulation') && <NavDebug layout={world.layout} />}
           <Performance />
           <Effects />
         </Canvas>
-        {presentation && <LiveHud world={world} />}
-        {!presentation && safeFrame && <div className="safe-frame" aria-hidden />}
+        {presentation && !isolate && <LiveHud world={world} />}
+        {!presentation && !isolate && safeFrame && <div className="safe-frame" aria-hidden />}
       </main>
-      {!presentation && <Inspector world={world} />}
-      {!presentation && <Timeline world={world} />}
+      {!presentation && !isolate && <Inspector world={world} />}
+      {!presentation && !isolate && <Timeline world={world} />}
     </div>
   );
 }

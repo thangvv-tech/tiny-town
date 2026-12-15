@@ -69,7 +69,19 @@ export async function buildCharacter(appearance: CharacterAppearance, registry: 
     for (const id of appearance.accessoryIds) {
       const acc = (await loadGLTF(assetUrl(registry.get(id).model!))).scene.clone();
       // Accessory GLBs are baked in meters; undo the scale the head bone inherits from the rig root.
-      acc.scale.setScalar(object.getWorldScale(new Vector3()).x / s.x);
+      const aScale = (config.mesh.accessoryScale ?? 1) * object.getWorldScale(new Vector3()).x / s.x;
+      acc.scale.setScalar(aScale);
+      if (config.accessoryTint) {
+        acc.traverse((o) => {
+          const mesh = o as Mesh;
+          if (!mesh.isMesh) return;
+          const src = mesh.material as Material & { color?: Color };
+          const m = src.clone() as Material & { color?: Color };
+          m.color?.multiply(new Color(config.accessoryTint!));
+          mesh.material = m;
+          owned.push(m);
+        });
+      }
       headBone.add(acc);
       acc.updateMatrixWorld(true);
       // Configured face socket (rig units) positions accessories relative to the head joint.

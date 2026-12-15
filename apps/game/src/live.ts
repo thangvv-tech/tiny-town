@@ -16,7 +16,10 @@ export function connectLive(sim: Simulation): () => void {
     }
   };
   let stopMock: (() => void) | null = null;
-  const es = new EventSource('/api/live/stream');
+  const sessionId = crypto.randomUUID();
+  const worldId = sim.layout.config.id;
+  const identity = new URLSearchParams({ sessionId, worldId });
+  const es = new EventSource(`/api/live/stream?${identity}`);
   es.onopen = () => {
     stopMock?.();
     stopMock = null;
@@ -45,7 +48,7 @@ export function connectLive(sim: Simulation): () => void {
     if (unsent.push(e) > 200) unsent.shift();
   });
   Object.assign(window, {
-    sceneAgents: { command, observe: (id: string) => sim.observe(id), state: () => sim.state(), schema: commandJsonSchema, events: () => [...events] },
+    sceneAgents: { sessionId, worldId, command, observe: (id: string) => sim.observe(id), state: () => sim.state(), schema: commandJsonSchema, events: () => [...events] },
   });
   // Push perception to the server once a second so out-of-process agents can poll it.
   const push = setInterval(() => {
@@ -56,7 +59,7 @@ export function connectLive(sim: Simulation): () => void {
     void fetch('/api/agents/state', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ worldId: sim.layout.config.id, state: sim.state(), observations, events: unsent.slice(0, count) }),
+      body: JSON.stringify({ sessionId, worldId, state: sim.state(), observations, events: unsent.slice(0, count) }),
     })
       .then((res) => {
         if (res.ok) unsent.splice(0, count);
@@ -84,12 +87,14 @@ export function connectLive(sim: Simulation): () => void {
 /** Persists the simulation to the local server (SQLite). Silently disabled when the server is down. */
 export async function restoreSnapshot(sim: Simulation): Promise<boolean> {
   try {
-    const res = await fetch(`/api/snapshots/latest?worldId=${encodeURIComponent(sim.layout.config.id)}`);
+    const signal = AbortSignal.timeout(5_000);
+    const res = await fetch(`/api/snapshots/latest?worldId=${encodeURIComponent(sim.layout.config.id)}`, { signal });
     if (!res.ok) return false;
     sim.restore(SimSnapshot.parse((await res.json()).snapshot));
     useUi.getState().log(`restored snapshot (tick ${sim.tick})`);
     return true;
-  } catch {
+  } catch (e) {
+    if (e instanceof Error && e.name === 'TimeoutError') useUi.getState().log('snapshot restore timed out — starting fresh');
     return false;
   }
 }
@@ -101,8 +106,10 @@ export async function saveSnapshot(sim: Simulation): Promise<boolean> {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ snapshot: sim.snapshot() }),
     });
+    if (!res.ok) useUi.getState().log(`snapshot save failed (${res.status})`);
     return res.ok;
-  } catch {
+  } catch (e) {
+    useUi.getState().log(`snapshot save error: ${e instanceof Error ? e.message : String(e)}`);
     return false;
   }
 }

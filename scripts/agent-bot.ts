@@ -6,7 +6,9 @@
  *   pnpm dev:server & pnpm dev   # game open in a browser
  *   node scripts/agent-bot.ts mai [http://127.0.0.1:4040]
  */
-const [agent = 'mai', base = 'http://127.0.0.1:4040'] = process.argv.slice(2);
+const [agent = 'mai', base = 'http://127.0.0.1:4040', worldId, sessionId] = process.argv.slice(2);
+if (!worldId || !sessionId) throw new Error('Usage: node scripts/agent-bot.ts <agent> <base-url> <worldId> <sessionId>');
+const scope = new URLSearchParams({ worldId, sessionId });
 const api = async (path: string, body?: unknown) => {
   const res = await fetch(base + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
   if (!res.ok) throw new Error(`${path}: ${res.status} ${await res.text()}`);
@@ -30,13 +32,13 @@ function decide(o: Obs): unknown[] {
   return room ? [...greet, { agent, type: 'goto', target: room.id }] : [];
 }
 
-await api('/api/agents/commands', { agent, type: 'control', mode: 'ai' });
+await api(`/api/agents/commands?${scope}`, { agent, type: 'control', mode: 'ai' });
 console.log(`controlling ${agent}; Ctrl+C to stop (agent stays in ai mode, send mode "routine" to release)`);
 for (;;) {
-  const { observation, events } = await api(`/api/agents/${encodeURIComponent(agent)}`);
+  const { observation, events } = await api(`/api/agents/${encodeURIComponent(agent)}?${scope}`);
   const cmds = decide(observation);
   if (cmds.length) {
-    await api('/api/agents/commands', cmds);
+    await api(`/api/agents/commands?${scope}`, cmds);
     console.log(`${observation.hour.toFixed(2)}h @${observation.self.room}:`, JSON.stringify(cmds));
   }
   for (const e of events.slice(-1)) console.log('  last result:', JSON.stringify(e));

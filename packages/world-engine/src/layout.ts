@@ -45,6 +45,7 @@ export interface SignSpec {
 }
 export interface InteractionSlot {
   id: string;
+  ownerKey: string;
   floorId: string;
   roomId: string;
   assetId: string;
@@ -116,7 +117,7 @@ export function subtractRects(base: [number, number, number, number], holes: [nu
 }
 
 /** Validates config + asset references and produces a render/simulation-ready layout. Pure, deterministic. */
-export function buildWorld(input: unknown, registry: AssetRegistry): WorldLayout {
+export function buildWorld(input: unknown, registry: AssetRegistry, options?: { draftIssues?: string[] }): WorldLayout {
   const issues: string[] = [];
   const config = expandUnits(WorldConfig.parse(input), issues);
   const procedural = config.construction === 'procedural';
@@ -361,6 +362,7 @@ export function buildWorld(input: unknown, registry: AssetRegistry): WorldLayout
       attachToLane(id, ground);
       slots.push({
         id,
+        ownerKey: key,
         floorId,
         roomId: room.id,
         assetId: o.assetId,
@@ -412,9 +414,8 @@ export function buildWorld(input: unknown, registry: AssetRegistry): WorldLayout
     const p = nav.node(slot.nodeId).position;
     const { origin, room } = roomById.get(slot.roomId)!;
     const laneZ = origin[2] + laneOf(room);
-    const owner = slot.id.split(':').slice(0, 2).join(':');
     for (const b of blockers.get(slot.roomId) ?? []) {
-      if (b.key === owner) continue;
+      if (b.key === slot.ownerKey) continue;
       const [z0, z1] = [Math.min(p[2], laneZ), Math.max(p[2], laneZ)];
       if (p[0] > b.x0 + 0.05 && p[0] < b.x1 - 0.05 && z1 > b.z0 + 0.05 && z0 < b.z1 - 0.05) {
         issues.push(`slot ${slot.id}: approach from lane crosses ${b.key}`);
@@ -474,7 +475,8 @@ export function buildWorld(input: unknown, registry: AssetRegistry): WorldLayout
   // Reachability from the main entrance (first room = lobby): all rooms, floors and anchors must connect.
   const unreachable = nav.unreachableFrom(rooms[0]?.centerNode ?? '');
   if (unreachable.length) issues.push(`unreachable nav nodes: ${unreachable.slice(0, 8).join(', ')}${unreachable.length > 8 ? '...' : ''}`);
-  if (issues.length) throw new WorldValidationError(issues);
+  if (issues.length && !options?.draftIssues) throw new WorldValidationError(issues);
+  options?.draftIssues?.push(...issues);
 
   const all = [...rooms.flatMap((r) => [r.min, r.max])];
   const bounds = {

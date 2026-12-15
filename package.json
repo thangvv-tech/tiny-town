@@ -15,6 +15,7 @@
     "assets:thumbnails": "node tools/asset-pipeline/src/cli.ts thumbnails",
     "assets:report": "node tools/asset-pipeline/src/cli.ts report",
     "assets:all": "node tools/asset-pipeline/src/cli.ts all",
+    "world": "node tools/world-editor/cli.ts",
     "dev": "pnpm --filter @scene-kit/game dev",
     "dev:studio": "pnpm --filter @scene-kit/asset-studio dev",
     "dev:server": "pnpm --filter @scene-kit/server dev",

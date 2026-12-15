@@ -52,7 +52,7 @@ function Resident({ id, sim, registry, appearanceConfig }: { id: string; sim: Si
     if (!a) return;
     let alive = true;
     let built: CharacterInstance | null = null;
-    const appearance = generateAppearance(a.seed, registry, a.role, appearanceConfig);
+    const appearance = { ...generateAppearance(a.seed, registry, a.role, appearanceConfig), ...a.appearance };
     buildCharacter(appearance, registry, appearanceConfig).then((c) => {
       if (!alive) return c.dispose();
       built = c;
@@ -125,15 +125,27 @@ function Resident({ id, sim, registry, appearanceConfig }: { id: string; sim: Si
   );
 }
 
-export function Residents({ sim, registry, appearanceConfig }: { sim: Simulation; registry: AssetRegistry; appearanceConfig: AppearanceConfig }) {
-  const [ids, setIds] = useState(() => sim.agents.map((a) => a.id));
-  useEffect(
-    () =>
-      sim.on((e) => {
-        if (e.type === 'spawn' || e.type === 'despawn') setIds(sim.agents.map((a) => a.id));
-      }),
-    [sim],
+export function Residents({
+  sim,
+  registry,
+  appearanceConfig,
+  isolatedApartment,
+}: {
+  sim: Simulation;
+  registry: AssetRegistry;
+  appearanceConfig: AppearanceConfig;
+  isolatedApartment?: string | null;
+}) {
+  const [ids, setIds] = useState(() =>
+    sim.agents.filter((a) => !isolatedApartment || a.home === isolatedApartment).map((a) => a.id),
   );
+  useEffect(() => {
+    const refresh = () => setIds(sim.agents.filter((a) => !isolatedApartment || a.home === isolatedApartment).map((a) => a.id));
+    refresh();
+    return sim.on((e) => {
+      if (e.type === 'spawn' || e.type === 'despawn') refresh();
+    });
+  }, [sim, isolatedApartment]);
   return (
     <>
       {ids.map((id) => (

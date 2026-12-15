@@ -66,7 +66,7 @@ describe('AI agent control', () => {
     expect(sim.reservations.get(seat.id)).toBe('mai');
     expect(sim.command({ agent: 'mai', type: 'goto', target: 'pho' }).ok).toBe(true);
     run(10);
-    expect(sim.reservations.has(seat.id)).toBe(false);
+    expect(sim.reservations.get(seat.id)).not.toBe('mai'); // mai released the slot (someone else may hold it)
     expect(sim.agents.find((a) => a.id === 'mai')!.slot).toBeNull();
   });
 
@@ -99,12 +99,58 @@ describe('AI agent control', () => {
   });
 });
 
+describe('agent session isolation', () => {
+  it('requires session identifiers and isolates commands and state across connected worlds', async () => {
+    const app = buildServer(openDb(':memory:'));
+    const address = await app.listen({ host: '127.0.0.1', port: 0 });
+    const a = new AbortController();
+    const b = new AbortController();
+    try {
+      const streamA = await fetch(`${address}/api/live/stream?sessionId=session-a&worldId=world-a`, { signal: a.signal });
+      const streamB = await fetch(`${address}/api/live/stream?sessionId=session-b&worldId=world-b`, { signal: b.signal });
+      const readerA = streamA.body!.getReader();
+      const readerB = streamB.body!.getReader();
+      await readerA.read(); await readerB.read();
+      const payload = { agent: 'mai', type: 'wait', seconds: 1 };
+      expect((await app.inject({ method: 'POST', url: '/api/agents/commands', payload })).statusCode).toBe(400);
+      expect((await app.inject({ method: 'POST', url: '/api/agents/commands?sessionId=session-a&worldId=world-b', payload })).statusCode).toBe(404);
+      expect((await app.inject({ method: 'POST', url: '/api/agents/commands?sessionId=session-a&worldId=world-a', payload })).json().delivered).toBe(1);
+      expect(new TextDecoder().decode((await readerA.read()).value)).toContain('"agent":"mai"');
+      for (const [sessionId, worldId] of [['session-a', 'world-a'], ['session-b', 'world-b']]) {
+        expect((await app.inject({ method: 'POST', url: '/api/agents/state', payload: { sessionId, worldId, state: { worldId }, observations: { mai: { worldId } }, events: [{ agent: 'mai', worldId }] } })).statusCode).toBe(200);
+      }
+      const stateA = (await app.inject('/api/agents/mai?sessionId=session-a&worldId=world-a')).json();
+      const stateB = (await app.inject('/api/agents/mai?sessionId=session-b&worldId=world-b')).json();
+      expect(stateA.observation.worldId).toBe('world-a');
+      expect(stateB.observation.worldId).toBe('world-b');
+      expect(stateA.events).toEqual([{ agent: 'mai', worldId: 'world-a' }]);
+      expect(stateB.events).toEqual([{ agent: 'mai', worldId: 'world-b' }]);
+      a.abort();
+      await expect.poll(async () => (await app.inject('/api/agents/sessions')).json()).toHaveLength(1);
+      const replacement = new AbortController();
+      const reconnected = await fetch(`${address}/api/live/stream?sessionId=session-a&worldId=world-a`, { signal: replacement.signal });
+      expect(reconnected.status).toBe(200);
+      await reconnected.body!.getReader().read();
+      await expect.poll(async () => (await app.inject('/api/agents/sessions')).json()).toHaveLength(2);
+      replacement.abort();
+      await expect.poll(async () => (await app.inject('/api/agents/sessions')).json()).toEqual([{ worldId: 'world-b', sessionId: 'session-b', receivedAt: expect.any(Number) }]);
+      expect((await app.inject({ method: 'POST', url: '/api/agents/commands?sessionId=session-a&worldId=world-a', payload })).statusCode).toBe(404);
+      expect((await app.inject('/api/agents/state?sessionId=session-a&worldId=world-a')).statusCode).toBe(404);
+      b.abort();
+    } finally { a.abort(); b.abort(); await app.close(); }
+  });
+});
+
 describe('agent HTTP relay', () => {
   it('validates commands, needs a connected game, serves pushed state', async () => {
     const app = buildServer(openDb(':memory:'));
     expect((await app.inject('/api/agents/schema')).json().command).toBeTruthy();
     expect((await app.inject({ method: 'POST', url: '/api/agents/commands', payload: { agent: 'mai', type: 'fly' } })).statusCode).toBe(400);
-    expect((await app.inject({ method: 'POST', url: '/api/agents/commands', payload: { agent: 'mai', type: 'wait', seconds: 1 } })).statusCode).toBe(503);
+    expect((await app.inject({ method: 'POST', url: '/api/agents/commands?sessionId=missing&worldId=ktt-404', payload: { agent: 'mai', type: 'wait', seconds: 1 } })).statusCode).toBe(404);
+    const address = await app.listen({ host: '127.0.0.1', port: 0 });
+    const stream = new AbortController();
+    const response = await fetch(`${address}/api/live/stream?sessionId=test&worldId=ktt-404`, { signal: stream.signal });
+    await response.body!.getReader().read();
     const { sim } = make();
     sim.command({ agent: 'mai', type: 'wait', seconds: 0.1, id: 'x' });
     const events: SimEvent[] = [];
@@ -114,13 +160,14 @@ describe('agent HTTP relay', () => {
     const push = await app.inject({
       method: 'POST',
       url: '/api/agents/state',
-      payload: { worldId: 'ktt-404', state: sim.state(), observations: { mai: sim.observe('mai') }, events },
+      payload: { sessionId: 'test', worldId: 'ktt-404', state: sim.state(), observations: { mai: sim.observe('mai') }, events },
     });
     expect(push.statusCode).toBe(200);
-    const mai = (await app.inject('/api/agents/mai')).json();
+    const mai = (await app.inject('/api/agents/mai?sessionId=test&worldId=ktt-404')).json();
     expect(mai.observation.self.id).toBe('mai');
     expect(mai.events).toContainEqual(expect.objectContaining({ id: 'x', status: 'done' }));
-    expect((await app.inject('/api/agents/nobody')).statusCode).toBe(404);
+    expect((await app.inject('/api/agents/nobody?sessionId=test&worldId=ktt-404')).statusCode).toBe(404);
+    stream.abort();
     await app.close();
   });
 });

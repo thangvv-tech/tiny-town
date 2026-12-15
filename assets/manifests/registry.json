@@ -1,7 +1,472 @@
 {
-  "version": 7,
-  "generatedAt": "2026-12-15T02:16:33.015Z",
+  "version": 13,
+  "generatedAt": "2026-12-15T14:13:37.386Z",
   "assets": [
+    {
+      "id": "animals.vuena-animals.animal-cat",
+      "version": 5,
+      "sourceId": "vuena.free-low-poly-animals",
+      "sourceFile": "vuena.free-low-poly-animals/free-low-poly-animals-cc0-5193189ee05866edf554a73e01536f533e65d24b/GLB/animal_cat.glb",
+      "category": "animals",
+      "subcategory": "pets",
+      "name": "Animal Cat",
+      "kind": "model",
+      "model": "processed/animals/vuena-animals.animal-cat.glb",
+      "files": [],
+      "thumbnail": "thumbnails/animals.vuena-animals.animal-cat.webp",
+      "dimensions": {
+        "width": 0.4,
+        "height": 0.562,
+        "depth": 0.562
+      },
+      "bounds": {
+        "min": [
+          -0.2,
+          0,
+          -0.281
+        ],
+        "max": [
+          0.2,
+          0.562,
+          0.281
+        ]
+      },
+      "pivot": "bottom-center",
+      "tags": [
+        "animal",
+        "cat",
+        "animated",
+        "pet"
+      ],
+      "collision": {
+        "type": "none"
+      },
+      "interactionPoints": [],
+      "sockets": [],
+      "dependencies": [],
+      "stats": {
+        "originalBytes": 942024,
+        "bytes": 693344,
+        "triangles": 9640,
+        "vertices": 5823,
+        "materials": 1,
+        "textures": 2
+      },
+      "skeleton": {
+        "rigFamily": "vuena-quadruped",
+        "joints": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Neck",
+          "Head",
+          "Jaw",
+          "Lids",
+          "Ear_L",
+          "Ear_R",
+          "FrontUpperLeg_L",
+          "FrontLowerLeg_L",
+          "FrontUpperLeg_R",
+          "FrontLowerLeg_R",
+          "Tail_1",
+          "Tail_2",
+          "BackUpperLeg_L",
+          "BackLowerLeg_L",
+          "BackUpperLeg_R",
+          "BackLowerLeg_R"
+        ]
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2,
+          "canonical": "idle"
+        },
+        {
+          "name": "idle_alt",
+          "duration": 2.4,
+          "canonical": null
+        },
+        {
+          "name": "walk",
+          "duration": 0.8,
+          "canonical": "walk"
+        },
+        {
+          "name": "run",
+          "duration": 0.533,
+          "canonical": "run"
+        },
+        {
+          "name": "jump",
+          "duration": 1.333,
+          "canonical": null
+        },
+        {
+          "name": "eat",
+          "duration": 3,
+          "canonical": "eat"
+        },
+        {
+          "name": "sit",
+          "duration": 2,
+          "canonical": "sit"
+        },
+        {
+          "name": "sleep",
+          "duration": 3,
+          "canonical": "sleep"
+        },
+        {
+          "name": "attack",
+          "duration": 1.2,
+          "canonical": null
+        },
+        {
+          "name": "call",
+          "duration": 1.6,
+          "canonical": null
+        },
+        {
+          "name": "hit",
+          "duration": 0.6,
+          "canonical": null
+        },
+        {
+          "name": "death",
+          "duration": 1.333,
+          "canonical": null
+        }
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 2,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
+      "processing": {
+        "status": "processed",
+        "profile": "standard",
+        "message": null
+      },
+      "provenance": {
+        "dimensions": "measured",
+        "interactionPoints": "source",
+        "tags": "source"
+      },
+      "license": {
+        "type": "CC0-1.0",
+        "source": "https://github.com/Vuena/free-low-poly-animals-cc0",
+        "attribution": null
+      }
+    },
+    {
+      "id": "animals.vuena-animals.animal-fox",
+      "version": 4,
+      "sourceId": "vuena.free-low-poly-animals",
+      "sourceFile": "vuena.free-low-poly-animals/free-low-poly-animals-cc0-5193189ee05866edf554a73e01536f533e65d24b/GLB/animal_fox.glb",
+      "category": "animals",
+      "subcategory": "wildlife",
+      "name": "Animal Fox",
+      "kind": "model",
+      "model": "processed/animals/vuena-animals.animal-fox.glb",
+      "files": [],
+      "thumbnail": "thumbnails/animals.vuena-animals.animal-fox.webp",
+      "dimensions": {
+        "width": 0.432,
+        "height": 0.641,
+        "depth": 0.93
+      },
+      "bounds": {
+        "min": [
+          -0.216,
+          0,
+          -0.465
+        ],
+        "max": [
+          0.216,
+          0.641,
+          0.465
+        ]
+      },
+      "pivot": "bottom-center",
+      "tags": [
+        "animal",
+        "fox",
+        "animated",
+        "wildlife"
+      ],
+      "collision": {
+        "type": "none"
+      },
+      "interactionPoints": [],
+      "sockets": [],
+      "dependencies": [],
+      "stats": {
+        "originalBytes": 922552,
+        "bytes": 666888,
+        "triangles": 9800,
+        "vertices": 5910,
+        "materials": 1,
+        "textures": 2
+      },
+      "skeleton": {
+        "rigFamily": "vuena-quadruped-fox",
+        "joints": [
+          "Root",
+          "Hips",
+          "Spine",
+          "Neck",
+          "Head",
+          "Jaw",
+          "Lids",
+          "Ear_L",
+          "Ear_R",
+          "FrontUpperLeg_L",
+          "FrontLowerLeg_L",
+          "FrontUpperLeg_R",
+          "FrontLowerLeg_R",
+          "Tail_1",
+          "Tail_2",
+          "BackUpperLeg_L",
+          "BackLowerLeg_L",
+          "BackUpperLeg_R",
+          "BackLowerLeg_R"
+        ]
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2,
+          "canonical": "idle"
+        },
+        {
+          "name": "idle_alt",
+          "duration": 2.4,
+          "canonical": null
+        },
+        {
+          "name": "walk",
+          "duration": 0.8,
+          "canonical": "walk"
+        },
+        {
+          "name": "run",
+          "duration": 0.533,
+          "canonical": "run"
+        },
+        {
+          "name": "jump",
+          "duration": 1.333,
+          "canonical": null
+        },
+        {
+          "name": "eat",
+          "duration": 3,
+          "canonical": "eat"
+        },
+        {
+          "name": "sit",
+          "duration": 2,
+          "canonical": "sit"
+        },
+        {
+          "name": "sleep",
+          "duration": 3,
+          "canonical": "sleep"
+        },
+        {
+          "name": "attack",
+          "duration": 1.2,
+          "canonical": null
+        },
+        {
+          "name": "call",
+          "duration": 1.6,
+          "canonical": null
+        },
+        {
+          "name": "hit",
+          "duration": 0.6,
+          "canonical": null
+        },
+        {
+          "name": "death",
+          "duration": 1.333,
+          "canonical": null
+        }
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 2,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
+      "processing": {
+        "status": "processed",
+        "profile": "standard",
+        "message": null
+      },
+      "provenance": {
+        "dimensions": "measured",
+        "interactionPoints": "source",
+        "tags": "source"
+      },
+      "license": {
+        "type": "CC0-1.0",
+        "source": "https://github.com/Vuena/free-low-poly-animals-cc0",
+        "attribution": null
+      }
+    },
+    {
+      "id": "animals.vuena-animals.animal-owl",
+      "version": 4,
+      "sourceId": "vuena.free-low-poly-animals",
+      "sourceFile": "vuena.free-low-poly-animals/free-low-poly-animals-cc0-5193189ee05866edf554a73e01536f533e65d24b/GLB/animal_owl.glb",
+      "category": "animals",
+      "subcategory": "birds",
+      "name": "Animal Owl",
+      "kind": "model",
+      "model": "processed/animals/vuena-animals.animal-owl.glb",
+      "files": [],
+      "thumbnail": "thumbnails/animals.vuena-animals.animal-owl.webp",
+      "dimensions": {
+        "width": 0.466,
+        "height": 0.637,
+        "depth": 0.362
+      },
+      "bounds": {
+        "min": [
+          -0.233,
+          0,
+          -0.181
+        ],
+        "max": [
+          0.233,
+          0.637,
+          0.181
+        ]
+      },
+      "pivot": "bottom-center",
+      "tags": [
+        "animal",
+        "owl",
+        "animated",
+        "bird"
+      ],
+      "collision": {
+        "type": "none"
+      },
+      "interactionPoints": [],
+      "sockets": [],
+      "dependencies": [],
+      "stats": {
+        "originalBytes": 850296,
+        "bytes": 581404,
+        "triangles": 10584,
+        "vertices": 6559,
+        "materials": 1,
+        "textures": 2
+      },
+      "skeleton": {
+        "rigFamily": "vuena-bird",
+        "joints": [
+          "Root",
+          "Hips",
+          "Neck",
+          "Head",
+          "Jaw",
+          "Lids",
+          "Tail_1",
+          "Wing_L",
+          "Leg_L",
+          "Foot_L",
+          "Wing_R",
+          "Leg_R",
+          "Foot_R"
+        ]
+      },
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2,
+          "canonical": "idle"
+        },
+        {
+          "name": "idle_alt",
+          "duration": 2.667,
+          "canonical": null
+        },
+        {
+          "name": "walk",
+          "duration": 0.8,
+          "canonical": "walk"
+        },
+        {
+          "name": "fly",
+          "duration": 0.667,
+          "canonical": null
+        },
+        {
+          "name": "jump",
+          "duration": 1,
+          "canonical": null
+        },
+        {
+          "name": "eat",
+          "duration": 1.6,
+          "canonical": "eat"
+        },
+        {
+          "name": "sit",
+          "duration": 2,
+          "canonical": "sit"
+        },
+        {
+          "name": "sleep",
+          "duration": 3,
+          "canonical": "sleep"
+        },
+        {
+          "name": "attack",
+          "duration": 1,
+          "canonical": null
+        },
+        {
+          "name": "call",
+          "duration": 1.333,
+          "canonical": null
+        },
+        {
+          "name": "hit",
+          "duration": 0.6,
+          "canonical": null
+        },
+        {
+          "name": "death",
+          "duration": 1.333,
+          "canonical": null
+        }
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 2,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
+      "processing": {
+        "status": "processed",
+        "profile": "standard",
+        "message": null
+      },
+      "provenance": {
+        "dimensions": "measured",
+        "interactionPoints": "source",
+        "tags": "source"
+      },
+      "license": {
+        "type": "CC0-1.0",
+        "source": "https://github.com/Vuena/free-low-poly-animals-cc0",
+        "attribution": null
+      }
+    },
     {
       "id": "architecture.kenney-building.border",
       "version": 2,
@@ -5380,7 +5845,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-a",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-a.glb",
       "category": "architecture",
@@ -5428,7 +5893,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5447,7 +5916,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-b",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-b.glb",
       "category": "architecture",
@@ -5495,7 +5964,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5514,7 +5987,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-c",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-c.glb",
       "category": "architecture",
@@ -5562,7 +6035,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5581,7 +6058,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-d",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-d.glb",
       "category": "architecture",
@@ -5629,7 +6106,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5648,7 +6129,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-e",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-e.glb",
       "category": "architecture",
@@ -5696,7 +6177,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5715,7 +6200,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-f",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-f.glb",
       "category": "architecture",
@@ -5763,7 +6248,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5782,7 +6271,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-g",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-g.glb",
       "category": "architecture",
@@ -5830,7 +6319,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5849,7 +6342,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-h",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-h.glb",
       "category": "architecture",
@@ -5897,7 +6390,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5916,7 +6413,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-i",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-i.glb",
       "category": "architecture",
@@ -5964,7 +6461,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -5983,7 +6484,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-j",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-j.glb",
       "category": "architecture",
@@ -6031,7 +6532,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6050,7 +6555,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-k",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-k.glb",
       "category": "architecture",
@@ -6098,7 +6603,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6117,7 +6626,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-l",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-l.glb",
       "category": "architecture",
@@ -6165,7 +6674,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6184,7 +6697,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-m",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-m.glb",
       "category": "architecture",
@@ -6232,7 +6745,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6251,7 +6768,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-n",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-n.glb",
       "category": "architecture",
@@ -6299,7 +6816,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6318,7 +6839,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-skyscraper-a",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-skyscraper-a.glb",
       "category": "architecture",
@@ -6367,7 +6888,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6386,7 +6911,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-skyscraper-b",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-skyscraper-b.glb",
       "category": "architecture",
@@ -6435,7 +6960,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6454,7 +6983,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-skyscraper-c",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-skyscraper-c.glb",
       "category": "architecture",
@@ -6503,7 +7032,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6522,7 +7055,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-skyscraper-d",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-skyscraper-d.glb",
       "category": "architecture",
@@ -6571,7 +7104,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6590,7 +7127,7 @@
     },
     {
       "id": "architecture.kenney-commercial.building-skyscraper-e",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/building-skyscraper-e.glb",
       "category": "architecture",
@@ -6639,7 +7176,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6658,7 +7199,7 @@
     },
     {
       "id": "architecture.kenney-commercial.detail-awning",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/detail-awning.glb",
       "category": "architecture",
@@ -6707,7 +7248,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6726,7 +7271,7 @@
     },
     {
       "id": "architecture.kenney-commercial.detail-awning-wide",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/detail-awning-wide.glb",
       "category": "architecture",
@@ -6776,7 +7321,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6795,7 +7344,7 @@
     },
     {
       "id": "architecture.kenney-commercial.detail-overhang",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/detail-overhang.glb",
       "category": "architecture",
@@ -6844,7 +7393,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6863,7 +7416,7 @@
     },
     {
       "id": "architecture.kenney-commercial.detail-overhang-wide",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/detail-overhang-wide.glb",
       "category": "architecture",
@@ -6913,7 +7466,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -6932,7 +7489,7 @@
     },
     {
       "id": "architecture.kenney-commercial.detail-parasol-a",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/detail-parasol-a.glb",
       "category": "architecture",
@@ -6981,7 +7538,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7000,7 +7561,7 @@
     },
     {
       "id": "architecture.kenney-commercial.detail-parasol-b",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/detail-parasol-b.glb",
       "category": "architecture",
@@ -7049,7 +7610,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7068,7 +7633,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-a",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-a.glb",
       "category": "architecture",
@@ -7118,7 +7683,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7137,7 +7706,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-b",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-b.glb",
       "category": "architecture",
@@ -7187,7 +7756,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7206,7 +7779,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-c",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-c.glb",
       "category": "architecture",
@@ -7256,7 +7829,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7275,7 +7852,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-d",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-d.glb",
       "category": "architecture",
@@ -7325,7 +7902,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7344,7 +7925,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-e",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-e.glb",
       "category": "architecture",
@@ -7394,7 +7975,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7413,7 +7998,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-f",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-f.glb",
       "category": "architecture",
@@ -7463,7 +8048,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7482,7 +8071,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-g",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-g.glb",
       "category": "architecture",
@@ -7532,7 +8121,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7551,7 +8144,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-h",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-h.glb",
       "category": "architecture",
@@ -7601,7 +8194,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7620,7 +8217,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-i",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-i.glb",
       "category": "architecture",
@@ -7670,7 +8267,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7689,7 +8290,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-j",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-j.glb",
       "category": "architecture",
@@ -7739,7 +8340,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7758,7 +8363,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-k",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-k.glb",
       "category": "architecture",
@@ -7808,7 +8413,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7827,7 +8436,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-l",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-l.glb",
       "category": "architecture",
@@ -7877,7 +8486,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7896,7 +8509,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-m",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-m.glb",
       "category": "architecture",
@@ -7946,7 +8559,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -7965,7 +8582,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-n",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-n.glb",
       "category": "architecture",
@@ -8015,7 +8632,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -8034,7 +8655,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-wide-a",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-wide-a.glb",
       "category": "architecture",
@@ -8085,7 +8706,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -8104,7 +8729,7 @@
     },
     {
       "id": "architecture.kenney-commercial.low-detail-building-wide-b",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.city-kit-commercial",
       "sourceFile": "kenney.city-kit-commercial/Models/GLB format/low-detail-building-wide-b.glb",
       "category": "architecture",
@@ -8155,7 +8780,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -42261,7 +42890,7 @@
     },
     {
       "id": "furniture.vn-props.vn-plastic-chair",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-plastic-chair.glb",
       "category": "furniture",
@@ -42312,7 +42941,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -42331,7 +42964,7 @@
     },
     {
       "id": "furniture.vn-props.vn-plastic-stool",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-plastic-stool.glb",
       "category": "furniture",
@@ -42382,7 +43015,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -42401,7 +43038,7 @@
     },
     {
       "id": "furniture.vn-props.vn-plastic-table-round",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-plastic-table-round.glb",
       "category": "furniture",
@@ -42453,7 +43090,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -42472,7 +43113,7 @@
     },
     {
       "id": "furniture.vn-props.vn-plastic-table-square",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-plastic-table-square.glb",
       "category": "furniture",
@@ -42524,7 +43165,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -44917,7 +45562,7 @@
     },
     {
       "id": "props.kenney-food.advocado-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/advocado-half.glb",
       "category": "props",
@@ -44967,7 +45612,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -44986,7 +45635,7 @@
     },
     {
       "id": "props.kenney-food.apple",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/apple.glb",
       "category": "props",
@@ -45035,7 +45684,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45054,7 +45707,7 @@
     },
     {
       "id": "props.kenney-food.apple-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/apple-half.glb",
       "category": "props",
@@ -45104,7 +45757,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45123,7 +45780,7 @@
     },
     {
       "id": "props.kenney-food.avocado",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/avocado.glb",
       "category": "props",
@@ -45172,7 +45829,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45191,7 +45852,7 @@
     },
     {
       "id": "props.kenney-food.bacon",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bacon.glb",
       "category": "props",
@@ -45239,7 +45900,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45258,7 +45923,7 @@
     },
     {
       "id": "props.kenney-food.bacon-raw",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bacon-raw.glb",
       "category": "props",
@@ -45307,7 +45972,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45326,7 +45995,7 @@
     },
     {
       "id": "props.kenney-food.bag",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bag.glb",
       "category": "props",
@@ -45375,7 +46044,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45394,7 +46067,7 @@
     },
     {
       "id": "props.kenney-food.bag-flat",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bag-flat.glb",
       "category": "props",
@@ -45444,7 +46117,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45463,7 +46140,7 @@
     },
     {
       "id": "props.kenney-food.banana",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/banana.glb",
       "category": "props",
@@ -45512,7 +46189,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45531,7 +46212,7 @@
     },
     {
       "id": "props.kenney-food.barrel",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/barrel.glb",
       "category": "props",
@@ -45580,7 +46261,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45599,7 +46284,7 @@
     },
     {
       "id": "props.kenney-food.beet",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/beet.glb",
       "category": "props",
@@ -45648,7 +46333,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45667,7 +46356,7 @@
     },
     {
       "id": "props.kenney-food.bottle-ketchup",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bottle-ketchup.glb",
       "category": "props",
@@ -45717,7 +46406,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45736,7 +46429,7 @@
     },
     {
       "id": "props.kenney-food.bottle-musterd",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bottle-musterd.glb",
       "category": "props",
@@ -45786,7 +46479,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45805,7 +46502,7 @@
     },
     {
       "id": "props.kenney-food.bottle-oil",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bottle-oil.glb",
       "category": "props",
@@ -45855,7 +46552,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45874,7 +46575,7 @@
     },
     {
       "id": "props.kenney-food.bowl",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bowl.glb",
       "category": "props",
@@ -45923,7 +46624,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -45942,7 +46647,7 @@
     },
     {
       "id": "props.kenney-food.bowl-broth",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bowl-broth.glb",
       "category": "props",
@@ -45992,7 +46697,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46011,7 +46720,7 @@
     },
     {
       "id": "props.kenney-food.bowl-cereal",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bowl-cereal.glb",
       "category": "props",
@@ -46061,7 +46770,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46080,7 +46793,7 @@
     },
     {
       "id": "props.kenney-food.bowl-soup",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bowl-soup.glb",
       "category": "props",
@@ -46130,7 +46843,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46149,7 +46866,7 @@
     },
     {
       "id": "props.kenney-food.bread",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/bread.glb",
       "category": "props",
@@ -46197,7 +46914,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46216,7 +46937,7 @@
     },
     {
       "id": "props.kenney-food.broccoli",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/broccoli.glb",
       "category": "props",
@@ -46265,7 +46986,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46284,7 +47009,7 @@
     },
     {
       "id": "props.kenney-food.burger",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/burger.glb",
       "category": "props",
@@ -46332,7 +47057,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46351,7 +47080,7 @@
     },
     {
       "id": "props.kenney-food.burger-cheese",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/burger-cheese.glb",
       "category": "props",
@@ -46400,7 +47129,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46419,7 +47152,7 @@
     },
     {
       "id": "props.kenney-food.burger-cheese-double",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/burger-cheese-double.glb",
       "category": "props",
@@ -46469,7 +47202,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46488,7 +47225,7 @@
     },
     {
       "id": "props.kenney-food.burger-double",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/burger-double.glb",
       "category": "props",
@@ -46537,7 +47274,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46556,7 +47297,7 @@
     },
     {
       "id": "props.kenney-food.cabbage",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cabbage.glb",
       "category": "props",
@@ -46604,7 +47345,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46623,7 +47368,7 @@
     },
     {
       "id": "props.kenney-food.cake",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cake.glb",
       "category": "props",
@@ -46671,7 +47416,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46690,7 +47439,7 @@
     },
     {
       "id": "props.kenney-food.cake-birthday",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cake-birthday.glb",
       "category": "props",
@@ -46739,7 +47488,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46758,7 +47511,7 @@
     },
     {
       "id": "props.kenney-food.cake-slicer",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cake-slicer.glb",
       "category": "props",
@@ -46807,7 +47560,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46826,7 +47583,7 @@
     },
     {
       "id": "props.kenney-food.can",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/can.glb",
       "category": "props",
@@ -46875,7 +47632,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46894,7 +47655,7 @@
     },
     {
       "id": "props.kenney-food.can-open",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/can-open.glb",
       "category": "props",
@@ -46944,7 +47705,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -46963,7 +47728,7 @@
     },
     {
       "id": "props.kenney-food.can-small",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/can-small.glb",
       "category": "props",
@@ -47013,7 +47778,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47032,7 +47801,7 @@
     },
     {
       "id": "props.kenney-food.candy-bar",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/candy-bar.glb",
       "category": "props",
@@ -47082,7 +47851,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47101,7 +47874,7 @@
     },
     {
       "id": "props.kenney-food.candy-bar-wrapper",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/candy-bar-wrapper.glb",
       "category": "props",
@@ -47152,7 +47925,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47171,7 +47948,7 @@
     },
     {
       "id": "props.kenney-food.carrot",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/carrot.glb",
       "category": "props",
@@ -47220,7 +47997,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47239,7 +48020,7 @@
     },
     {
       "id": "props.kenney-food.carton",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/carton.glb",
       "category": "props",
@@ -47287,7 +48068,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47306,7 +48091,7 @@
     },
     {
       "id": "props.kenney-food.carton-small",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/carton-small.glb",
       "category": "props",
@@ -47355,7 +48140,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47374,7 +48163,7 @@
     },
     {
       "id": "props.kenney-food.cauliflower",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cauliflower.glb",
       "category": "props",
@@ -47423,7 +48212,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47442,7 +48235,7 @@
     },
     {
       "id": "props.kenney-food.celery-stick",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/celery-stick.glb",
       "category": "props",
@@ -47491,7 +48284,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47510,7 +48307,7 @@
     },
     {
       "id": "props.kenney-food.cheese",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cheese.glb",
       "category": "props",
@@ -47558,7 +48355,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47577,7 +48378,7 @@
     },
     {
       "id": "props.kenney-food.cheese-cut",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cheese-cut.glb",
       "category": "props",
@@ -47626,7 +48427,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47645,7 +48450,7 @@
     },
     {
       "id": "props.kenney-food.cheese-slicer",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cheese-slicer.glb",
       "category": "props",
@@ -47694,7 +48499,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47713,7 +48522,7 @@
     },
     {
       "id": "props.kenney-food.cherries",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cherries.glb",
       "category": "props",
@@ -47761,7 +48570,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47780,7 +48593,7 @@
     },
     {
       "id": "props.kenney-food.chinese",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/chinese.glb",
       "category": "props",
@@ -47828,7 +48641,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47847,7 +48664,7 @@
     },
     {
       "id": "props.kenney-food.chocolate",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/chocolate.glb",
       "category": "props",
@@ -47895,7 +48712,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47914,7 +48735,7 @@
     },
     {
       "id": "props.kenney-food.chocolate-wrapper",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/chocolate-wrapper.glb",
       "category": "props",
@@ -47963,7 +48784,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -47982,7 +48807,7 @@
     },
     {
       "id": "props.kenney-food.chopstic-decorative",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/chopstic-decorative.glb",
       "category": "props",
@@ -48031,7 +48856,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48050,7 +48879,7 @@
     },
     {
       "id": "props.kenney-food.chopstick",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/chopstick.glb",
       "category": "props",
@@ -48098,7 +48927,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48117,7 +48950,7 @@
     },
     {
       "id": "props.kenney-food.cocktail",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cocktail.glb",
       "category": "props",
@@ -48165,7 +48998,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48184,7 +49021,7 @@
     },
     {
       "id": "props.kenney-food.coconut",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/coconut.glb",
       "category": "props",
@@ -48232,7 +49069,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48251,7 +49092,7 @@
     },
     {
       "id": "props.kenney-food.coconut-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/coconut-half.glb",
       "category": "props",
@@ -48300,7 +49141,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48319,7 +49164,7 @@
     },
     {
       "id": "props.kenney-food.cookie",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cookie.glb",
       "category": "props",
@@ -48367,7 +49212,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48386,7 +49235,7 @@
     },
     {
       "id": "props.kenney-food.cookie-chocolate",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cookie-chocolate.glb",
       "category": "props",
@@ -48435,7 +49284,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48454,7 +49307,7 @@
     },
     {
       "id": "props.kenney-food.cooking-fork",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cooking-fork.glb",
       "category": "props",
@@ -48503,7 +49356,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48522,7 +49379,7 @@
     },
     {
       "id": "props.kenney-food.cooking-knife",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cooking-knife.glb",
       "category": "props",
@@ -48571,7 +49428,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48590,7 +49451,7 @@
     },
     {
       "id": "props.kenney-food.cooking-knife-chopping",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cooking-knife-chopping.glb",
       "category": "props",
@@ -48640,7 +49501,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48659,7 +49524,7 @@
     },
     {
       "id": "props.kenney-food.cooking-spatula",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cooking-spatula.glb",
       "category": "props",
@@ -48708,7 +49573,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48727,7 +49596,7 @@
     },
     {
       "id": "props.kenney-food.cooking-spoon",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cooking-spoon.glb",
       "category": "props",
@@ -48776,7 +49645,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48795,7 +49668,7 @@
     },
     {
       "id": "props.kenney-food.corn",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/corn.glb",
       "category": "props",
@@ -48844,7 +49717,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48863,7 +49740,7 @@
     },
     {
       "id": "props.kenney-food.corn-dog",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/corn-dog.glb",
       "category": "props",
@@ -48913,7 +49790,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48932,7 +49813,7 @@
     },
     {
       "id": "props.kenney-food.croissant",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/croissant.glb",
       "category": "props",
@@ -48980,7 +49861,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -48999,7 +49884,7 @@
     },
     {
       "id": "props.kenney-food.cup",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cup.glb",
       "category": "props",
@@ -49048,7 +49933,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49067,7 +49956,7 @@
     },
     {
       "id": "props.kenney-food.cup-coffee",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cup-coffee.glb",
       "category": "props",
@@ -49117,7 +50006,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49136,7 +50029,7 @@
     },
     {
       "id": "props.kenney-food.cup-saucer",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cup-saucer.glb",
       "category": "props",
@@ -49186,7 +50079,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49205,7 +50102,7 @@
     },
     {
       "id": "props.kenney-food.cup-tea",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cup-tea.glb",
       "category": "props",
@@ -49255,7 +50152,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49274,7 +50175,7 @@
     },
     {
       "id": "props.kenney-food.cupcake",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cupcake.glb",
       "category": "props",
@@ -49323,7 +50224,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49342,7 +50247,7 @@
     },
     {
       "id": "props.kenney-food.cutting-board",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cutting-board.glb",
       "category": "props",
@@ -49391,7 +50296,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49410,7 +50319,7 @@
     },
     {
       "id": "props.kenney-food.cutting-board-japanese",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cutting-board-japanese.glb",
       "category": "props",
@@ -49460,7 +50369,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49479,7 +50392,7 @@
     },
     {
       "id": "props.kenney-food.cutting-board-round",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/cutting-board-round.glb",
       "category": "props",
@@ -49529,7 +50442,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49548,7 +50465,7 @@
     },
     {
       "id": "props.kenney-food.dim-sum",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/dim-sum.glb",
       "category": "props",
@@ -49597,7 +50514,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49616,7 +50537,7 @@
     },
     {
       "id": "props.kenney-food.donut",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/donut.glb",
       "category": "props",
@@ -49664,7 +50585,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49683,7 +50608,7 @@
     },
     {
       "id": "props.kenney-food.donut-chocolate",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/donut-chocolate.glb",
       "category": "props",
@@ -49732,7 +50657,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49751,7 +50680,7 @@
     },
     {
       "id": "props.kenney-food.donut-sprinkles",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/donut-sprinkles.glb",
       "category": "props",
@@ -49800,7 +50729,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49819,7 +50752,7 @@
     },
     {
       "id": "props.kenney-food.egg",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/egg.glb",
       "category": "props",
@@ -49867,7 +50800,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49886,7 +50823,7 @@
     },
     {
       "id": "props.kenney-food.egg-cooked",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/egg-cooked.glb",
       "category": "props",
@@ -49935,7 +50872,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -49954,7 +50895,7 @@
     },
     {
       "id": "props.kenney-food.egg-cup",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/egg-cup.glb",
       "category": "props",
@@ -50003,7 +50944,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50022,7 +50967,7 @@
     },
     {
       "id": "props.kenney-food.egg-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/egg-half.glb",
       "category": "props",
@@ -50071,7 +51016,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50090,7 +51039,7 @@
     },
     {
       "id": "props.kenney-food.eggplant",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/eggplant.glb",
       "category": "props",
@@ -50139,7 +51088,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50158,7 +51111,7 @@
     },
     {
       "id": "props.kenney-food.fish",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/fish.glb",
       "category": "props",
@@ -50206,7 +51159,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50225,7 +51182,7 @@
     },
     {
       "id": "props.kenney-food.fish-bones",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/fish-bones.glb",
       "category": "props",
@@ -50274,7 +51231,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50293,7 +51254,7 @@
     },
     {
       "id": "props.kenney-food.frappe",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/frappe.glb",
       "category": "props",
@@ -50341,7 +51302,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50360,7 +51325,7 @@
     },
     {
       "id": "props.kenney-food.fries",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/fries.glb",
       "category": "props",
@@ -50408,7 +51373,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50427,7 +51396,7 @@
     },
     {
       "id": "props.kenney-food.fries-empty",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/fries-empty.glb",
       "category": "props",
@@ -50476,7 +51445,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50495,7 +51468,7 @@
     },
     {
       "id": "props.kenney-food.frikandel-speciaal",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/frikandel-speciaal.glb",
       "category": "props",
@@ -50544,7 +51517,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50563,7 +51540,7 @@
     },
     {
       "id": "props.kenney-food.frying-pan",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/frying-pan.glb",
       "category": "props",
@@ -50612,7 +51589,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50631,7 +51612,7 @@
     },
     {
       "id": "props.kenney-food.frying-pan-lid",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/frying-pan-lid.glb",
       "category": "props",
@@ -50681,7 +51662,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50700,7 +51685,7 @@
     },
     {
       "id": "props.kenney-food.ginger-bread",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/ginger-bread.glb",
       "category": "props",
@@ -50749,7 +51734,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50768,7 +51757,7 @@
     },
     {
       "id": "props.kenney-food.ginger-bread-cutter",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/ginger-bread-cutter.glb",
       "category": "props",
@@ -50818,7 +51807,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50837,7 +51830,7 @@
     },
     {
       "id": "props.kenney-food.glass",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/glass.glb",
       "category": "props",
@@ -50885,7 +51878,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50904,7 +51901,7 @@
     },
     {
       "id": "props.kenney-food.glass-wine",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/glass-wine.glb",
       "category": "props",
@@ -50953,7 +51950,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -50972,7 +51973,7 @@
     },
     {
       "id": "props.kenney-food.grapes",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/grapes.glb",
       "category": "props",
@@ -51021,7 +52022,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51040,7 +52045,7 @@
     },
     {
       "id": "props.kenney-food.honey",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/honey.glb",
       "category": "props",
@@ -51088,7 +52093,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51107,7 +52116,7 @@
     },
     {
       "id": "props.kenney-food.hot-dog",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/hot-dog.glb",
       "category": "props",
@@ -51156,7 +52165,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51175,7 +52188,7 @@
     },
     {
       "id": "props.kenney-food.hot-dog-raw",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/hot-dog-raw.glb",
       "category": "props",
@@ -51225,7 +52238,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51244,7 +52261,7 @@
     },
     {
       "id": "props.kenney-food.ice-cream",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/ice-cream.glb",
       "category": "props",
@@ -51293,7 +52310,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51312,7 +52333,7 @@
     },
     {
       "id": "props.kenney-food.ice-cream-cne",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/ice-cream-cne.glb",
       "category": "props",
@@ -51362,7 +52383,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51381,7 +52406,7 @@
     },
     {
       "id": "props.kenney-food.ice-cream-cup",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/ice-cream-cup.glb",
       "category": "props",
@@ -51431,7 +52456,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51450,7 +52479,7 @@
     },
     {
       "id": "props.kenney-food.ice-cream-scoop-chocolate",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/ice-cream-scoop-chocolate.glb",
       "category": "props",
@@ -51501,7 +52530,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51520,7 +52553,7 @@
     },
     {
       "id": "props.kenney-food.ice-cream-scoop-mint",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/ice-cream-scoop-mint.glb",
       "category": "props",
@@ -51571,7 +52604,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51590,7 +52627,7 @@
     },
     {
       "id": "props.kenney-food.knife-block",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/knife-block.glb",
       "category": "props",
@@ -51639,7 +52676,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51658,7 +52699,7 @@
     },
     {
       "id": "props.kenney-food.leek",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/leek.glb",
       "category": "props",
@@ -51706,7 +52747,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51725,7 +52770,7 @@
     },
     {
       "id": "props.kenney-food.lemon",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/lemon.glb",
       "category": "props",
@@ -51774,7 +52819,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51793,7 +52842,7 @@
     },
     {
       "id": "props.kenney-food.lemon-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/lemon-half.glb",
       "category": "props",
@@ -51843,7 +52892,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51862,7 +52915,7 @@
     },
     {
       "id": "props.kenney-food.loaf",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/loaf.glb",
       "category": "props",
@@ -51910,7 +52963,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51929,7 +52986,7 @@
     },
     {
       "id": "props.kenney-food.loaf-baguette",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/loaf-baguette.glb",
       "category": "props",
@@ -51978,7 +53035,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -51997,7 +53058,7 @@
     },
     {
       "id": "props.kenney-food.loaf-round",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/loaf-round.glb",
       "category": "props",
@@ -52046,7 +53107,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52065,7 +53130,7 @@
     },
     {
       "id": "props.kenney-food.lollypop",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/lollypop.glb",
       "category": "props",
@@ -52113,7 +53178,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52132,7 +53201,7 @@
     },
     {
       "id": "props.kenney-food.maki-roe",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/maki-roe.glb",
       "category": "props",
@@ -52181,7 +53250,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52200,7 +53273,7 @@
     },
     {
       "id": "props.kenney-food.maki-salmon",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/maki-salmon.glb",
       "category": "props",
@@ -52249,7 +53322,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52268,7 +53345,7 @@
     },
     {
       "id": "props.kenney-food.maki-vegetable",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/maki-vegetable.glb",
       "category": "props",
@@ -52317,7 +53394,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52336,7 +53417,7 @@
     },
     {
       "id": "props.kenney-food.meat-cooked",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/meat-cooked.glb",
       "category": "props",
@@ -52385,7 +53466,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52404,7 +53489,7 @@
     },
     {
       "id": "props.kenney-food.meat-patty",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/meat-patty.glb",
       "category": "props",
@@ -52453,7 +53538,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52472,7 +53561,7 @@
     },
     {
       "id": "props.kenney-food.meat-raw",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/meat-raw.glb",
       "category": "props",
@@ -52521,7 +53610,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52540,7 +53633,7 @@
     },
     {
       "id": "props.kenney-food.meat-ribs",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/meat-ribs.glb",
       "category": "props",
@@ -52589,7 +53682,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52608,7 +53705,7 @@
     },
     {
       "id": "props.kenney-food.meat-sausage",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/meat-sausage.glb",
       "category": "props",
@@ -52657,7 +53754,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52676,7 +53777,7 @@
     },
     {
       "id": "props.kenney-food.meat-tenderizer",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/meat-tenderizer.glb",
       "category": "props",
@@ -52725,7 +53826,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52744,7 +53849,7 @@
     },
     {
       "id": "props.kenney-food.mincemeat-pie",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/mincemeat-pie.glb",
       "category": "props",
@@ -52793,7 +53898,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52812,7 +53921,7 @@
     },
     {
       "id": "props.kenney-food.mortar",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/mortar.glb",
       "category": "props",
@@ -52860,7 +53969,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52879,7 +53992,7 @@
     },
     {
       "id": "props.kenney-food.mortar-pestle",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/mortar-pestle.glb",
       "category": "props",
@@ -52928,7 +54041,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -52947,7 +54064,7 @@
     },
     {
       "id": "props.kenney-food.muffin",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/muffin.glb",
       "category": "props",
@@ -52995,7 +54112,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53014,7 +54135,7 @@
     },
     {
       "id": "props.kenney-food.mug",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/mug.glb",
       "category": "props",
@@ -53062,7 +54183,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53081,7 +54206,7 @@
     },
     {
       "id": "props.kenney-food.mushroom",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/mushroom.glb",
       "category": "props",
@@ -53129,7 +54254,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53148,7 +54277,7 @@
     },
     {
       "id": "props.kenney-food.mushroom-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/mushroom-half.glb",
       "category": "props",
@@ -53197,7 +54326,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53216,7 +54349,7 @@
     },
     {
       "id": "props.kenney-food.mussel",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/mussel.glb",
       "category": "props",
@@ -53264,7 +54397,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53283,7 +54420,7 @@
     },
     {
       "id": "props.kenney-food.mussel-open",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/mussel-open.glb",
       "category": "props",
@@ -53332,7 +54469,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53351,7 +54492,7 @@
     },
     {
       "id": "props.kenney-food.onion",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/onion.glb",
       "category": "props",
@@ -53400,7 +54541,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53419,7 +54564,7 @@
     },
     {
       "id": "props.kenney-food.onion-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/onion-half.glb",
       "category": "props",
@@ -53469,7 +54614,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53488,7 +54637,7 @@
     },
     {
       "id": "props.kenney-food.orange",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/orange.glb",
       "category": "props",
@@ -53537,7 +54686,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53556,7 +54709,7 @@
     },
     {
       "id": "props.kenney-food.pan",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pan.glb",
       "category": "props",
@@ -53605,7 +54758,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53624,7 +54781,7 @@
     },
     {
       "id": "props.kenney-food.pan-stew",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pan-stew.glb",
       "category": "props",
@@ -53674,7 +54831,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53693,7 +54854,7 @@
     },
     {
       "id": "props.kenney-food.pancakes",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pancakes.glb",
       "category": "props",
@@ -53742,7 +54903,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53761,7 +54926,7 @@
     },
     {
       "id": "props.kenney-food.paprika",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/paprika.glb",
       "category": "props",
@@ -53809,7 +54974,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53828,7 +54997,7 @@
     },
     {
       "id": "props.kenney-food.paprika-slice",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/paprika-slice.glb",
       "category": "props",
@@ -53877,7 +55046,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53896,7 +55069,7 @@
     },
     {
       "id": "props.kenney-food.peanut-butter",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/peanut-butter.glb",
       "category": "props",
@@ -53946,7 +55119,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -53965,7 +55142,7 @@
     },
     {
       "id": "props.kenney-food.pear",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pear.glb",
       "category": "props",
@@ -54014,7 +55191,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54033,7 +55214,7 @@
     },
     {
       "id": "props.kenney-food.pear-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pear-half.glb",
       "category": "props",
@@ -54083,7 +55264,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54102,7 +55287,7 @@
     },
     {
       "id": "props.kenney-food.pepper",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pepper.glb",
       "category": "props",
@@ -54151,7 +55336,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54170,7 +55359,7 @@
     },
     {
       "id": "props.kenney-food.pepper-mill",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pepper-mill.glb",
       "category": "props",
@@ -54220,7 +55409,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54239,7 +55432,7 @@
     },
     {
       "id": "props.kenney-food.pie",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pie.glb",
       "category": "props",
@@ -54287,7 +55480,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54306,7 +55503,7 @@
     },
     {
       "id": "props.kenney-food.pineapple",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pineapple.glb",
       "category": "props",
@@ -54355,7 +55552,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54374,7 +55575,7 @@
     },
     {
       "id": "props.kenney-food.pizza",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pizza.glb",
       "category": "props",
@@ -54422,7 +55623,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54441,7 +55646,7 @@
     },
     {
       "id": "props.kenney-food.pizza-box",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pizza-box.glb",
       "category": "props",
@@ -54490,7 +55695,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54509,7 +55718,7 @@
     },
     {
       "id": "props.kenney-food.pizza-cutter",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pizza-cutter.glb",
       "category": "props",
@@ -54558,7 +55767,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54577,7 +55790,7 @@
     },
     {
       "id": "props.kenney-food.plate",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/plate.glb",
       "category": "props",
@@ -54626,7 +55839,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54645,7 +55862,7 @@
     },
     {
       "id": "props.kenney-food.plate-broken",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/plate-broken.glb",
       "category": "props",
@@ -54695,7 +55912,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54714,7 +55935,7 @@
     },
     {
       "id": "props.kenney-food.plate-deep",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/plate-deep.glb",
       "category": "props",
@@ -54764,7 +55985,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54783,7 +56008,7 @@
     },
     {
       "id": "props.kenney-food.plate-dinner",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/plate-dinner.glb",
       "category": "props",
@@ -54833,7 +56058,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54852,7 +56081,7 @@
     },
     {
       "id": "props.kenney-food.plate-rectangle",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/plate-rectangle.glb",
       "category": "props",
@@ -54902,7 +56131,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54921,7 +56154,7 @@
     },
     {
       "id": "props.kenney-food.plate-sauerkraut",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/plate-sauerkraut.glb",
       "category": "props",
@@ -54971,7 +56204,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -54990,7 +56227,7 @@
     },
     {
       "id": "props.kenney-food.popsicle",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/popsicle.glb",
       "category": "props",
@@ -55038,7 +56275,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55057,7 +56298,7 @@
     },
     {
       "id": "props.kenney-food.popsicle-chocolate",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/popsicle-chocolate.glb",
       "category": "props",
@@ -55106,7 +56347,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55125,7 +56370,7 @@
     },
     {
       "id": "props.kenney-food.popsicle-stick",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/popsicle-stick.glb",
       "category": "props",
@@ -55174,7 +56419,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55193,7 +56442,7 @@
     },
     {
       "id": "props.kenney-food.pot",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pot.glb",
       "category": "props",
@@ -55242,7 +56491,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55261,7 +56514,7 @@
     },
     {
       "id": "props.kenney-food.pot-lid",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pot-lid.glb",
       "category": "props",
@@ -55311,7 +56564,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55330,7 +56587,7 @@
     },
     {
       "id": "props.kenney-food.pot-stew",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pot-stew.glb",
       "category": "props",
@@ -55380,7 +56637,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55399,7 +56660,7 @@
     },
     {
       "id": "props.kenney-food.pot-stew-lid",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pot-stew-lid.glb",
       "category": "props",
@@ -55450,7 +56711,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55469,7 +56734,7 @@
     },
     {
       "id": "props.kenney-food.pudding",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pudding.glb",
       "category": "props",
@@ -55517,7 +56782,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55536,7 +56805,7 @@
     },
     {
       "id": "props.kenney-food.pumpkin",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pumpkin.glb",
       "category": "props",
@@ -55585,7 +56854,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55604,7 +56877,7 @@
     },
     {
       "id": "props.kenney-food.pumpkin-basic",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/pumpkin-basic.glb",
       "category": "props",
@@ -55654,7 +56927,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55673,7 +56950,7 @@
     },
     {
       "id": "props.kenney-food.radish",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/radish.glb",
       "category": "props",
@@ -55722,7 +56999,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55741,7 +57022,7 @@
     },
     {
       "id": "props.kenney-food.rice-ball",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/rice-ball.glb",
       "category": "props",
@@ -55790,7 +57071,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55809,7 +57094,7 @@
     },
     {
       "id": "props.kenney-food.rolling-pin",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/rollingPin.glb",
       "category": "props",
@@ -55858,7 +57143,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55877,7 +57166,7 @@
     },
     {
       "id": "props.kenney-food.salad",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/salad.glb",
       "category": "props",
@@ -55925,7 +57214,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -55944,7 +57237,7 @@
     },
     {
       "id": "props.kenney-food.sandwich",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/sandwich.glb",
       "category": "props",
@@ -55992,7 +57285,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56011,7 +57308,7 @@
     },
     {
       "id": "props.kenney-food.sausage",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/sausage.glb",
       "category": "props",
@@ -56059,7 +57356,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56078,7 +57379,7 @@
     },
     {
       "id": "props.kenney-food.sausage-half",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/sausage-half.glb",
       "category": "props",
@@ -56127,7 +57428,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56146,7 +57451,7 @@
     },
     {
       "id": "props.kenney-food.shaker-pepper",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/shaker-pepper.glb",
       "category": "props",
@@ -56195,7 +57500,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56214,7 +57523,7 @@
     },
     {
       "id": "props.kenney-food.shaker-salt",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/shaker-salt.glb",
       "category": "props",
@@ -56263,7 +57572,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56282,7 +57595,7 @@
     },
     {
       "id": "props.kenney-food.skewer",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/skewer.glb",
       "category": "props",
@@ -56330,7 +57643,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56349,7 +57666,7 @@
     },
     {
       "id": "props.kenney-food.skewer-vegetables",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/skewer-vegetables.glb",
       "category": "props",
@@ -56398,7 +57715,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56417,7 +57738,7 @@
     },
     {
       "id": "props.kenney-food.soda",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/soda.glb",
       "category": "props",
@@ -56465,7 +57786,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56484,7 +57809,7 @@
     },
     {
       "id": "props.kenney-food.soda-bottle",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/soda-bottle.glb",
       "category": "props",
@@ -56533,7 +57858,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56552,7 +57881,7 @@
     },
     {
       "id": "props.kenney-food.soda-can",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/soda-can.glb",
       "category": "props",
@@ -56601,7 +57930,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56620,7 +57953,7 @@
     },
     {
       "id": "props.kenney-food.soda-can-crushed",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/soda-can-crushed.glb",
       "category": "props",
@@ -56670,7 +58003,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56689,7 +58026,7 @@
     },
     {
       "id": "props.kenney-food.soda-glass",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/soda-glass.glb",
       "category": "props",
@@ -56738,7 +58075,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56757,7 +58098,7 @@
     },
     {
       "id": "props.kenney-food.soy",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/soy.glb",
       "category": "props",
@@ -56805,7 +58146,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56824,7 +58169,7 @@
     },
     {
       "id": "props.kenney-food.steamer",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/steamer.glb",
       "category": "props",
@@ -56872,7 +58217,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56891,7 +58240,7 @@
     },
     {
       "id": "props.kenney-food.strawberry",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/strawberry.glb",
       "category": "props",
@@ -56940,7 +58289,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -56959,7 +58312,7 @@
     },
     {
       "id": "props.kenney-food.styrofoam",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/styrofoam.glb",
       "category": "props",
@@ -57007,7 +58360,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57026,7 +58383,7 @@
     },
     {
       "id": "props.kenney-food.styrofoam-dinner",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/styrofoam-dinner.glb",
       "category": "props",
@@ -57075,7 +58432,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57094,7 +58455,7 @@
     },
     {
       "id": "props.kenney-food.sub",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/sub.glb",
       "category": "props",
@@ -57142,7 +58503,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57161,7 +58526,7 @@
     },
     {
       "id": "props.kenney-food.sundae",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/sundae.glb",
       "category": "props",
@@ -57209,7 +58574,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57228,7 +58597,7 @@
     },
     {
       "id": "props.kenney-food.sushi-egg",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/sushi-egg.glb",
       "category": "props",
@@ -57277,7 +58646,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57296,7 +58669,7 @@
     },
     {
       "id": "props.kenney-food.sushi-salmon",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/sushi-salmon.glb",
       "category": "props",
@@ -57345,7 +58718,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57364,7 +58741,7 @@
     },
     {
       "id": "props.kenney-food.taco",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/taco.glb",
       "category": "props",
@@ -57412,7 +58789,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57431,7 +58812,7 @@
     },
     {
       "id": "props.kenney-food.tajine",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/tajine.glb",
       "category": "props",
@@ -57479,7 +58860,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57498,7 +58883,7 @@
     },
     {
       "id": "props.kenney-food.tajine-lid",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/tajine-lid.glb",
       "category": "props",
@@ -57547,7 +58932,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57566,7 +58955,7 @@
     },
     {
       "id": "props.kenney-food.tomato",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/tomato.glb",
       "category": "props",
@@ -57615,7 +59004,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57634,7 +59027,7 @@
     },
     {
       "id": "props.kenney-food.tomato-slice",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/tomato-slice.glb",
       "category": "props",
@@ -57684,7 +59077,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57703,7 +59100,7 @@
     },
     {
       "id": "props.kenney-food.turkey",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/turkey.glb",
       "category": "props",
@@ -57751,7 +59148,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57770,7 +59171,7 @@
     },
     {
       "id": "props.kenney-food.utensil-fork",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/utensil-fork.glb",
       "category": "props",
@@ -57819,7 +59220,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57838,7 +59243,7 @@
     },
     {
       "id": "props.kenney-food.utensil-knife",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/utensil-knife.glb",
       "category": "props",
@@ -57887,7 +59292,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57906,7 +59315,7 @@
     },
     {
       "id": "props.kenney-food.utensil-spoon",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/utensil-spoon.glb",
       "category": "props",
@@ -57955,7 +59364,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -57974,7 +59387,7 @@
     },
     {
       "id": "props.kenney-food.waffle",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/waffle.glb",
       "category": "props",
@@ -58022,7 +59435,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -58041,7 +59458,7 @@
     },
     {
       "id": "props.kenney-food.watermelon",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/watermelon.glb",
       "category": "props",
@@ -58090,7 +59507,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -58109,7 +59530,7 @@
     },
     {
       "id": "props.kenney-food.whipped-cream",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/whipped-cream.glb",
       "category": "props",
@@ -58158,7 +59579,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -58177,7 +59602,7 @@
     },
     {
       "id": "props.kenney-food.whisk",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/whisk.glb",
       "category": "props",
@@ -58225,7 +59650,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -58244,7 +59673,7 @@
     },
     {
       "id": "props.kenney-food.whole-ham",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/whole-ham.glb",
       "category": "props",
@@ -58293,7 +59722,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -58312,7 +59745,7 @@
     },
     {
       "id": "props.kenney-food.wholer-ham",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/wholer-ham.glb",
       "category": "props",
@@ -58361,7 +59794,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -58380,7 +59817,7 @@
     },
     {
       "id": "props.kenney-food.wine-red",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/wine-red.glb",
       "category": "props",
@@ -58429,7 +59866,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -58448,7 +59889,7 @@
     },
     {
       "id": "props.kenney-food.wine-white",
-      "version": 1,
+      "version": 2,
       "sourceId": "kenney.food-kit",
       "sourceFile": "kenney.food-kit/Models/GLB format/wine-white.glb",
       "category": "props",
@@ -58497,7 +59938,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -61163,7 +62608,7 @@
     },
     {
       "id": "props.vn-props.vn-ac-unit",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-ac-unit.glb",
       "category": "props",
@@ -61214,7 +62659,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -61233,7 +62682,7 @@
     },
     {
       "id": "props.vn-props.vn-market-stall",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-market-stall.glb",
       "category": "props",
@@ -61284,7 +62733,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -61303,7 +62756,7 @@
     },
     {
       "id": "props.vn-props.vn-parasol",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-parasol.glb",
       "category": "props",
@@ -61354,7 +62807,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -61373,7 +62830,7 @@
     },
     {
       "id": "props.vn-props.vn-pho-bowl",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-pho-bowl.glb",
       "category": "props",
@@ -61424,7 +62881,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -61443,7 +62904,7 @@
     },
     {
       "id": "props.vn-props.vn-rice-cooker",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-rice-cooker.glb",
       "category": "props",
@@ -61494,7 +62955,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -61513,7 +62978,7 @@
     },
     {
       "id": "props.vn-props.vn-utility-pole",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-utility-pole.glb",
       "category": "props",
@@ -61564,7 +63029,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -61583,7 +63052,7 @@
     },
     {
       "id": "props.vn-props.vn-water-tank",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-water-tank.glb",
       "category": "props",
@@ -61634,7 +63103,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",
@@ -62724,7 +64197,7 @@
     },
     {
       "id": "vehicles.vn-props.vn-motorbike",
-      "version": 1,
+      "version": 2,
       "sourceId": "manual.vn-props",
       "sourceFile": "manual.vn-props/vn-motorbike.glb",
       "category": "vehicles",
@@ -62774,7 +64247,11 @@
       },
       "skeleton": null,
       "animations": [],
-      "validation": null,
+      "validation": {
+        "errors": 0,
+        "warnings": 0,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
       "processing": {
         "status": "processed",
         "profile": "standard",

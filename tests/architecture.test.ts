@@ -94,7 +94,9 @@ describe('apartment-aware simulation', () => {
     const sim = new Simulation(layout, residents(), { seed: 'private', startHour: 20 });
     for (const a of sim.agents) {
       const room = layout.nav.node(a.node).roomId!;
-      expect(a.role === 'guard' ? room : aptOf.get(room), a.id).toBe(a.home);
+      // guards spawn in their room; apartment residents spawn in their apartment; shop/room residents spawn in that room
+      const actual = a.role === 'guard' ? room : (aptOf.get(room) ?? room);
+      expect(actual, a.id).toBe(a.home);
     }
     for (let i = 0; i < 8; i++)
       sim.handleLiveEvent({ id: `j${i}`, source: 'test', type: 'join', userId: `v${i}`, username: `Khách ${i}`, timestamp: 0, payload: {} });

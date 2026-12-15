@@ -28,7 +28,7 @@ export function Effects() {
       ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1, scale: 1 });
       c.addPass(ao);
     }
-    if (q.bloom) c.addPass(new UnrealBloomPass(new Vector2(256, 256), 0.32, 0.55, 1.0));
+    if (q.bloom) c.addPass(new UnrealBloomPass(new Vector2(256, 256), 0.12, 0.4, 1.25));
     c.addPass(new OutputPass());
     return c;
   }, [gl, scene, camera, q, direct]);

@@ -30,6 +30,9 @@ export interface UiState {
   focusFloor: string | null;
   focusRoom: string | null;
   focusApartment: string | null;
+  isolate: boolean;
+  topdown: boolean;
+  lowWalls: boolean;
   view: ViewMode;
   followAgent: string | null;
   showNav: boolean;
@@ -58,6 +61,9 @@ export const useUi = create<UiState>((set) => ({
   focusFloor: params.get('floor'),
   focusRoom: params.get('room'),
   focusApartment: params.get('apartment') ? (params.get('apartment')!.startsWith('apt-') ? params.get('apartment') : `apt-${params.get('apartment')}`) : null,
+  isolate: params.has('isolate'),
+  topdown: params.has('topdown'),
+  lowWalls: params.get('wallheight') === 'low',
   view: (['exterior', 'cutaway', 'circulation'] as const).find((v) => v === params.get('view')) ?? 'cutaway',
   followAgent: params.get('follow'),
   showNav: params.has('nav'),

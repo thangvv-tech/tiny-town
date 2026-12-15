@@ -9,7 +9,9 @@ export interface AppearanceConfig {
   bodyTints: string[];
   guardBodyTint: string;
   headTint: string;
-  mesh: { body: string; head: string; headBone: string; faceSocket: { y: number; z: number } };
+  mesh: { body: string; head: string; headBone: string; faceSocket: { y: number; z: number }; accessoryScale?: number };
+  residentAccessoryChance?: number; // 0–1; default 0 (guards always get accessory, residents never)
+  accessoryTint?: string; // hex color multiplied into all accessory mesh materials
   animations: { idle: string; authoredClips: boolean };
 }
 
@@ -39,7 +41,8 @@ export function generateAppearance(seed: string, registry: AssetRegistry, role: 
   const body = rng.pick(pools.bodies);
   const head = rng.pick(pools.heads);
   const guardAcc = pools.accessories.filter((a) => config.guardAccessoryIdSuffixes.some((suffix) => a.id.endsWith(suffix))).map((a) => a.id);
-  const accessories = role === 'guard' ? guardAcc : rng.next() < 0.35 && pools.accessories.length ? [rng.pick(pools.accessories).id] : [];
+  const residentChance = config.residentAccessoryChance ?? 0;
+  const accessories = role === 'guard' ? guardAcc : rng.next() < residentChance && pools.accessories.length ? [rng.pick(pools.accessories).id] : [];
   return CharacterAppearance.parse({
     seed,
     registryVersion: registry.version,

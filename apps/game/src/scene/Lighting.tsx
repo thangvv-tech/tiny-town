@@ -128,20 +128,25 @@ export function Lighting({ world, atmos }: { world: GameWorld; atmos: { current:
     scene.environmentIntensity = s.env * (1 - r * 0.4);
     if (hemi.current && !quality.env) hemi.current.intensity = s.hemiIntensity + s.env * 0.6; // no HDRI: hemisphere carries its share
     const fogColor = s.fog.clone().lerp(rainFog, r);
-    sky.update(
-      s.sky.clone().lerp(fogColor, r * 0.6),
-      s.horizon.clone().lerp(fogColor, r * 0.8),
-      s.sunColor,
-      Math.max(-1, Math.min(1, s.sunDir[0] * 1.4)),
-      s.sunElevation,
-      s.night,
-    );
-    scene.background = sky.texture;
-    if (!scene.fog) scene.fog = new Fog(s.fog, 90, 220); // only the distant ground fades; building sits ~60 m from camera
-    const fog = scene.fog as Fog;
-    fog.color.copy(fogColor);
-    fog.near = 90 - r * (90 - (wr?.fogNear ?? 90));
-    fog.far = 220 - r * (220 - (wr?.fogFar ?? 220));
+    if (useUi.getState().isolate) {
+      scene.background = new Color(s.night > 0.5 ? '#18202c' : '#e8ecf0');
+      scene.fog = null;
+    } else {
+      sky.update(
+        s.sky.clone().lerp(fogColor, r * 0.6),
+        s.horizon.clone().lerp(fogColor, r * 0.8),
+        s.sunColor,
+        Math.max(-1, Math.min(1, s.sunDir[0] * 1.4)),
+        s.sunElevation,
+        s.night,
+      );
+      scene.background = sky.texture;
+      if (!scene.fog) scene.fog = new Fog(s.fog, 90, 220); // only the distant ground fades; building sits ~60 m from camera
+      const fog = scene.fog as Fog;
+      fog.color.copy(fogColor);
+      fog.near = 90 - r * (90 - (wr?.fogNear ?? 90));
+      fog.far = 220 - r * (220 - (wr?.fogFar ?? 220));
+    }
     gl.toneMappingExposure = s.exposure * (1 - r * (1 - (wr?.exposure ?? 1)));
   });
 

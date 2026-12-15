@@ -5,8 +5,9 @@ import { Model, Stage, type ModelInfo, type ViewOptions } from './Viewer.tsx';
 import gameConfig from '../../../configs/game.json';
 import { CharacterTab } from './Characters.tsx';
 import { ReportTab } from './Report.tsx';
+import { WorldEditor } from './WorldEditor.tsx';
 
-type Tab = 'catalog' | 'characters' | 'report';
+type Tab = 'catalog' | 'characters' | 'report' | 'editor';
 
 const kb = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(2)} MB` : `${(n / 1024).toFixed(1)} KB`);
 
@@ -20,9 +21,9 @@ export function App({ registry }: { registry: AssetRegistry }) {
           <span>{gameConfig.brand.highlight}</span> <small>{gameConfig.brand.assetStudio}</small>
         </b>
         <nav className="tabs">
-          {(['catalog', 'characters', 'report'] as Tab[]).map((t) => (
+          {(['catalog', 'characters', 'report', 'editor'] as Tab[]).map((t) => (
             <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
-              {t === 'catalog' ? 'Catalog' : t === 'characters' ? 'Character generator' : 'Missing & report'}
+              {t === 'catalog' ? 'Catalog' : t === 'characters' ? 'Character generator' : t === 'editor' ? 'World Editor' : 'Missing & report'}
             </button>
           ))}
         </nav>
@@ -33,6 +34,7 @@ export function App({ registry }: { registry: AssetRegistry }) {
       {tab === 'catalog' && <Catalog registry={registry} />}
       {tab === 'characters' && <CharacterTab registry={registry} />}
       {tab === 'report' && <ReportTab registry={registry} />}
+      {tab === 'editor' && <WorldEditor registry={registry} />}
     </div>
   );
 }

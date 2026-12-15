@@ -31,61 +31,6 @@
       "license": "CC0-1.0",
       "status": "manual-required",
       "reason": "itch.io name-your-price dialog (manual). Same rig caveat as UAL1."
-    },
-    {
-      "id": "alleybits.pho-dining-set",
-      "name": "Pho Dining Set – Free Low Poly Asian Street Food",
-      "sourcePage": "https://alleybits.itch.io/pho-dining-set-free-low-poly-asian-street-food",
-      "license": "VERIFY-BEFORE-USE",
-      "status": "manual-required",
-      "artDirectionNote": "Verify style matches Kenney flat-color. If gradient/textured, do NOT mix with Kenney props in same room.",
-      "reason": "itch.io free download requires browser interaction. Go to the page, click Download, save ZIP to assets/sources/manual/alleybits.pho-dining-set.zip. BEFORE importing: open a GLB in gltf.report or Three.js viewer to confirm flat-shaded low-poly compatible with Kenney style. License must explicitly allow commercial use.",
-      "importHint": "Food props: pho bowl, chopsticks, condiment bottles. Priority HIGH — covers Section C of the VN asset spec.",
-      "expectedFile": "alleybits.pho-dining-set.zip"
-    },
-    {
-      "id": "alleybits.japan-street-modular-lite",
-      "name": "Japan Street Modular Pack Lite – Narrow Alley",
-      "sourcePage": "https://alleybits.itch.io/japan-street-modular-pack-lite-narrow-alley",
-      "license": "VERIFY-BEFORE-USE",
-      "status": "manual-required",
-      "artDirectionNote": "Japanese alley props. MUST visually compare against Kenney building modules before import. Scale and shading style may differ.",
-      "reason": "itch.io free download (browser interaction required). Save to assets/sources/manual/alleybits.japan-street-modular-lite.zip. Verify: (1) license allows commercial use, (2) flat-shaded low-poly style, (3) scale compatible with Kenney 2m grid.",
-      "importHint": "Modular alley props reusable for Vietnamese ngõ scenes: signs, vending machines, lanterns, stairs.",
-      "expectedFile": "alleybits.japan-street-modular-lite.zip"
-    },
-    {
-      "id": "phobitstudio.vietnam-street-low-poly",
-      "name": "Vietnam Street Low Poly – Free",
-      "sourcePage": "https://phobitstudio.itch.io/vietnam-street-low-poly-free",
-      "license": "VERIFY-BEFORE-USE",
-      "status": "manual-required",
-      "artDirectionNote": "CRITICAL: phobitstudio assets may have a more detailed or different style than Kenney. Do a visual comparison before committing. Reject any asset with photorealistic textures or non-flat shading.",
-      "reason": "itch.io free download (browser interaction). Save to assets/sources/manual/phobitstudio.vietnam-street-low-poly.zip. Verify license for commercial use explicitly (not just 'free'). Check style in viewer before importing.",
-      "importHint": "Vietnamese street architecture: nhà phố facades, balconies, street signs. Priority HIGH if style is compatible.",
-      "expectedFile": "phobitstudio.vietnam-street-low-poly.zip"
-    },
-    {
-      "id": "phobitstudio.vietnamese-street-food",
-      "name": "Vietnamese Street Food – Free",
-      "sourcePage": "https://phobitstudio.itch.io/vietnamese-street-food-free",
-      "license": "VERIFY-BEFORE-USE",
-      "status": "manual-required",
-      "artDirectionNote": "Same style caveat as phobitstudio.vietnam-street-low-poly. Visual check mandatory.",
-      "reason": "itch.io free download. Save to assets/sources/manual/phobitstudio.vietnamese-street-food.zip. License and style check before import.",
-      "importHint": "Food stalls, bún bò, bánh mì props. Priority HIGH for Section C/D coverage.",
-      "expectedFile": "phobitstudio.vietnamese-street-food.zip"
-    },
-    {
-      "id": "kobo-assets.japanese-town-buildings",
-      "name": "Japanese Town Buildings",
-      "sourcePage": "https://kobo-assets.itch.io/japanese-town-buildings",
-      "license": "VERIFY-BEFORE-USE",
-      "status": "manual-required",
-      "artDirectionNote": "Japanese != Vietnamese. Only import props usable in Vietnamese context (generic low-rise shops, sliding doors, roof tiles). Reject anime/Japanese-only cultural items.",
-      "reason": "itch.io free download. Save to assets/sources/manual/kobo-assets.japanese-town-buildings.zip. Verify: commercial license, flat-shaded style, scale compatibility.",
-      "importHint": "Low-rise commercial buildings with modular facades. Useful only if style matches Kenney. Low priority.",
-      "expectedFile": "kobo-assets.japanese-town-buildings.zip"
     }
   ]
 }

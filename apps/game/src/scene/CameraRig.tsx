@@ -60,9 +60,11 @@ export function directorShot(world: GameWorld, elapsed: number): Shot {
   };
 }
 
-function viewFor(layout: WorldLayout, cfg: GameWorld['camera'], aspect: number, shot: Shot, safe: { top: number; bottom: number }): View {
+function viewFor(layout: WorldLayout, cfg: GameWorld['camera'], aspect: number, shot: Shot, safe: { top: number; bottom: number }, elevOverride?: number, yawOverride?: number): View {
   const { mode, floor, room } = shot;
-  const fit = (min: number[], max: number[], padding: number) => fitBox(min, max, aspect, cfg.elevationDeg, padding, cfg.yawDeg, safe);
+  const elev = elevOverride ?? cfg.elevationDeg;
+  const yaw = yawOverride ?? cfg.yawDeg;
+  const fit = (min: number[], max: number[], padding: number) => fitBox(min, max, aspect, elev, padding, yaw, safe);
   if (mode === 'apartment' && shot.apartment) {
     const rs = layout.rooms.filter((r) => layout.config.floors.some((f) => f.rooms.some((x) => x.id === r.id && x.apartment === shot.apartment)));
     if (rs.length) {
@@ -141,7 +143,9 @@ export function CameraRig({ world }: { world: GameWorld }) {
     cameraState.view =
       ui.view === 'circulation' ? 'cutaway' : shot.mode === 'exterior' ? 'exterior' : !ev && ui.cameraMode === 'auto' ? (shot.view ?? 'cutaway') : ui.view;
     const safe = presentation ? world.live.cameraSafe : { top: 0, bottom: 0 };
-    const want = viewFor(world.layout, cfg, aspect, shot, safe);
+    const elevOverride = ui.topdown ? 86 : ui.isolate ? 38 : undefined;
+    const yawOverride = ui.topdown ? 0 : ui.isolate ? -22 : undefined;
+    const want = viewFor(world.layout, cfg, aspect, shot, safe, elevOverride, yawOverride);
     cameraState.shot = shot;
     want.height = Math.min(cfg.visibleHeight.max, Math.max(cfg.visibleHeight.min, want.height * zoom.current));
     want.target.clamp(new Vector3(...cfg.bounds.min), new Vector3(...cfg.bounds.max));
@@ -153,8 +157,8 @@ export function CameraRig({ world }: { world: GameWorld }) {
     cameraState.target.copy(cur.current.target);
     cameraState.aspect = aspect;
 
-    const el = (cfg.elevationDeg * Math.PI) / 180;
-    const yaw = (cfg.yawDeg * Math.PI) / 180;
+    const el = ((elevOverride ?? cfg.elevationDeg) * Math.PI) / 180;
+    const yaw = ((yawOverride ?? cfg.yawDeg) * Math.PI) / 180;
     const dir = new Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el));
     c.position.copy(cur.current.target).addScaledVector(dir, cfg.distance);
     c.lookAt(cur.current.target);

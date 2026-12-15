@@ -1,0 +1,15 @@
+{
+  "name": "@scene-kit/world-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@scene-kit/asset-core": "workspace:*",
+    "@scene-kit/character-engine": "workspace:*",
+    "@scene-kit/world-engine": "workspace:*",
+    "@react-three/fiber": "9.8.2",
+    "react": "19.3.1",
+    "three": "0.187.0"
+  }
+}

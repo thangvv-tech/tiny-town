@@ -930,7 +930,9 @@
       "import": {
         "key": "kenney-food",
         "root": "Models/GLB format/",
-        "extensions": [".glb"],
+        "extensions": [
+          ".glb"
+        ],
         "unitScale": 1.0,
         "pivot": "bottom-center",
         "rules": [
@@ -938,21 +940,29 @@
             "match": "^(apple|banana|orange|lemon|strawberry|grape|watermelon|pineapple|mango|advocado|avocado|beet|broccoli|carrot|corn|eggplant|garlic|lettuce|onion|pea|pepper|potato|radish|tomato|turnip|pumpkin|cucumber|artichoke|asparagus|cauliflower)",
             "category": "props",
             "subcategory": "food",
-            "tags": ["food", "produce"],
+            "tags": [
+              "food",
+              "produce"
+            ],
             "skip": false
           },
           {
             "match": "^(bowl|plate|cup|bottle|can|jar|barrel|bag|tray|pan|pot)",
             "category": "props",
             "subcategory": "food",
-            "tags": ["food", "container"],
+            "tags": [
+              "food",
+              "container"
+            ],
             "skip": false
           },
           {
             "match": "^(bread|cake|cookie|donut|egg|fish|meat|bacon|burger|hotdog|pizza|sausage|steak|chicken|shrimp|sushi|taco|waffle|noodle|rice|soup)",
             "category": "props",
             "subcategory": "food",
-            "tags": ["food"],
+            "tags": [
+              "food"
+            ],
             "skip": false
           },
           {
@@ -966,7 +976,9 @@
             "match": ".*",
             "category": "props",
             "subcategory": "food",
-            "tags": ["food"],
+            "tags": [
+              "food"
+            ],
             "skip": false
           }
         ]
@@ -993,7 +1005,9 @@
       "import": {
         "key": "kenney-commercial",
         "root": "Models/GLB format/",
-        "extensions": [".glb"],
+        "extensions": [
+          ".glb"
+        ],
         "unitScale": 4.0,
         "pivot": "bottom-center",
         "rules": [
@@ -1008,21 +1022,29 @@
             "match": "^(building|facade|store|shop)",
             "category": "architecture",
             "subcategory": "commercial",
-            "tags": ["building", "commercial"],
+            "tags": [
+              "building",
+              "commercial"
+            ],
             "skip": false
           },
           {
             "match": "^(awning|canopy|sign|billboard)",
             "category": "props",
             "subcategory": "signage",
-            "tags": ["sign", "exterior"],
+            "tags": [
+              "sign",
+              "exterior"
+            ],
             "skip": false
           },
           {
             "match": ".*",
             "category": "architecture",
             "subcategory": "commercial",
-            "tags": ["commercial"],
+            "tags": [
+              "commercial"
+            ],
             "skip": false
           }
         ]
@@ -1050,7 +1072,9 @@
       "import": {
         "key": "vn-props",
         "root": "",
-        "extensions": [".glb"],
+        "extensions": [
+          ".glb"
+        ],
         "unitScale": 1.0,
         "pivot": "bottom-center",
         "rules": [
@@ -1058,42 +1082,139 @@
             "match": "^vn-(plastic-stool|plastic-chair|plastic-table)",
             "category": "furniture",
             "subcategory": "vietnamese-street",
-            "tags": ["vietnamese", "street-food", "plastic"],
+            "tags": [
+              "vietnamese",
+              "street-food",
+              "plastic"
+            ],
             "skip": false
           },
           {
             "match": "^vn-motorbike",
             "category": "vehicles",
             "subcategory": "motorbike",
-            "tags": ["vietnamese", "motorbike", "vehicle"],
+            "tags": [
+              "vietnamese",
+              "motorbike",
+              "vehicle"
+            ],
             "skip": false
           },
           {
             "match": "^vn-(market-stall|parasol|street)",
             "category": "props",
             "subcategory": "street-furniture",
-            "tags": ["vietnamese", "street", "market"],
+            "tags": [
+              "vietnamese",
+              "street",
+              "market"
+            ],
             "skip": false
           },
           {
             "match": "^vn-(water-tank|ac-unit|utility-pole)",
             "category": "props",
             "subcategory": "architecture-detail",
-            "tags": ["vietnamese", "architecture"],
+            "tags": [
+              "vietnamese",
+              "architecture"
+            ],
             "skip": false
           },
           {
             "match": "^vn-(pho-bowl|rice-cooker|banh-mi)",
             "category": "props",
             "subcategory": "food",
-            "tags": ["vietnamese", "food"],
+            "tags": [
+              "vietnamese",
+              "food"
+            ],
             "skip": false
           },
           {
             "match": ".*",
             "category": "props",
             "subcategory": "vietnamese",
-            "tags": ["vietnamese"],
+            "tags": [
+              "vietnamese"
+            ],
+            "skip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "vuena.free-low-poly-animals",
+      "provider": "other",
+      "name": "Free Low-Poly Animals (CC0)",
+      "sourcePage": "https://github.com/Vuena/free-low-poly-animals-cc0",
+      "license": "CC0-1.0",
+      "licenseEvidence": "LICENSE file at repo root is Creative Commons Zero 1.0 Universal.",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "animals",
+      "role": "secondary",
+      "enabled": true,
+      "notes": "Animated low-poly animals: cat, fox, owl. Full animation set (idle, walk, run, jump, eat, sit, sleep, attack, hit, death). Native GLB \u2014 no Blender required.",
+      "acquisition": {
+        "method": "github-archive",
+        "repo": "Vuena/free-low-poly-animals-cc0",
+        "ref": "main"
+      },
+      "import": {
+        "key": "vuena-animals",
+        "root": "GLB/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 1.0,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^animal_cat",
+            "category": "animals",
+            "subcategory": "pets",
+            "tags": [
+              "animal",
+              "cat",
+              "animated",
+              "pet"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^animal_fox",
+            "category": "animals",
+            "subcategory": "wildlife",
+            "tags": [
+              "animal",
+              "fox",
+              "animated",
+              "wildlife"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^animal_owl",
+            "category": "animals",
+            "subcategory": "birds",
+            "tags": [
+              "animal",
+              "owl",
+              "animated",
+              "bird"
+            ],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "animals",
+            "subcategory": "misc",
+            "tags": [
+              "animal",
+              "animated"
+            ],
             "skip": false
           }
         ]

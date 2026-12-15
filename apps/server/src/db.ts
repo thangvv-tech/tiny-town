@@ -16,6 +16,10 @@ export function openDb(path: string) {
       data TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS snapshots_world ON snapshots(world_id, id);
+    CREATE TABLE IF NOT EXISTS prefabs (
+      id TEXT PRIMARY KEY,
+      data TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS live_events (
       id TEXT PRIMARY KEY,
       source TEXT NOT NULL,
@@ -25,12 +29,30 @@ export function openDb(path: string) {
       data TEXT NOT NULL
     );
   `);
+  const columns = db.prepare('PRAGMA table_info(prefabs)').all() as { name: string }[];
+  if (!columns.some((column) => column.name === 'revision')) db.exec('ALTER TABLE prefabs ADD COLUMN revision INTEGER NOT NULL DEFAULT 1');
+  const createPrefab = db.prepare('INSERT INTO prefabs (id, data, revision) VALUES (?, ?, 1) ON CONFLICT(id) DO NOTHING');
+  const updatePrefab = db.prepare('UPDATE prefabs SET data = ?, revision = revision + 1 WHERE id = ? AND revision = ?');
+  const getPrefab = db.prepare('SELECT data, revision FROM prefabs WHERE id = ?');
+  const listPrefabs = db.prepare('SELECT id, revision FROM prefabs ORDER BY id');
   const insertSnap = db.prepare('INSERT INTO snapshots (world_id, tick, data) VALUES (?, ?, ?)');
   const latestSnap = db.prepare('SELECT id, tick, created_at, data FROM snapshots WHERE world_id = ? ORDER BY id DESC LIMIT 1');
   const prune = db.prepare('DELETE FROM snapshots WHERE world_id = ? AND id NOT IN (SELECT id FROM snapshots WHERE world_id = ? ORDER BY id DESC LIMIT 20)');
   const insertEvent = db.prepare('INSERT OR IGNORE INTO live_events (id, source, type, user_id, ts, data) VALUES (?, ?, ?, ?, ?, ?)');
   return {
     db,
+    savePrefab(id: string, prefab: unknown, expectedRevision: number | null): number | null {
+      const data = JSON.stringify(prefab);
+      const result = expectedRevision === null ? createPrefab.run(id, data) : updatePrefab.run(data, id, expectedRevision);
+      return result.changes === 1 ? (expectedRevision ?? 0) + 1 : null;
+    },
+    getPrefab(id: string): { prefab: unknown; revision: number } | null {
+      const row = getPrefab.get(id) as { data: string; revision: number } | undefined;
+      return row ? { prefab: JSON.parse(row.data), revision: row.revision } : null;
+    },
+    listPrefabs(): { id: string; revision: number }[] {
+      return listPrefabs.all() as { id: string; revision: number }[];
+    },
     saveSnapshot(worldId: string, tick: number, data: unknown) {
       const r = insertSnap.run(worldId, tick, JSON.stringify(data));
       prune.run(worldId, worldId); // keep the last 20 per world

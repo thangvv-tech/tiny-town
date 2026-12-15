@@ -30802,5 +30802,308 @@
       "max": 1000,
       "status": "ok"
     }
+  },
+  "animals.vuena-animals.animal-cat": {
+    "id": "animals.vuena-animals.animal-cat",
+    "profile": "standard",
+    "inputSha256": "15e17246caedac5922d4f5598c4f03cee9d51bf2f4add1858641efb3044883ffstandard",
+    "output": "processed/animals/vuena-animals.animal-cat.glb",
+    "originalBytes": 942024,
+    "bytes": 693344,
+    "stats": {
+      "triangles": 9640,
+      "vertices": 5823,
+      "materials": 1,
+      "textures": 2,
+      "bounds": {
+        "min": [
+          -0.2,
+          0,
+          -0.281
+        ],
+        "max": [
+          0.2,
+          0.562,
+          0.281
+        ]
+      },
+      "skins": [
+        {
+          "joints": [
+            "Root",
+            "Hips",
+            "Spine",
+            "Neck",
+            "Head",
+            "Jaw",
+            "Lids",
+            "Ear_L",
+            "Ear_R",
+            "FrontUpperLeg_L",
+            "FrontLowerLeg_L",
+            "FrontUpperLeg_R",
+            "FrontLowerLeg_R",
+            "Tail_1",
+            "Tail_2",
+            "BackUpperLeg_L",
+            "BackLowerLeg_L",
+            "BackUpperLeg_R",
+            "BackLowerLeg_R"
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2
+        },
+        {
+          "name": "idle_alt",
+          "duration": 2.4
+        },
+        {
+          "name": "walk",
+          "duration": 0.8
+        },
+        {
+          "name": "run",
+          "duration": 0.533
+        },
+        {
+          "name": "jump",
+          "duration": 1.333
+        },
+        {
+          "name": "eat",
+          "duration": 3
+        },
+        {
+          "name": "sit",
+          "duration": 2
+        },
+        {
+          "name": "sleep",
+          "duration": 3
+        },
+        {
+          "name": "attack",
+          "duration": 1.2
+        },
+        {
+          "name": "call",
+          "duration": 1.6
+        },
+        {
+          "name": "hit",
+          "duration": 0.6
+        },
+        {
+          "name": "death",
+          "duration": 1.333
+        }
+      ],
+      "morphTargets": 0
+    },
+    "budget": null
+  },
+  "animals.vuena-animals.animal-fox": {
+    "id": "animals.vuena-animals.animal-fox",
+    "profile": "standard",
+    "inputSha256": "af4825ccd10c65eff11769d18a48308099971c8bd5e9bd23fa75633c47db6d53standard",
+    "output": "processed/animals/vuena-animals.animal-fox.glb",
+    "originalBytes": 922552,
+    "bytes": 666888,
+    "stats": {
+      "triangles": 9800,
+      "vertices": 5910,
+      "materials": 1,
+      "textures": 2,
+      "bounds": {
+        "min": [
+          -0.216,
+          0,
+          -0.465
+        ],
+        "max": [
+          0.216,
+          0.641,
+          0.465
+        ]
+      },
+      "skins": [
+        {
+          "joints": [
+            "Root",
+            "Hips",
+            "Spine",
+            "Neck",
+            "Head",
+            "Jaw",
+            "Lids",
+            "Ear_L",
+            "Ear_R",
+            "FrontUpperLeg_L",
+            "FrontLowerLeg_L",
+            "FrontUpperLeg_R",
+            "FrontLowerLeg_R",
+            "Tail_1",
+            "Tail_2",
+            "BackUpperLeg_L",
+            "BackLowerLeg_L",
+            "BackUpperLeg_R",
+            "BackLowerLeg_R"
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2
+        },
+        {
+          "name": "idle_alt",
+          "duration": 2.4
+        },
+        {
+          "name": "walk",
+          "duration": 0.8
+        },
+        {
+          "name": "run",
+          "duration": 0.533
+        },
+        {
+          "name": "jump",
+          "duration": 1.333
+        },
+        {
+          "name": "eat",
+          "duration": 3
+        },
+        {
+          "name": "sit",
+          "duration": 2
+        },
+        {
+          "name": "sleep",
+          "duration": 3
+        },
+        {
+          "name": "attack",
+          "duration": 1.2
+        },
+        {
+          "name": "call",
+          "duration": 1.6
+        },
+        {
+          "name": "hit",
+          "duration": 0.6
+        },
+        {
+          "name": "death",
+          "duration": 1.333
+        }
+      ],
+      "morphTargets": 0
+    },
+    "budget": null
+  },
+  "animals.vuena-animals.animal-owl": {
+    "id": "animals.vuena-animals.animal-owl",
+    "profile": "standard",
+    "inputSha256": "14dba0fb3f3255253a01165c6f565f92391894e3a15a5020870fb1076b24d6d9standard",
+    "output": "processed/animals/vuena-animals.animal-owl.glb",
+    "originalBytes": 850296,
+    "bytes": 581404,
+    "stats": {
+      "triangles": 10584,
+      "vertices": 6559,
+      "materials": 1,
+      "textures": 2,
+      "bounds": {
+        "min": [
+          -0.233,
+          0,
+          -0.181
+        ],
+        "max": [
+          0.233,
+          0.637,
+          0.181
+        ]
+      },
+      "skins": [
+        {
+          "joints": [
+            "Root",
+            "Hips",
+            "Neck",
+            "Head",
+            "Jaw",
+            "Lids",
+            "Tail_1",
+            "Wing_L",
+            "Leg_L",
+            "Foot_L",
+            "Wing_R",
+            "Leg_R",
+            "Foot_R"
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "duration": 2
+        },
+        {
+          "name": "idle_alt",
+          "duration": 2.667
+        },
+        {
+          "name": "walk",
+          "duration": 0.8
+        },
+        {
+          "name": "fly",
+          "duration": 0.667
+        },
+        {
+          "name": "jump",
+          "duration": 1
+        },
+        {
+          "name": "eat",
+          "duration": 1.6
+        },
+        {
+          "name": "sit",
+          "duration": 2
+        },
+        {
+          "name": "sleep",
+          "duration": 3
+        },
+        {
+          "name": "attack",
+          "duration": 1
+        },
+        {
+          "name": "call",
+          "duration": 1.333
+        },
+        {
+          "name": "hit",
+          "duration": 0.6
+        },
+        {
+          "name": "death",
+          "duration": 1.333
+        }
+      ],
+      "morphTargets": 0
+    },
+    "budget": null
   }
 }

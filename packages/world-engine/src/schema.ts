@@ -13,6 +13,10 @@ export const PlacedObject = z.object({
   tint: Hex.optional(),
   /** Navigation/interaction disabled for decorative instances. */
   interactive: z.boolean().default(true),
+  /** Animation clip name to loop (animals, fans, etc.). Defaults to first clip. */
+  animation: z.string().optional(),
+  /** Display label (tooltip, debug). */
+  label: z.string().optional(),
 });
 export type PlacedObject = z.infer<typeof PlacedObject>;
 
@@ -51,7 +55,7 @@ export const RoomLight = z.object({
 
 export const Room = z.object({
   id: z.string(),
-  type: z.enum(['apartment', 'living', 'reception', 'corridor', 'stairwell', 'rooftop', 'service', 'bedroom', 'kitchen', 'bathroom', 'shop', 'balcony']),
+  type: z.enum(['apartment', 'living', 'reception', 'corridor', 'stairwell', 'rooftop', 'service', 'bedroom', 'kitchen', 'bathroom', 'shop', 'balcony', 'office', 'studio', 'dining', 'terrace', 'lobby', 'cafe']),
   /** Apartment (unit) this room belongs to; rooms without one are shared/public. */
   apartment: z.string().optional(),
   /** Room-local z of this room's walking lane (default: config.laneZ). */
@@ -109,6 +113,8 @@ export const Floor = z.object({
         /** Pin variants instead of the per-unit hash: room key -> variant index; `paint` = index into template paints. */
         variants: z.record(z.string(), z.number().int().nonnegative()).optional(),
         paint: z.number().int().nonnegative().optional(),
+        profile: z.string().optional(),
+        seed: z.string().optional(),
         door: DoorSpec.shape.style.optional(),
       }),
     )

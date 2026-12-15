@@ -207,7 +207,7 @@ export function buildArchitecture(
             kind: kind as WallKind,
             rooms,
             exterior,
-            cut: axis === 'x' && !!neg && (kind === 'wall' || kind === 'shopfront'),
+            cut: axis === 'x' && !!neg && (kind === 'wall' || kind === 'shopfront' || kind === 'railing'),
             faceRoom: axis === 'x' ? (pos?.rr.room.id ?? null) : (neg?.rr.room.id ?? null),
             openings: [],
           };

@@ -273,6 +273,9 @@ importers:
       '@scene-kit/world-engine':
         specifier: workspace:*
         version: link:../../packages/world-engine
+      '@scene-kit/world-renderer':
+        specifier: workspace:*
+        version: link:../../packages/world-renderer
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -322,6 +325,9 @@ importers:
       '@scene-kit/world-engine':
         specifier: workspace:*
         version: link:../../packages/world-engine
+      '@scene-kit/world-renderer':
+        specifier: workspace:*
+        version: link:../../packages/world-renderer
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -414,6 +420,27 @@ importers:
       zod:
         specifier: 4.6.7
         version: 4.6.7
+
+  packages/world-renderer:
+    dependencies:
+      '@react-three/fiber':
+        specifier: 9.8.2
+        version: 9.8.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.187.0)
+      '@scene-kit/asset-core':
+        specifier: workspace:*
+        version: link:../asset-core
+      '@scene-kit/character-engine':
+        specifier: workspace:*
+        version: link:../character-engine
+      '@scene-kit/world-engine':
+        specifier: workspace:*
+        version: link:../world-engine
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
 
   tools/asset-pipeline:
     dependencies:

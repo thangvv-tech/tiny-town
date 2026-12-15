@@ -7,6 +7,17 @@
     { "id": "mai", "name": "Mai", "seed": "resident-mai", "role": "resident", "home": "apt-303" },
     { "id": "duc", "name": "Đức", "seed": "resident-duc", "role": "resident", "home": "apt-401" },
     { "id": "ngoc", "name": "Ngọc", "seed": "resident-ngoc", "role": "resident", "home": "apt-301" },
-    { "id": "khoa", "name": "Khoa", "seed": "resident-khoa", "role": "resident", "home": "apt-503" }
+    { "id": "khoa", "name": "Khoa", "seed": "resident-khoa", "role": "resident", "home": "apt-503" },
+
+    { "id": "co-huong", "name": "Cô Hương (phở)", "seed": "shopkeeper-huong", "role": "resident", "home": "pho" },
+    { "id": "bac-son", "name": "Bác Sơn (tạp hóa)", "seed": "shopkeeper-son", "role": "resident", "home": "grocery" },
+
+    { "id": "thu", "name": "Thu", "seed": "resident-thu", "role": "resident", "home": "apt-302" },
+    { "id": "minh", "name": "Minh", "seed": "resident-minh", "role": "resident", "home": "apt-403" },
+    { "id": "linh", "name": "Linh", "seed": "resident-linh", "role": "resident", "home": "apt-404" },
+    { "id": "tuan", "name": "Tuấn", "seed": "resident-tuan", "role": "resident", "home": "apt-501" },
+    { "id": "hoa", "name": "Hoa", "seed": "resident-hoa", "role": "resident", "home": "apt-502" },
+
+    { "id": "bac-binh", "name": "Bác Bình (bảo vệ ca tối)", "seed": "guard-binh", "role": "guard", "home": "guard" }
   ]
 }

@@ -7,6 +7,14 @@ import { blockAt, checkRoutines, Routines } from './routines.ts';
 export type AgentState = 'IDLE' | 'WALKING' | 'SITTING' | 'INTERACTING' | 'RESTING' | 'AWAY';
 export type Role = 'resident' | 'guard' | 'visitor';
 
+export interface AppearanceOverride {
+  bodyId?: string;
+  headId?: string;
+  bodyTint?: string;
+  headTint?: string;
+  accessoryIds?: string[];
+}
+
 export interface ResidentDef {
   id: string;
   name: string;
@@ -15,6 +23,8 @@ export interface ResidentDef {
   home: string; // apartment id or room id
   /** `ai` = waits for commands instead of following the routine (default `routine`). */
   control?: 'ai' | 'routine';
+  /** Override generated appearance fields. Unset fields fall back to seed-generated values. */
+  appearance?: AppearanceOverride;
 }
 
 export const AgentSnapshot = z.object({
@@ -43,6 +53,14 @@ export const AgentSnapshot = z.object({
   /** Command in progress (finishes with a `command` event) and commands waiting behind it. */
   cmd: z.object({ id: z.string().nullable(), type: z.string() }).nullable().default(null),
   queue: z.array(AgentCommand).default([]),
+  /** Optional appearance overrides; unset fields fall back to seed-generated values. */
+  appearance: z.object({
+    bodyId: z.string().optional(),
+    headId: z.string().optional(),
+    bodyTint: z.string().optional(),
+    headTint: z.string().optional(),
+    accessoryIds: z.array(z.string()).optional(),
+  }).optional(),
 });
 export type AgentSnapshot = z.infer<typeof AgentSnapshot>;
 
@@ -54,6 +72,7 @@ export const SimSnapshot = z.object({
   rngState: z.number(),
   agents: z.array(AgentSnapshot),
   reservations: z.record(z.string(), z.string()),
+  layoutRevision: z.string().optional(),
 });
 export type SimSnapshot = z.infer<typeof SimSnapshot>;
 
@@ -90,6 +109,17 @@ const STATE_FOR: Record<InteractionSlot['action'], AgentState> = {
 };
 
 const dist = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+function layoutRevisionHash(layout: WorldLayout): string {
+  const ids = [
+    ...layout.rooms.map((r) => `r:${r.id}`),
+    ...layout.nav.allNodes().map((n) => `n:${n.id}`),
+    ...layout.slots.map((s) => `s:${s.id}`),
+  ].sort();
+  let h = 5381;
+  for (const s of ids) for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return h.toString(16);
+}
 
 /**
  * Deterministic, render-independent simulation. Same layout + residents + seed + inputs => same states.
@@ -213,6 +243,7 @@ export class Simulation {
       control: def.control ?? 'routine',
       cmd: null,
       queue: [],
+      appearance: def.appearance,
     };
     this.agents.push(a);
     this.emit({ type: 'spawn', agent: a.id, tick: this.tick });
@@ -771,6 +802,7 @@ export class Simulation {
       rngState: this.rng.state(),
       agents: this.agents,
       reservations: Object.fromEntries(this.reservations),
+      layoutRevision: layoutRevisionHash(this.layout),
     });
   }
 
@@ -794,7 +826,8 @@ export class Simulation {
         ([slot, agent]) => this.slots.has(slot) && this.agents.some((a) => a.id === agent && valid.has(a.id) && a.slot === slot),
       ),
     );
-    const migrated = s.worldId !== this.layout.config.id;
+    const currentRevision = layoutRevisionHash(this.layout);
+    const migrated = s.worldId !== this.layout.config.id || (s.layoutRevision !== undefined && s.layoutRevision !== currentRevision);
     for (const a of this.agents) {
       const def = this.residents.find((r) => r.id === a.id);
       const reasons: string[] = [];

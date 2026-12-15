@@ -12,6 +12,7 @@
     "@scene-kit/asset-core": "workspace:*",
     "@scene-kit/character-engine": "workspace:*",
     "@scene-kit/world-engine": "workspace:*",
+    "@scene-kit/world-renderer": "workspace:*",
     "@scene-kit/simulation-engine": "workspace:*",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",

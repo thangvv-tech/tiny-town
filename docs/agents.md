@@ -8,7 +8,7 @@ Một hợp đồng lệnh duy nhất (`packages/simulation-engine/src/control.t
 | Trình duyệt (Playwright / devtools)      | `window.sceneAgents.command(cmd)`                   | `window.sceneAgents.observe(id)`, `.state()`, `.events()`, `.schema()` |
 | HTTP (server `:4040`, game phải đang mở) | `POST /api/agents/commands` (1 lệnh hoặc mảng ≤ 50) | `GET /api/agents/:id`, `GET /api/agents/state` (game đẩy lên mỗi 1 s)  |
 
-`GET /api/agents/schema` trả JSON Schema lệnh, dùng làm tool definition cho LLM. Server chuyển lệnh qua SSE tới mọi game đang kết nối và chỉ xác nhận **đã chuyển**, không đợi nhân vật hoàn thành; đọc `events` để biết kết quả. Server chỉ nghe localhost, **không có xác thực**; không đưa cổng 4040 ra Internet. Khi game đóng/reload, quan sát server có thể cũ: kiểm tra `receivedAt` trước khi ra lệnh. [Hướng dẫn publish](publishing.md).
+`GET /api/agents/schema` trả JSON Schema lệnh. Dùng `GET /api/agents/sessions` để lấy `worldId` và `sessionId`, rồi truyền cả hai qua query string cho các API lệnh và trạng thái. Server chuyển lệnh duy nhất tới session được chọn và chỉ xác nhận **đã chuyển**, không đợi nhân vật hoàn thành; đọc `events` để biết kết quả. Server chỉ nghe localhost, **không có xác thực**; không đưa cổng 4040 ra Internet. Khi game đóng/reload, quan sát server có thể cũ: kiểm tra `receivedAt` trước khi ra lệnh. [Hướng dẫn publish](publishing.md).
 
 ## Lệnh
 
@@ -35,9 +35,10 @@ Hàng đợi lệnh và chế độ điều khiển được lưu trong snapshot
 
 ```bash
 pnpm dev:server & pnpm dev          # mở game trên trình duyệt
-node scripts/agent-bot.ts mai       # bot mẫu (rule-based): quan sát -> quyết định -> ra lệnh
-curl -s localhost:4040/api/agents/mai | jq .observation.here
-curl -s -XPOST localhost:4040/api/agents/commands -H 'content-type: application/json' \
+curl -s localhost:4040/api/agents/sessions # lấy worldId và sessionId
+node scripts/agent-bot.ts mai http://127.0.0.1:4040 "$WORLD_ID" "$SESSION_ID"
+curl -s "localhost:4040/api/agents/mai?worldId=$WORLD_ID&sessionId=$SESSION_ID" | jq .observation.here
+curl -s -XPOST "localhost:4040/api/agents/commands?worldId=$WORLD_ID&sessionId=$SESSION_ID" -H 'content-type: application/json' \
   -d '{"agent":"mai","type":"goto","target":"pho","id":"an-pho"}'
 ```
 

@@ -77,11 +77,12 @@ function Screens({ world, atmos }: { world: GameWorld; atmos: AtmosRef }) {
     () => world.layout.pieces.filter((p) => effects.screens.assets.some((a) => p.assetId.includes(a)) && world.registry.has(p.assetId)),
     [world],
   );
+  const { layout, registry } = world;
   const mesh = useMemo(() => {
     const m = new InstancedMesh(new BoxGeometry(1, 1, 0.005), new MeshBasicMaterial({ toneMapped: false }), Math.max(1, tvs.length));
     const mat = new Matrix4();
     tvs.forEach((p, i) => {
-      const d = world.registry.get(p.assetId).dimensions ?? { width: 0.8, height: 0.5, depth: 0.4 };
+      const d = registry.get(p.assetId).dimensions ?? { width: 0.8, height: 0.5, depth: 0.4 };
       const q = new Quaternion().setFromEuler(new Euler(...p.rotation));
       const off = new Vector3(0, d.height * 0.55 * p.scale[1], (d.depth / 2 + 0.012) * p.scale[2]).applyQuaternion(q);
       m.setMatrixAt(i, mat.compose(new Vector3(...p.position).add(off), q, new Vector3(d.width * 0.62 * p.scale[0], d.height * 0.5 * p.scale[1], 1)));

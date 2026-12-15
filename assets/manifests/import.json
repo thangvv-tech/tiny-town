@@ -20754,5 +20754,83 @@
     "skinned": false,
     "duplicateOf": null,
     "converter": "gltf-transform"
+  },
+  "animals.vuena-animals.animal-cat": {
+    "id": "animals.vuena-animals.animal-cat",
+    "sourceId": "vuena.free-low-poly-animals",
+    "sourceFile": "vuena.free-low-poly-animals/free-low-poly-animals-cc0-5193189ee05866edf554a73e01536f533e65d24b/GLB/animal_cat.glb",
+    "sourceSha256": "326acc214d5f700940df3313647464a5a74356c96eb412d4c841de0e8cbb1d6e",
+    "configHash": "649d40f48ddc3beaef1a248e249f5630591b9607ae9437a6ddc46e7b3562bb7a",
+    "kind": "model",
+    "category": "animals",
+    "subcategory": "pets",
+    "tags": [
+      "animal",
+      "cat",
+      "animated",
+      "pet"
+    ],
+    "name": "Animal Cat",
+    "staged": [
+      "staging/animals/vuena-animals.animal-cat.glb"
+    ],
+    "originalBytes": 942024,
+    "unitScale": 1,
+    "pivot": "bottom-center",
+    "skinned": true,
+    "duplicateOf": null,
+    "converter": "gltf-transform"
+  },
+  "animals.vuena-animals.animal-fox": {
+    "id": "animals.vuena-animals.animal-fox",
+    "sourceId": "vuena.free-low-poly-animals",
+    "sourceFile": "vuena.free-low-poly-animals/free-low-poly-animals-cc0-5193189ee05866edf554a73e01536f533e65d24b/GLB/animal_fox.glb",
+    "sourceSha256": "31aad3ff34b69214ec0a1e0877e7545edcbd35fd1616349536dd72b5e4dac5f0",
+    "configHash": "649d40f48ddc3beaef1a248e249f5630591b9607ae9437a6ddc46e7b3562bb7a",
+    "kind": "model",
+    "category": "animals",
+    "subcategory": "wildlife",
+    "tags": [
+      "animal",
+      "fox",
+      "animated",
+      "wildlife"
+    ],
+    "name": "Animal Fox",
+    "staged": [
+      "staging/animals/vuena-animals.animal-fox.glb"
+    ],
+    "originalBytes": 922552,
+    "unitScale": 1,
+    "pivot": "bottom-center",
+    "skinned": true,
+    "duplicateOf": null,
+    "converter": "gltf-transform"
+  },
+  "animals.vuena-animals.animal-owl": {
+    "id": "animals.vuena-animals.animal-owl",
+    "sourceId": "vuena.free-low-poly-animals",
+    "sourceFile": "vuena.free-low-poly-animals/free-low-poly-animals-cc0-5193189ee05866edf554a73e01536f533e65d24b/GLB/animal_owl.glb",
+    "sourceSha256": "598ee81d50d9538ea32ef1c5b42613a7812f9d5e7cc5fdde77910d19cd161808",
+    "configHash": "649d40f48ddc3beaef1a248e249f5630591b9607ae9437a6ddc46e7b3562bb7a",
+    "kind": "model",
+    "category": "animals",
+    "subcategory": "birds",
+    "tags": [
+      "animal",
+      "owl",
+      "animated",
+      "bird"
+    ],
+    "name": "Animal Owl",
+    "staged": [
+      "staging/animals/vuena-animals.animal-owl.glb"
+    ],
+    "originalBytes": 850296,
+    "unitScale": 1,
+    "pivot": "bottom-center",
+    "skinned": true,
+    "duplicateOf": null,
+    "converter": "gltf-transform"
   }
 }

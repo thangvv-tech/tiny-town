@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { DoorSpec, Edge, PlacedObject, Room, RoomLight, WindowSpec, type WorldConfig } from './schema.ts';
+import { placeProfileFurniture } from './placement.ts';
+import { getInteriorProfile } from './profiles.ts';
+import type { AssetRegistry } from '@scene-kit/asset-core';
+import { buildWorld, type WorldLayout } from './layout.ts';
+import { DoorSpec, Edge, PlacedObject, Room, RoomLight, WindowSpec, WorldConfig, type WorldConfig as WorldConfigType } from './schema.ts';
 
 const Hex = z.string().regex(/^#[0-9a-f]{6}$/i);
 const Vec3 = z.tuple([z.number(), z.number(), z.number()]);
@@ -55,6 +59,54 @@ export function hash(s: string): number {
   return h;
 }
 
+export interface PrefabInstanceOptions {
+  id?: string;
+  apartmentId?: string;
+  x?: number;
+  z?: number;
+  elevation?: number;
+  height?: number;
+  laneZ?: number;
+  props?: WorldConfigType['props'];
+  draft?: boolean;
+}
+
+/** Turns an apartment-local template into a self-contained authoritative WorldConfig then compiles it through buildWorld. */
+export function instantiatePrefabWorld(template: ApartmentTemplate, registry: AssetRegistry, options: PrefabInstanceOptions = {}): { config: WorldConfigType; layout: WorldLayout; issues: string[] } {
+  const id = options.id ?? 'prefab-preview';
+  const apartmentId = options.apartmentId ?? 'prefab-1';
+  const x = options.x ?? 0;
+  const z = options.z ?? 0;
+  const config = WorldConfig.parse({
+    id,
+    name: template.label,
+    module: {
+      width: 2,
+      wall: 'architecture.kenney-furniture.wall',
+      window: 'architecture.kenney-furniture.wall-window',
+      doorway: 'architecture.kenney-furniture.wall-doorway',
+      door: 'architecture.kenney-furniture.doorway-front',
+      floorTile: 'architecture.kenney-furniture.floor-full',
+      slabMaterial: 'materials.polyhaven.concrete-floor-02',
+    },
+    laneZ: options.laneZ ?? Math.min(4.3, template.depth - 0.1),
+    construction: 'procedural',
+    structure: {},
+    props: options.props ?? {},
+    templates: { [id]: template },
+    apartments: [],
+    floors: [{
+      id: 'ground', elevation: options.elevation ?? 0, height: options.height ?? 3, slab: 0.25, kind: 'interior', doors: [],
+      rooms: [{ id: 'editor-circulation', type: 'corridor', laneZ: 0.75, position: [x, 0, z + template.depth], size: [template.width, (options.height ?? 3) - 0.25, 1.5] }],
+      units: [{ id: apartmentId, template: id, x, z, entranceTo: 'editor-circulation' }],
+    }],
+    connections: [],
+    exterior: { objects: [], lights: [], neighbors: [], spots: [], ground: { size: [template.width + 12, template.depth + 12], color: '#68705f' }, street: {} },
+  });
+  const issues: string[] = [];
+  return { config, layout: buildWorld(config, registry, options.draft ? { draftIssues: issues } : undefined), issues };
+}
+
 /** Expands floor `units` into rooms + doors and registers apartments. Pure; returns a new config. */
 export function expandUnits(config: WorldConfig, issues: string[]): WorldConfig {
   const apartments = [...config.apartments];
@@ -70,8 +122,10 @@ export function expandUnits(config: WorldConfig, issues: string[]): WorldConfig 
         continue;
       }
       const t = parsed.data;
-      const h = hash(u.id);
-      const paint = t.paints[(u.paint ?? h) % t.paints.length]!;
+      const h = hash(u.seed ? `${u.id}:${u.seed}` : u.id);
+      const profile = getInteriorProfile(u.profile);
+      const palette = profile ? profile.paints : t.paints;
+      const paint = palette[(u.paint ?? h) % palette.length]!;
       const decor = t.decor.length ? t.decor[(h >>> 8) % t.decor.length]! : [];
       const id = (key: string) => `${u.id}-${key}`;
       for (const r of t.rooms) {
@@ -79,6 +133,20 @@ export function expandUnits(config: WorldConfig, issues: string[]): WorldConfig 
         const pinned = u.variants?.[r.key];
         if (pinned !== undefined && pinned >= r.variants.length) issues.push(`unit ${u.id}: room ${r.key} has no variant ${pinned}`);
         const v = r.variants.length ? r.variants[(pinned ?? hash(`${u.id}:${r.key}`)) % r.variants.length] : undefined;
+        const lights = profile
+          ? r.lights.map((l) => ({ ...l, color: profile.lightColor, intensity: profile.lightIntensity }))
+          : r.lights;
+        const baseObjects = [...r.objects, ...(v?.objects ?? []), ...decor.filter((d) => d.room === r.key).flatMap((d) => d.objects)];
+        const isHabitable = r.type === 'apartment' || r.type === 'living' || r.type === 'office' || r.type === 'studio' || r.type === 'bedroom';
+        const profileObjects =
+          profile && isHabitable && profile.furnishings.length
+            ? placeProfileFurniture(
+                { w: r.w, d: r.d, laneZ: r.laneZ ?? config.laneZ },
+                baseObjects,
+                profile.furnishings,
+                hash(`${u.id}:${r.key}:${u.seed ?? 'v1'}`),
+              )
+            : [];
         rooms.push(
           Room.parse({
             id: id(r.key),
@@ -92,9 +160,9 @@ export function expandUnits(config: WorldConfig, issues: string[]): WorldConfig 
             label: v?.label ?? r.label,
             wallTint: v?.paint ?? paint,
             floorMaterial: r.floorMaterial,
-            floorFinish: v?.floorFinish ?? r.floorFinish,
-            objects: [...r.objects, ...(v?.objects ?? []), ...decor.filter((d) => d.room === r.key).flatMap((d) => d.objects)],
-            lights: r.lights,
+            floorFinish: v?.floorFinish ?? r.floorFinish ?? profile?.floorFinish,
+            objects: [...baseObjects, ...profileObjects],
+            lights,
             spots: r.spots,
           }),
         );
