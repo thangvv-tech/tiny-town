@@ -2331,7 +2331,46 @@
         "assetId": "environment.kenney-roads.light-square",
         "position": [19.4, 0, 12],
         "interactive": false
-      }
+      },
+
+      { "assetId": "vehicles.vn-props.vn-motorbike", "position": [5.5, 0, 8.4], "interactive": false, "rotation": [0, 3.14159, 0] },
+      { "assetId": "vehicles.vn-props.vn-motorbike", "position": [7.0, 0, 8.4], "interactive": false, "rotation": [0, 3.14159, 0] },
+      { "assetId": "vehicles.vn-props.vn-motorbike", "position": [8.6, 0, 8.4], "interactive": false, "rotation": [0, 2.97, 0] },
+      { "assetId": "vehicles.vn-props.vn-motorbike", "position": [10.2, 0, 8.4], "interactive": false, "rotation": [0, 3.28, 0] },
+
+      { "assetId": "props.vn-props.vn-utility-pole", "position": [-3.5, 0, 11.2], "interactive": false },
+      { "assetId": "props.vn-props.vn-utility-pole", "position": [21.5, 0, 11.2], "interactive": false },
+
+      { "assetId": "proc:street-stall", "position": [0.8, 0, 11.8], "interactive": false },
+      { "assetId": "props.vn-props.vn-parasol", "position": [0.8, 0, 12.3], "interactive": false, "rotation": [0, 0.5, 0] },
+      { "assetId": "furniture.vn-props.vn-plastic-stool", "position": [-0.3, 0, 12.9], "interactive": false, "rotation": [0, 0.3, 0] },
+      { "assetId": "furniture.vn-props.vn-plastic-stool", "position": [0.8, 0, 13.1], "interactive": false, "rotation": [0, -0.2, 0] },
+      { "assetId": "furniture.vn-props.vn-plastic-stool", "position": [1.9, 0, 12.8], "interactive": false, "rotation": [0, 0.6, 0] },
+      { "assetId": "props.kenney-food.banana", "position": [0.2, 0.94, 11.8], "interactive": false },
+      { "assetId": "props.kenney-food.apple", "position": [0.8, 0.94, 11.9], "interactive": false },
+      { "assetId": "props.kenney-food.carton", "position": [1.3, 0.94, 11.7], "interactive": false, "scale": [0.6, 0.6, 0.6] },
+
+      { "assetId": "props.vn-props.vn-parasol", "position": [12.4, 0, 12.0], "interactive": false, "rotation": [0, 0.3, 0] },
+      { "assetId": "furniture.vn-props.vn-plastic-stool", "position": [10.8, 0, 12.9], "interactive": false, "rotation": [0, 0.4, 0] },
+      { "assetId": "furniture.vn-props.vn-plastic-stool", "position": [13.8, 0, 13.0], "interactive": false, "rotation": [0, -0.4, 0] },
+      { "assetId": "furniture.vn-props.vn-plastic-chair", "position": [11.4, 0, 13.3], "interactive": false, "rotation": [0, 0.5, 0] },
+      { "assetId": "props.kenney-food.bowl-broth", "position": [11.9, 0.94, 11.7], "interactive": false },
+      { "assetId": "props.kenney-food.bowl-soup", "position": [12.6, 0.94, 11.9], "interactive": false },
+      { "assetId": "props.kenney-food.bottle-ketchup", "position": [13.0, 0.94, 11.6], "interactive": false, "scale": [0.7, 0.7, 0.7] },
+      { "assetId": "props.kenney-food.bottle-oil", "position": [13.2, 0.94, 11.8], "interactive": false, "scale": [0.7, 0.7, 0.7] },
+
+      { "assetId": "environment.kenney-nature.tree-palm-short", "position": [-1.5, 0, 10.5], "interactive": false, "rotation": [0, 0.8, 0] },
+      { "assetId": "environment.kenney-nature.tree-palm", "position": [21.5, 0, 10.8], "interactive": false, "rotation": [0, 2.2, 0] },
+
+      { "assetId": "architecture.kenney-commercial.building-f", "position": [-9.0, 0, 2.0], "interactive": false },
+      { "assetId": "architecture.kenney-commercial.building-a", "position": [-5.1, 0, 2.0], "interactive": false },
+      { "assetId": "architecture.kenney-commercial.detail-awning-wide", "position": [-5.1, 1.8, 3.88], "interactive": false },
+      { "assetId": "architecture.kenney-commercial.building-b", "position": [21.5, 0, 2.0], "interactive": false },
+      { "assetId": "architecture.kenney-commercial.building-g", "position": [25.8, 0, 2.0], "interactive": false },
+      { "assetId": "architecture.kenney-commercial.detail-awning-wide", "position": [21.5, 1.8, 3.88], "interactive": false },
+
+      { "assetId": "vehicles.kenney-cars.sedan", "position": [7.5, 0, 14.2], "interactive": false },
+      { "assetId": "vehicles.kenney-cars.taxi", "position": [14.5, 0, 14.2], "interactive": false }
     ],
     "lights": [
       {
@@ -2345,7 +2384,9 @@
         "color": "#ffc27a",
         "intensity": 7,
         "distance": 10
-      }
+      },
+      { "position": [0.8, 2.2, 12.5], "color": "#ffc27a", "intensity": 5, "distance": 8 },
+      { "position": [12.4, 2.2, 12.5], "color": "#ffb870", "intensity": 5, "distance": 8 }
     ],
     "neighbors": [
       {
@@ -2387,6 +2428,16 @@
         "id": "sidewalk-right",
         "position": [20, 0, 13],
         "links": ["courtyard"]
+      },
+      {
+        "id": "pho-stall",
+        "position": [12.4, 0, 12.8],
+        "links": ["sidewalk-right", "courtyard"]
+      },
+      {
+        "id": "left-stall",
+        "position": [0.8, 0, 12.8],
+        "links": ["sidewalk-left", "courtyard"]
       }
     ]
   }
