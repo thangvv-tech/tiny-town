@@ -1,0 +1,19 @@
+{
+  "$comment": "LIVE 9:16 presentation. Safe zones are px at the 1080x1920 reference: areas TikTok's native overlays cover (header, comments/input, action column). Tune per platform/device.",
+  "reference": [1080, 1920],
+  "safeZones": { "top": 150, "bottom": 430, "left": 36, "right": 130 },
+  "cameraSafe": { "top": 0.165, "bottom": 0.2 },
+  "toastSeconds": 6,
+  "eventCameraSeconds": 8,
+  "onboardingSeconds": 6,
+  "mock": {
+    "names": ["minh.anh", "tuan_dev", "linh.ng", "bao.tran", "hoa_moc", "khoa99", "thao.pham", "quang.le"],
+    "comments": ["Phòng 404 có gì vậy?", "Chào cả nhà!", "Bác bảo vệ ơi!", "Tối nay ăn gì?", "Lên sân thượng đi", "Mở cửa 404 đi!"]
+  },
+  "onboarding": [
+    "Vào live để dọn vào Chung cư 404",
+    "Bình luận — cư dân sẽ nói thay bạn",
+    "Thả tim — một cư dân vẫy tay chào",
+    "Tặng quà — cả tòa nhà cùng vẫy tay"
+  ]
+}

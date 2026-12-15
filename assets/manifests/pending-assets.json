@@ -1,0 +1,36 @@
+{
+  "pending": [
+    {
+      "id": "quaternius.ultimatemodularcharacters",
+      "name": "Ultimate Modular Characters",
+      "sourcePage": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+      "license": "CC0-1.0",
+      "status": "manual-required",
+      "reason": "Hosted as a Google Drive folder (no stable archive URL). Download the folder manually from the pack page and save as assets/sources/manual/UltimateModularCharacters.zip. Higher-detail style; not on primary rig."
+    },
+    {
+      "id": "quaternius.universalbasecharacters",
+      "name": "Universal Base Characters",
+      "sourcePage": "https://quaternius.com/packs/universalbasecharacters.html",
+      "license": "CC0-1.0",
+      "status": "manual-required",
+      "reason": "Distributed via itch.io name-your-price dialog (manual interaction). Download from https://quaternius.itch.io/universal-base-characters and save to assets/sources/manual/."
+    },
+    {
+      "id": "quaternius.universalanimationlibrary",
+      "name": "Universal Animation Library",
+      "sourcePage": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "license": "CC0-1.0",
+      "status": "manual-required",
+      "reason": "itch.io name-your-price dialog (manual). https://quaternius.itch.io/universal-animation-library. Targets Quaternius humanoid rig, not the 7-joint primary rig."
+    },
+    {
+      "id": "quaternius.universalanimationlibrary2",
+      "name": "Universal Animation Library 2",
+      "sourcePage": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "license": "CC0-1.0",
+      "status": "manual-required",
+      "reason": "itch.io name-your-price dialog (manual). Same rig caveat as UAL1."
+    }
+  ]
+}

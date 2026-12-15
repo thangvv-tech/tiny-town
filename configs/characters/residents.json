@@ -1,0 +1,12 @@
+{
+  "$comment": "home = apartment id (all rooms of the unit) or a shared room id. Snapshots with old homes are migrated on restore. Optional control: \"ai\" = waits for AI commands (docs/agents.md), default \"routine\".",
+  "residents": [
+    { "id": "bac-tam", "name": "Bác Tâm (bảo vệ)", "seed": "guard-tam", "role": "guard", "home": "lobby" },
+    { "id": "lan", "name": "Lan", "seed": "resident-lan", "role": "resident", "home": "apt-201" },
+    { "id": "hung", "name": "Hùng", "seed": "resident-hung", "role": "resident", "home": "apt-202" },
+    { "id": "mai", "name": "Mai", "seed": "resident-mai", "role": "resident", "home": "apt-303" },
+    { "id": "duc", "name": "Đức", "seed": "resident-duc", "role": "resident", "home": "apt-401" },
+    { "id": "ngoc", "name": "Ngọc", "seed": "resident-ngoc", "role": "resident", "home": "apt-301" },
+    { "id": "khoa", "name": "Khoa", "seed": "resident-khoa", "role": "resident", "home": "apt-503" }
+  ]
+}

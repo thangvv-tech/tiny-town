@@ -1,0 +1,19 @@
+{
+  "name": "@scene-kit/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "build": "echo 'server runs from TS source via Node type stripping'"
+  },
+  "dependencies": {
+    "@scene-kit/asset-core": "workspace:*",
+    "@scene-kit/world-engine": "workspace:*",
+    "@scene-kit/simulation-engine": "workspace:*",
+    "fastify": "5.12.9",
+    "@fastify/cors": "11.4.3",
+    "zod": "4.6.7"
+  }
+}

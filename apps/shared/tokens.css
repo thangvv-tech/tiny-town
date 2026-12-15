@@ -1,0 +1,160 @@
+/* Scene design tokens — shared by LIVE, Operator Studio and Asset Studio (docs/art-direction.md).
+   Fonts are bundled locally (SIL OFL 1.1 via @fontsource); browsers fetch only the unicode ranges used. */
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+@import '@fontsource/be-vietnam-pro/800.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/800.css';
+
+:root {
+  /* Brand palette */
+  --midnight: #121d29;
+  --slate: #293e4b;
+  --cream: #f2e4cd;
+  --wood: #bd926c;
+  --amber: #f4c477;
+  --sage: #789685;
+  --terracotta: #bc7864;
+  --red: #d16c68;
+
+  /* Neutrals derived from midnight/cream */
+  --ink-900: #0c141d;
+  --ink-800: #121d29;
+  --ink-700: #1a2734;
+  --ink-600: #223241;
+  --ink-500: #2e4152;
+  --line: rgba(242, 228, 205, 0.1);
+  --line-strong: rgba(242, 228, 205, 0.18);
+  --text: #f2e4cd;
+  --text-dim: rgba(242, 228, 205, 0.64);
+  --text-faint: rgba(242, 228, 205, 0.4);
+
+  /* Semantic */
+  --accent: var(--amber);
+  --ok: #8fbf9a;
+  --warn: var(--amber);
+  --danger: var(--red);
+  --focus: 0 0 0 2px var(--midnight), 0 0 0 4px var(--amber);
+
+  /* Typography */
+  --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: 'Manrope', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 18px;
+
+  /* Spacing (4 px grid) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  /* Radius / elevation */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 24px rgba(5, 10, 16, 0.45);
+
+  /* Motion */
+  --t-fast: 120ms;
+  --t-med: 220ms;
+  --t-slow: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Icons: inline 16 px SVG, 1.75 stroke, currentColor (see apps/game/src/ui/icons.tsx). */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-med: 0ms;
+    --t-slow: 0ms;
+  }
+}
+
+/* Shared control primitives (Operator + Asset Studio). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  height: 28px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--ink-600);
+  color: var(--text);
+  font: 600 var(--fs-sm) / 1 var(--font-ui);
+  cursor: pointer;
+  transition:
+    background var(--t-fast) var(--ease-out),
+    border-color var(--t-fast) var(--ease-out);
+}
+.btn:hover {
+  background: var(--ink-500);
+}
+.btn:focus-visible,
+.field:focus-visible,
+.chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.btn.on,
+.btn[aria-pressed='true'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--midnight);
+}
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn.ghost:hover {
+  background: var(--ink-600);
+}
+.btn.icon {
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+.field {
+  height: 28px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--ink-900);
+  color: var(--text);
+  font: 400 var(--fs-sm) var(--font-ui);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  height: 22px;
+  padding: 0 var(--s2);
+  border-radius: var(--r-pill);
+  background: var(--ink-600);
+  color: var(--text-dim);
+  font: 600 var(--fs-xs) var(--font-ui);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.chip.on {
+  color: var(--midnight);
+  background: var(--amber);
+}
+.section-title {
+  margin: 0;
+  padding: var(--s3) var(--s3) var(--s2);
+  font: 800 10px/1 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}

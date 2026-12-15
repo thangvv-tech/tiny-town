@@ -1,0 +1,12 @@
+{
+  "$comment": "Appearance pool for current character assets. Asset ids and rig family come from assets/manifests/registry.json. Edit this file to use a different rig or visual theme; the engine receives this config.",
+  "rigFamily": "kenney-mini-7",
+  "excludeBodyIdSuffixes": ["alien", "knight", "robot", "zombie", "raider", "soldier"],
+  "accessoryTag": "accessory",
+  "guardAccessoryIdSuffixes": ["sunglasses"],
+  "bodyTints": ["#ffffff", "#ffffff", "#fff1e0", "#f0f4ff", "#ffe8ec", "#eefbea", "#fff8d6"],
+  "guardBodyTint": "#7d8db8",
+  "headTint": "#ffffff",
+  "mesh": { "body": "body-mesh", "head": "head-mesh", "headBone": "head", "faceSocket": { "y": 0.105, "z": 0.19 } },
+  "animations": { "idle": "idle", "authoredClips": true }
+}

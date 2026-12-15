@@ -1,0 +1,26 @@
+node_modules/
+dist/
+.vite/
+test-results/
+playwright-report/
+.idea/
+.claude/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+# Generated screenshots and profiler output; regenerate with scripts in README.
+artifacts/
+# Third-party archives and extracted files are reproducible via `pnpm assets:download`.
+assets/sources/*
+!assets/sources/manual/
+assets/raw/
+assets/processed/_profiles/
+assets/staging/
+# Registry references these generated runtime files. Rebuild via `pnpm assets:all` after cloning.
+assets/processed/
+assets/thumbnails/
+assets/sources/manual/*
+!assets/sources/manual/README.md
+data/*.sqlite*

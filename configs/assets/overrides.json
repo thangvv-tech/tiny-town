@@ -1,0 +1,537 @@
+{
+  "furniture.kenney-furniture.chair": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.chair-cushion": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.chair-rounded": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.chair-modern-cushion": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.chair-desk": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.42,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.lounge-sofa": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          -0.45,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      },
+      {
+        "id": "seat-1",
+        "action": "sit",
+        "position": [
+          0.45,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.lounge-design-sofa": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          -0.5,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      },
+      {
+        "id": "seat-1",
+        "action": "sit",
+        "position": [
+          0.5,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.lounge-chair": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.bench-cushion": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.bench": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.4,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.stool-bar": {
+    "interactionPoints": [
+      {
+        "id": "seat-0",
+        "action": "sit",
+        "position": [
+          0,
+          0.8,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sit"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.bed-single": {
+    "interactionPoints": [
+      {
+        "id": "sleep",
+        "action": "sleep",
+        "position": [
+          0,
+          0.55,
+          0.8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sleep"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.bed-double": {
+    "interactionPoints": [
+      {
+        "id": "sleep-0",
+        "action": "sleep",
+        "position": [
+          -0.45,
+          0.55,
+          0.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sleep"
+      },
+      {
+        "id": "sleep-1",
+        "action": "sleep",
+        "position": [
+          0.45,
+          0.55,
+          0.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "sleep"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.kitchen-stove": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.8
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.kitchen-fridge": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.642
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.kitchen-sink": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.8
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.kitchen-cabinet": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.8
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.bookcase-open": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.6
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.bathroom-sink": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.64
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.washer": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.74
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.desk": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.742
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.kitchen-coffee-machine": {
+    "interactionPoints": [
+      {
+        "id": "use",
+        "action": "use",
+        "position": [
+          0,
+          0,
+          0.59
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "interact"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.cabinet-television": {
+    "interactionPoints": [
+      {
+        "id": "look",
+        "action": "look",
+        "position": [
+          0,
+          0,
+          1.65
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "idle"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.kitchen-bar": {
+    "interactionPoints": [
+      {
+        "id": "staff",
+        "action": "stand",
+        "position": [
+          0,
+          0,
+          -0.56
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "animation": "idle"
+      },
+      {
+        "id": "guest",
+        "action": "talk",
+        "position": [
+          0,
+          0,
+          0.56
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "talk"
+      }
+    ]
+  },
+  "furniture.kenney-furniture.table-round": {
+    "interactionPoints": [
+      {
+        "id": "eat",
+        "action": "eat",
+        "position": [
+          0,
+          0,
+          0.95
+        ],
+        "rotation": [
+          0,
+          3.14159,
+          0
+        ],
+        "animation": "eat"
+      }
+    ]
+  }
+}

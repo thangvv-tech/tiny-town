@@ -1,0 +1,10 @@
+{
+  "$comment": "Rig family proof at asset-report time. Each member must match reference joint names/order and inverse bind matrices within tolerance. Unmatched rigs remain unverified.",
+  "families": [
+    {
+      "id": "kenney-mini-7",
+      "reference": "staging/characters/kenney-mini.character-male-a.glb",
+      "tolerance": 0.005
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+minimumReleaseAgeExclude:
+  - prettier@3.10.3
+  - vite@8.4.3
+
+onlyBuiltDependencies:
+  - sharp
+  - esbuild

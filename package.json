@@ -1,0 +1,54 @@
+{
+  "name": "scene-kit",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "assets:discover": "node tools/asset-pipeline/src/cli.ts discover",
+    "assets:download": "node tools/asset-pipeline/src/cli.ts download",
+    "assets:import": "node tools/asset-pipeline/src/cli.ts import",
+    "assets:validate": "node tools/asset-pipeline/src/cli.ts validate",
+    "assets:optimize": "node tools/asset-pipeline/src/cli.ts optimize",
+    "assets:thumbnails": "node tools/asset-pipeline/src/cli.ts thumbnails",
+    "assets:report": "node tools/asset-pipeline/src/cli.ts report",
+    "assets:all": "node tools/asset-pipeline/src/cli.ts all",
+    "dev": "pnpm --filter @scene-kit/game dev",
+    "dev:studio": "pnpm --filter @scene-kit/asset-studio dev",
+    "dev:server": "pnpm --filter @scene-kit/server dev",
+    "build": "pnpm -r --filter './apps/*' run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@scene-kit/asset-core": "workspace:*",
+    "@scene-kit/asset-pipeline": "workspace:*",
+    "@scene-kit/character-engine": "workspace:*",
+    "@scene-kit/simulation-engine": "workspace:*",
+    "@scene-kit/world-engine": "workspace:*",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@types/yauzl": "3.4.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.3",
+    "three": "0.187.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.3",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "5.3.1",
+    "@fontsource/manrope": "5.3.2"
+  }
+}

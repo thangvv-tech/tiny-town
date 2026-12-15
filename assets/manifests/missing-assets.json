@@ -1,0 +1,179 @@
+{
+ "$comment": "Visual-identity gaps found during the 2026-12 redesign. Nothing here is downloaded or licensed yet: candidate sources are where to look, not verified packs. Every pick must pass the normal pipeline checks (per-pack license file, CC0 preferred, attribution recorded, SHA-256, rig/scale validation).",
+ "generated": "2026-12-14",
+ "licensing": "CC0 preferred; CC-BY acceptable with attribution in licenses/ATTRIBUTION.md; no NC/ND, no editorial-only, no ripped game assets.",
+ "items": [
+  {
+   "priority": 1,
+   "id": "motorbike-scooter",
+   "purpose": "Parked Honda-style scooters on the sidewalk: the single strongest Vietnamese street cue.",
+   "currentStandIn": "proc:scooter / proc:bicycle (procedural low-poly, ROOM404-authored; configs/worlds/ktt-404.json props)",
+   "candidateSources": [
+    "Kenney (kenney.nl) vehicle packs",
+    "Quaternius (quaternius.com) vehicle packs",
+    "Poly Pizza (poly.pizza) CC0 filter"
+   ],
+   "style": "low-poly, flat colours, ~1.9 m long at world scale",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 1,
+   "id": "laundry-line",
+   "purpose": "Clothesline with hanging clothes on the rooftop/balconies (lived-in rooftop).",
+   "currentStandIn": "proc:laundry-line, proc:laundry-rack (procedural)",
+   "candidateSources": [
+    "Kenney Furniture/City packs",
+    "Quaternius"
+   ],
+   "style": "separate cloth meshes so colours can follow the palette",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 1,
+   "id": "rooftop-water-tank",
+   "purpose": "Stainless horizontal water tank on a stand (iconic Vietnamese rooftop).",
+   "currentStandIn": "proc:water-tank (procedural stainless tank on plinth)",
+   "candidateSources": [
+    "Kenney City/Industrial packs",
+    "Quaternius"
+   ],
+   "style": "metal material named 'metal' to pick up the palette",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 1,
+   "id": "curtains",
+   "purpose": "Window curtains for apartments (softens back-wall windows, adds colour families).",
+   "currentStandIn": "proc:curtain (procedural)",
+   "candidateSources": [
+    "Kenney Furniture Kit (not present in the installed version)",
+    "KayKit packs"
+   ],
+   "style": "fabric material, tintable",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 2,
+   "id": "split-ac-indoor",
+   "purpose": "Indoor split AC units above windows in apartments.",
+   "currentStandIn": "proc:ac-unit (procedural, gallery-side units on unit fronts)",
+   "candidateSources": [
+    "Kenney",
+    "Quaternius"
+   ],
+   "style": "white body, small",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 2,
+   "id": "ancestral-altar",
+   "purpose": "Family altar shelf with incense/fruit in the living room (cultural identity).",
+   "currentStandIn": "proc:altar (procedural wall altar with lit candles)",
+   "candidateSources": [
+    "custom Blender model (no known CC0 source)"
+   ],
+   "style": "dark wood + red/gold accents (palette: wood, soft red, amber)",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 2,
+   "id": "street-food-cart",
+   "purpose": "Bánh mì / tea cart on the sidewalk.",
+   "currentStandIn": "proc:street-stall + proc:food-cabinet (procedural)",
+   "candidateSources": [
+    "Kenney Food/City packs",
+    "custom"
+   ],
+   "style": "glass box + awning",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 2,
+   "id": "facade-balcony-railings",
+   "purpose": "Wrought-iron balcony railings + window grilles on side facades.",
+   "currentStandIn": "procedural railings from room edges (architecture.ts: kind railing/parapet)",
+   "candidateSources": [
+    "Kenney Modular Buildings variants",
+    "custom"
+   ],
+   "style": "midnight metal",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 2,
+   "id": "signage-lightbox",
+   "purpose": "Authored shop sign models (lightbox frame, mounting).",
+   "currentStandIn": "procedural canvas signs with backing box (configured text, Be Vietnam Pro)",
+   "candidateSources": [
+    "custom"
+   ],
+   "style": "midnight frame, amber/sage text"
+  },
+  {
+   "priority": 3,
+   "id": "pho-bowl-chopsticks",
+   "purpose": "Phở bowls with chopsticks and herb plates.",
+   "currentStandIn": "KayKit Restaurant stew-bowl scaled 0.45",
+   "candidateSources": [
+    "KayKit Restaurant Bits full version",
+    "custom"
+   ],
+   "style": "ceramic white/blue"
+  },
+  {
+   "priority": 3,
+   "id": "plastic-stool",
+   "purpose": "Authentic low plastic stools (red/blue).",
+   "currentStandIn": "proc:plastic-stool (procedural, deterministic red/blue/green)",
+   "candidateSources": [
+    "custom (trivial model)"
+   ],
+   "style": "glossy plastic",
+   "status": "stand-in: procedural"
+  },
+  {
+   "priority": 3,
+   "id": "power-pole-wires",
+   "purpose": "Electric pole with tangled wires framing the street.",
+   "currentStandIn": "street lamps",
+   "candidateSources": [
+    "Kenney City packs",
+    "custom"
+   ],
+   "style": "midnight silhouette, kept outside the 9:16 safe area"
+  },
+  {
+   "priority": 2,
+   "id": "gach-bong-floor-texture",
+   "purpose": "Patterned cement tile floors (gạch bông) in apartments and shops.",
+   "currentStandIn": "canvas-drawn pattern from configs/art/palette.json floors (procedural, no external texture)",
+   "status": "stand-in: procedural",
+   "candidateSources": [
+    "Poly Haven (polyhaven.com) CC0 tile sets as base",
+    "ambientCG (ambientcg.com) CC0"
+   ],
+   "style": "muted cream/terracotta/teal, 20 cm tiles"
+  },
+  {
+   "priority": 2,
+   "id": "window-security-grille",
+   "purpose": "Metal window grilles (song cửa sắt) on facade windows.",
+   "currentStandIn": "procedural bars generated per window opening (style grille)",
+   "status": "stand-in: procedural",
+   "candidateSources": [
+    "author in Blender from the same dimensions"
+   ],
+   "style": "thin painted steel, teal-green"
+  },
+  {
+   "priority": 3,
+   "id": "kenney-chibi-scale",
+   "purpose": "Characters are Kenney blocky chibi (~1.0-1.3 m tall) against 2.1 m doors.",
+   "currentStandIn": "kept as-is (rig is not rescaled: no destructive transforms on rigged characters)",
+   "status": "known limitation",
+   "candidateSources": [],
+   "style": "n/a"
+  }
+ ],
+ "updated": "2026-12-14"
+}

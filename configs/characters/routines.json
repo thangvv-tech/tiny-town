@@ -1,0 +1,32 @@
+{
+  "$comment": "Daily routines (game hours). Each block picks an activity by weight; if it has no free target the next best is tried. Durations are simulation seconds (1 s = 1 game minute at default speed). scope: home = own apartment, public = shared rooms, any = both (never other apartments).",
+  "doors": { "openSeconds": 0.45, "holdSeconds": 1.4, "reach": 1.3 },
+  "activities": {
+    "sleep": { "scope": "home", "actions": ["sleep"], "duration": [60, 120] },
+    "nap": { "scope": "home", "actions": ["sleep"], "duration": [20, 45] },
+    "wash": { "scope": "home", "roomTypes": ["bathroom"], "actions": ["use"], "duration": [6, 12] },
+    "cook": { "scope": "home", "assets": ["kitchen", "rice-cooker", "stove"], "actions": ["use"], "duration": [15, 30] },
+    "home": { "scope": "home", "actions": ["sit", "use", "look"], "duration": [10, 25] },
+    "tv": { "scope": "any", "actions": ["look", "sit"], "roomTypes": ["living", "apartment"], "duration": [20, 40] },
+    "eatOut": { "scope": "public", "roomTypes": ["shop"], "actions": ["sit", "eat"], "duration": [12, 25] },
+    "social": { "scope": "public", "roomTypes": ["living", "rooftop", "corridor", "reception"], "actions": ["sit", "talk"], "duration": [10, 25] },
+    "roof": { "scope": "public", "roomTypes": ["rooftop"], "wander": true, "duration": [6, 14] },
+    "wander": { "scope": "any", "wander": true, "duration": [3, 8] },
+    "away": { "away": true, "duration": [90, 240] },
+    "post": { "scope": "public", "actions": ["stand"], "duration": [10, 25] },
+    "patrol": { "patrol": true, "duration": [4, 9] }
+  },
+  "schedules": {
+    "resident": [
+      { "from": 22.5, "to": 5.75, "weights": { "sleep": 1 } },
+      { "from": 5.75, "to": 7.5, "weights": { "wash": 3, "cook": 3, "home": 1, "eatOut": 2, "roof": 1 } },
+      { "from": 7.5, "to": 11, "weights": { "away": 3, "home": 2, "roof": 1, "social": 2, "wander": 1 } },
+      { "from": 11, "to": 13, "weights": { "cook": 3, "eatOut": 3, "home": 2, "nap": 1 } },
+      { "from": 13, "to": 17, "weights": { "away": 2, "home": 3, "social": 2, "nap": 1, "wander": 1 } },
+      { "from": 17, "to": 19.5, "weights": { "cook": 3, "eatOut": 2, "social": 2, "roof": 2, "wash": 1 } },
+      { "from": 19.5, "to": 22.5, "weights": { "tv": 3, "home": 3, "social": 2, "wash": 1 } }
+    ],
+    "guard": [{ "from": 0, "to": 24, "weights": { "post": 13, "patrol": 7 } }],
+    "visitor": [{ "from": 0, "to": 24, "weights": { "eatOut": 3, "social": 3, "wander": 3, "roof": 1 } }]
+  }
+}

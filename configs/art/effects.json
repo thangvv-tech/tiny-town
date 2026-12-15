@@ -1,0 +1,8 @@
+{
+  "$comment": "Ambient life effects (renderer only, deterministic from the clock + simulation). Disabled on the low preset except fans/doors.",
+  "fans": { "assets": ["furniture.kenney-furniture.ceiling-fan"], "radPerSecond": 7 },
+  "screens": { "assets": ["television"], "colors": ["#8fb6ff", "#ffd2a6", "#b8f0d0", "#ffffff", "#ff9fb0"], "intensity": 1.6 },
+  "steam": { "assets": ["kitchen-stove", "rice-cooker", "kitchen-cabinet"], "alwaysInShops": true, "particles": 10, "height": 0.9 },
+  "traffic": { "count": 6, "speed": [4.5, 7.5], "colors": ["#b8bcc0", "#8b2f2a", "#2f4f6f", "#d8d4c8", "#3f6a4a", "#c9a24a"], "riders": ["#2f3d4f", "#7a3d36", "#c4b59a", "#3d5a3a"] },
+  "laundrySway": { "amplitude": 0.035, "speed": 1.6 }
+}

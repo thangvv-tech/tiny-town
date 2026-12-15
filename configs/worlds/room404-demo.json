@@ -1,0 +1,1709 @@
+{
+  "id": "room404-demo",
+  "name": "Chung cư 404",
+  "module": {
+    "width": 2,
+    "wall": "architecture.kenney-furniture.wall",
+    "window": "architecture.kenney-furniture.wall-window",
+    "doorway": "architecture.kenney-furniture.wall-doorway",
+    "door": "architecture.kenney-furniture.doorway-front",
+    "floorTile": "architecture.kenney-furniture.floor-full",
+    "slabMaterial": "materials.polyhaven.concrete-floor-02"
+  },
+  "laneZ": 3,
+  "cutaway": "front",
+  "floors": [
+    {
+      "id": "floor-1",
+      "name": "Tầng trệt",
+      "elevation": 0,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "lobby",
+          "type": "reception",
+          "label": "Sảnh · Bảo vệ",
+          "position": [8, 0, 0],
+          "size": [2, 2.7, 4],
+          "wallTint": "#e6dccb",
+          "floorMaterial": "materials.polyhaven.floor-tiles-06",
+          "walls": {
+            "back": ["wall"],
+            "left": "doorway"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-bar",
+              "position": [1.3, 0, 1.2],
+              "id": "counter",
+              "rotation": [0, 1.5708, 0],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-bar-end",
+              "position": [1.3, 0, 0.67],
+              "rotation": [0, 1.5708, 0],
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-bar-end",
+              "position": [1.3, 0, 1.73],
+              "rotation": [0, 1.5708, 0],
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.computer-screen",
+              "position": [1.3, 0.84, 1.2],
+              "rotation": [0, -1.5708, 0],
+              "scale": [0.7, 0.7, 0.7],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.cabinet-bed-drawer",
+              "position": [0.4, 0, 0.3],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.television-vintage",
+              "position": [0.4, 0.53, 0.3],
+              "scale": [0.55, 0.55, 0.55],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.coat-rack",
+              "position": [1.4, 1.55, 0.14],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-small-b",
+              "position": [0.6, 1.6, 0.08],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.rug-doormat",
+              "position": [1, 0, 3.6],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [1, 2.35, 2],
+              "color": "#ffe2b0",
+              "intensity": 4.5,
+              "distance": 5.5
+            }
+          ],
+          "signs": [
+            {
+              "text": "BẢO VỆ",
+              "position": [1, 2.3, 0.06],
+              "width": 0.8,
+              "color": "#f2e4cd"
+            }
+          ]
+        },
+        {
+          "id": "pho",
+          "type": "service",
+          "label": "Quán phở Cô Ba",
+          "position": [0, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#efd6aa",
+          "floorMaterial": "materials.polyhaven.floor-tiles-06",
+          "walls": {
+            "back": ["wall", "window"],
+            "left": "window"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-stove",
+              "position": [0.5, 0, 0.45],
+              "tint": "#a9b4b0"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.hood-large",
+              "position": [0.5, 1.65, 0.3],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.pot-a",
+              "position": [0.5, 0.9, 0.45],
+              "scale": [0.45, 0.45, 0.45],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-cabinet-drawer",
+              "position": [1.36, 0, 0.45],
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.cuttingboard",
+              "position": [1.36, 0.9, 0.45],
+              "scale": [0.4, 0.4, 0.4],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.jar-a-small",
+              "position": [1.2, 0.9, 0.25],
+              "scale": [0.35, 0.35, 0.35],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-cabinet-upper",
+              "position": [1.36, 1.55, 0.22],
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.table-round",
+              "position": [2.65, 0, 1.45],
+              "tint": "#d8c2a0"
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.chair-stool",
+              "position": [1.6, 0, 1.45],
+              "scale": [0.9, 0.9, 0.9],
+              "tint": "#d16c68",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.chair-stool",
+              "position": [3.66, 0, 1.45],
+              "scale": [0.9, 0.9, 0.9],
+              "tint": "#6f9bc4",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.chair-stool",
+              "position": [2.65, 0, 0.35],
+              "scale": [0.9, 0.9, 0.9],
+              "tint": "#d16c68",
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.stew-bowl",
+              "position": [2.45, 0.73, 1.3],
+              "scale": [0.45, 0.45, 0.45],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.stew-bowl",
+              "position": [2.9, 0.73, 1.6],
+              "scale": [0.45, 0.45, 0.45],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.ketchup",
+              "position": [2.7, 0.73, 1.1],
+              "scale": [0.45, 0.45, 0.45],
+              "tint": "#bc7864",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.ceiling-fan",
+              "position": [2.65, 2.43, 1.45],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-medium",
+              "position": [3.4, 1.55, 0.08],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.plant-small2",
+              "position": [3.75, 0, 0.3],
+              "scale": [2, 2, 2],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.3, 1.8],
+              "color": "#ffc57d",
+              "intensity": 7,
+              "distance": 6.5
+            }
+          ],
+          "signs": [
+            {
+              "text": "PHỞ",
+              "position": [2.2, 2.15, 0.06],
+              "width": 0.9,
+              "color": "#f4c477"
+            }
+          ]
+        },
+        {
+          "id": "shop",
+          "type": "service",
+          "label": "Tạp hóa 404",
+          "position": [4, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#ece3cf",
+          "floorMaterial": "materials.polyhaven.concrete-floor-02",
+          "walls": {
+            "back": ["window", "wall"],
+            "left": "doorway"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bookcase-open",
+              "position": [0.45, 0, 0.3],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.bookcase-open-low",
+              "position": [1.25, 0, 0.3],
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.cardboard-box-closed",
+              "position": [1.15, 0.8, 0.3],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.cardboard-box-open",
+              "position": [0.5, 0, 3.6],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.jar-a-small",
+              "position": [1.4, 0.8, 0.3],
+              "scale": [0.4, 0.4, 0.4],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-bar",
+              "position": [2.2, 0, 1.3],
+              "id": "counter",
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.radio",
+              "position": [2, 0.84, 1.3],
+              "rotation": [0, 3.14159, 0],
+              "scale": [0.6, 0.6, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.mustard",
+              "position": [2.45, 0.84, 1.3],
+              "scale": [0.45, 0.45, 0.45],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.shelf-b-large-decorated",
+              "position": [2.2, 1.45, 0.18],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-fridge",
+              "position": [3.5, 0, 0.32],
+              "tint": "#d9e4e0"
+            },
+            {
+              "assetId": "props.kaykit-furniture.cactus-small-a",
+              "position": [3.75, 1.84, 0.3],
+              "scale": [0.6, 0.6, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-square-ceiling",
+              "position": [2.2, 2.24, 1.6],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.3, 2],
+              "color": "#fff1d6",
+              "intensity": 6,
+              "distance": 6
+            }
+          ],
+          "signs": [
+            {
+              "text": "TẠP HÓA",
+              "position": [0.9, 2.2, 0.06],
+              "width": 1.1,
+              "color": "#789685"
+            }
+          ]
+        },
+        {
+          "id": "stairs-1",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "position": [10, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#cdbfa8",
+          "floorMaterial": "materials.polyhaven.concrete-floor-02",
+          "walls": {
+            "back": ["wall", "wall"],
+            "left": "doorway",
+            "right": "window"
+          },
+          "objects": [
+            {
+              "assetId": "architecture.kenney-furniture.stairs",
+              "position": [2, 0, 0.84],
+              "rotation": [0, 0, 0],
+              "scale": [1.096, 1.119, 1],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.4, 2],
+              "color": "#ffe3b8",
+              "intensity": 3.5,
+              "distance": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "floor-2",
+      "name": "Tầng 2",
+      "elevation": 3,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "apt-201",
+          "type": "apartment",
+          "label": "201 · Phòng ngủ",
+          "position": [0, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#ead9c6",
+          "floorMaterial": "materials.polyhaven.wood-floor",
+          "walls": {
+            "back": ["window", "wall"],
+            "left": "window"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-double",
+              "position": [2.05, 0, 1.1],
+              "scale": [0.8, 0.8, 0.8],
+              "tint": "#f2e4cd"
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.pillow-a",
+              "position": [1.8, 0.62, 0.42],
+              "scale": [0.9, 0.9, 0.9],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.cabinet-bed-drawer-table",
+              "position": [0.55, 0, 0.28],
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-round-table",
+              "position": [0.55, 0.53, 0.28],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.cabinet-bed-drawer-table",
+              "position": [3.55, 0, 0.28],
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.book-set",
+              "position": [3.55, 0.53, 0.28],
+              "scale": [0.5, 0.5, 0.5],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-large-b",
+              "position": [2.05, 1.55, 0.08],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.rug-oval-a",
+              "position": [2.05, 0, 2.6],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [0.35, 0, 2.3],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-square-ceiling",
+              "position": [2, 2.24, 1.8],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.3, 1.8],
+              "color": "#ffc98a",
+              "intensity": 6,
+              "distance": 6
+            }
+          ]
+        },
+        {
+          "id": "apt-202",
+          "type": "apartment",
+          "label": "202 · Phòng khách",
+          "position": [4, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#dfe2d2",
+          "floorMaterial": "materials.polyhaven.wood-floor",
+          "walls": {
+            "back": ["wall", "window"],
+            "left": "doorway"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.rug-rectangle",
+              "position": [1.6, 0, 1.45],
+              "tint": "#c99a84",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lounge-sofa",
+              "position": [1.2, 0, 0.5],
+              "tint": "#789685"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.pillow-blue",
+              "position": [0.6, 0.45, 0.3],
+              "tint": "#f4c477",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.table-coffee-square",
+              "position": [1.2, 0, 1.5],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kaykit-furniture.book-set",
+              "position": [1.1, 0.46, 1.5],
+              "scale": [0.45, 0.45, 0.45],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.cabinet-television",
+              "position": [3.6, 0, 1.05],
+              "rotation": [0, -1.5708, 0],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.television-modern",
+              "position": [3.6, 0.62, 1.05],
+              "rotation": [0, -1.5708, 0],
+              "scale": [0.8, 0.8, 0.8],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.lamp-standing",
+              "position": [2.55, 0, 0.4],
+              "scale": [0.9, 0.9, 0.9],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.shelf-b-small-decorated",
+              "position": [1.2, 1.45, 0.2],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-small-a",
+              "position": [0.5, 1.6, 0.08],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-small-c",
+              "position": [1.9, 1.65, 0.08],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [0.3, 0, 2.2],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.ceiling-fan",
+              "position": [1.6, 2.43, 1.5],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.3, 1.8],
+              "color": "#ffcb8e",
+              "intensity": 6,
+              "distance": 6
+            }
+          ]
+        },
+        {
+          "id": "hall-2",
+          "type": "service",
+          "label": "Nhà tắm",
+          "position": [8, 0, 0],
+          "size": [2, 2.7, 4],
+          "wallTint": "#d6e1dc",
+          "floorMaterial": "materials.polyhaven.floor-tiles-06",
+          "walls": {
+            "back": ["window"],
+            "left": "doorway"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.toilet",
+              "position": [0.42, 0, 0.5],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.bathroom-sink",
+              "position": [1.45, 0, 0.3]
+            },
+            {
+              "assetId": "furniture.kenney-furniture.bathroom-mirror",
+              "position": [1.45, 1.25, 0.15],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.bathroom-cabinet",
+              "position": [0.42, 1.55, 0.14],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.plant-small1",
+              "position": [1.75, 1.12, 0.2],
+              "scale": [1.4, 1.4, 1.4],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [1, 2.35, 1.8],
+              "color": "#eef3ff",
+              "intensity": 4,
+              "distance": 5
+            }
+          ]
+        },
+        {
+          "id": "stairs-2",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "position": [10, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#cdbfa8",
+          "floorMaterial": "materials.polyhaven.concrete-floor-02",
+          "walls": {
+            "back": ["wall", "wall"],
+            "left": "doorway",
+            "right": "window"
+          },
+          "objects": [
+            {
+              "assetId": "architecture.kenney-furniture.stairs",
+              "position": [2, 0, 0.84],
+              "rotation": [0, 3.14159, 0],
+              "scale": [1.096, 1.119, 1],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.4, 2],
+              "color": "#ffe3b8",
+              "intensity": 3.5,
+              "distance": 6
+            }
+          ],
+          "slabOpenings": [[3.3, 0, 4, 1.7]]
+        }
+      ]
+    },
+    {
+      "id": "floor-3",
+      "name": "Tầng 3",
+      "elevation": 6,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "apt-301",
+          "type": "apartment",
+          "label": "301 · Góc làm việc",
+          "position": [0, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#e8dcc8",
+          "floorMaterial": "materials.polyhaven.wood-floor",
+          "walls": {
+            "back": ["window", "wall"],
+            "left": "window"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.desk",
+              "position": [1, 0, 0.42],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.laptop",
+              "position": [1.1, 0.77, 0.4],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-square-table",
+              "position": [0.45, 0.77, 0.3],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.books",
+              "position": [1.55, 0.77, 0.3],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.shelf-b-large-decorated",
+              "position": [1, 1.5, 0.18],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.bookcase-open",
+              "position": [2.25, 0, 0.3],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [3.35, 0, 1.15],
+              "tint": "#e3c7b0"
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-medium",
+              "position": [3.35, 1.45, 0.08],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.rug-rectangle-stripes-a",
+              "position": [1.4, 0, 2.3],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.cactus-medium-a",
+              "position": [0.3, 0, 2.4],
+              "scale": [0.8, 0.8, 0.8],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-square-ceiling",
+              "position": [2, 2.24, 1.8],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [1.6, 2.3, 1.6],
+              "color": "#ffd49a",
+              "intensity": 6,
+              "distance": 6
+            }
+          ]
+        },
+        {
+          "id": "apt-302",
+          "type": "apartment",
+          "label": "302 · Bếp nhà Đức",
+          "position": [4, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#efe2cc",
+          "floorMaterial": "materials.polyhaven.floor-tiles-06",
+          "walls": {
+            "back": ["wall", "window"],
+            "left": "doorway"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-fridge",
+              "position": [0.45, 0, 0.3],
+              "tint": "#d9e4e0"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-sink",
+              "position": [1.33, 0, 0.45],
+              "tint": "#f2e4cd"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-stove",
+              "position": [2.19, 0, 0.45],
+              "tint": "#f2e4cd"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.kitchen-cabinet-upper",
+              "position": [1.33, 1.5, 0.22],
+              "tint": "#789685",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.hood-modern",
+              "position": [2.19, 1.45, 0.3],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.pan-a",
+              "position": [2.19, 0.9, 0.45],
+              "scale": [0.4, 0.4, 0.4],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.table-round",
+              "position": [3.25, 0, 1.6],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.chair-rounded",
+              "position": [3.25, 0, 0.5],
+              "tint": "#bd926c",
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.plate",
+              "position": [3.1, 0.73, 1.5],
+              "scale": [0.4, 0.4, 0.4],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-restaurant.stew-bowl",
+              "position": [3.4, 0.73, 1.75],
+              "scale": [0.4, 0.4, 0.4],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-square-ceiling",
+              "position": [3.25, 2.24, 1.6],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2.4, 2.3, 1.6],
+              "color": "#ffd08f",
+              "intensity": 6,
+              "distance": 6
+            }
+          ]
+        },
+        {
+          "id": "hall-3",
+          "type": "corridor",
+          "label": "Hành lang",
+          "position": [8, 0, 0],
+          "size": [2, 2.7, 4],
+          "wallTint": "#e2d8c6",
+          "floorMaterial": "materials.polyhaven.floor-tiles-06",
+          "walls": {
+            "back": ["door"],
+            "left": "doorway"
+          },
+          "objects": [
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [0.3, 0, 0.35],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-small-b",
+              "position": [1.7, 1.55, 0.08],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [1, 2.35, 2],
+              "color": "#ffe0b0",
+              "intensity": 3.5,
+              "distance": 5
+            }
+          ],
+          "signs": [
+            {
+              "text": "303",
+              "position": [1, 2.35, 0.08],
+              "width": 0.4,
+              "color": "#f2e4cd"
+            }
+          ]
+        },
+        {
+          "id": "stairs-3",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "position": [10, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#cdbfa8",
+          "floorMaterial": "materials.polyhaven.concrete-floor-02",
+          "walls": {
+            "back": ["wall", "wall"],
+            "left": "doorway",
+            "right": "window"
+          },
+          "objects": [
+            {
+              "assetId": "architecture.kenney-furniture.stairs",
+              "position": [2, 0, 0.84],
+              "rotation": [0, 0, 0],
+              "scale": [1.096, 1.119, 1],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.4, 2],
+              "color": "#ffe3b8",
+              "intensity": 3.5,
+              "distance": 6
+            }
+          ],
+          "slabOpenings": [[0, 0, 0.7, 1.7]]
+        }
+      ]
+    },
+    {
+      "id": "floor-4",
+      "name": "Tầng 4",
+      "elevation": 9,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "room-404",
+          "type": "apartment",
+          "label": "Phòng 404",
+          "position": [0, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#8e9184",
+          "floorMaterial": "materials.polyhaven.concrete-floor-02",
+          "walls": {
+            "back": ["wall", "window"],
+            "left": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kaykit-furniture.table-small",
+              "position": [1.6, 0, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.television-vintage",
+              "position": [1.6, 0.7, 0.6],
+              "scale": [0.8, 0.8, 0.8],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.chair",
+              "position": [1.6, 0, 2],
+              "rotation": [0, 3.14159, 0],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.cardboard-box-closed",
+              "position": [0.4, 0, 0.35],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.cardboard-box-closed",
+              "position": [0.45, 0.56, 0.35],
+              "rotation": [0, 0.4, 0],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.cardboard-box-open",
+              "position": [0.5, 0, 1.1],
+              "rotation": [0, 0.2, 0],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.bookcase-closed-doors",
+              "position": [3.5, 0, 0.3],
+              "rotation": [0, 0, 0.06],
+              "tint": "#8a7a68",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.coat-rack-standing",
+              "position": [3.6, 0, 1.6],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-large-a",
+              "position": [2.7, 1.5, 0.08],
+              "rotation": [0, 0, 0.18],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.rug-round",
+              "position": [1.6, 0, 1.4],
+              "tint": "#7a5a52",
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [1.6, 2.2, 1.6],
+              "color": "#8fb7d6",
+              "intensity": 3,
+              "distance": 5
+            },
+            {
+              "position": [2.8, 1.2, 0.5],
+              "color": "#d16c68",
+              "intensity": 2.5,
+              "distance": 3.5
+            }
+          ],
+          "signs": [
+            {
+              "text": "404",
+              "position": [2.6, 2.25, 0.06],
+              "width": 0.7,
+              "color": "#d16c68",
+              "flicker": true
+            }
+          ]
+        },
+        {
+          "id": "commons",
+          "type": "living",
+          "label": "Phòng sinh hoạt chung",
+          "position": [4, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#ecd6c2",
+          "floorMaterial": "materials.polyhaven.wood-floor",
+          "walls": {
+            "back": ["window", "wall"],
+            "left": "doorway"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kaykit-furniture.rug-rectangle-stripes-b",
+              "position": [1.3, 0, 1.6],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lounge-design-sofa",
+              "position": [1.3, 0, 0.45],
+              "tint": "#bc7864"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.table-coffee-square",
+              "position": [1.3, 0, 1.6],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kaykit-restaurant.jar-a-small",
+              "position": [1.2, 0.46, 1.55],
+              "scale": [0.35, 0.35, 0.35],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.cabinet-television",
+              "position": [3.6, 0, 1],
+              "rotation": [0, -1.5708, 0],
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.television-modern",
+              "position": [3.6, 0.62, 1],
+              "rotation": [0, -1.5708, 0],
+              "scale": [0.8, 0.8, 0.8],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.speaker",
+              "position": [3.72, 0, 2.25],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.chair-stool",
+              "position": [0.35, 0, 2],
+              "scale": [0.9, 0.9, 0.9],
+              "tint": "#d16c68",
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kaykit-furniture.chair-stool",
+              "position": [2.4, 0, 2],
+              "scale": [0.9, 0.9, 0.9],
+              "tint": "#6f9bc4",
+              "interactive": false
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-large-b",
+              "position": [1.3, 1.55, 0.08],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.7, 0, 0.3],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.ceiling-fan",
+              "position": [1.6, 2.43, 1.6],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.3, 1.8],
+              "color": "#ffc27a",
+              "intensity": 6.5,
+              "distance": 6.5
+            }
+          ]
+        },
+        {
+          "id": "hall-4",
+          "type": "corridor",
+          "label": "Hành lang",
+          "position": [8, 0, 0],
+          "size": [2, 2.7, 4],
+          "wallTint": "#e2d8c6",
+          "floorMaterial": "materials.polyhaven.floor-tiles-06",
+          "walls": {
+            "back": ["window"],
+            "left": "doorway"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bench-cushion",
+              "position": [1, 0, 0.35],
+              "tint": "#789685"
+            },
+            {
+              "assetId": "props.kaykit-furniture.pictureframe-small-a",
+              "position": [1, 1.6, 0.08],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [1, 2.35, 2],
+              "color": "#ffe0b0",
+              "intensity": 3.5,
+              "distance": 5
+            }
+          ]
+        },
+        {
+          "id": "stairs-4",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "position": [10, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#cdbfa8",
+          "floorMaterial": "materials.polyhaven.concrete-floor-02",
+          "walls": {
+            "back": ["wall", "wall"],
+            "left": "doorway",
+            "right": "window"
+          },
+          "objects": [
+            {
+              "assetId": "architecture.kenney-furniture.stairs",
+              "position": [2, 0, 0.84],
+              "rotation": [0, 3.14159, 0],
+              "scale": [1.096, 1.119, 1],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false,
+              "tint": "#bd926c"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.lamp-wall",
+              "position": [2, 1.9, 0.12],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.potted-plant",
+              "position": [3.72, 0, 2.3],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [2, 2.4, 2],
+              "color": "#ffe3b8",
+              "intensity": 3.5,
+              "distance": 6
+            }
+          ],
+          "slabOpenings": [[3.3, 0, 4, 1.7]]
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "name": "Sân thượng",
+      "elevation": 12,
+      "height": 3,
+      "kind": "rooftop",
+      "rooms": [
+        {
+          "id": "terrace",
+          "type": "rooftop",
+          "label": "Sân thượng",
+          "position": [0, 0, 0],
+          "size": [10, 2.7, 4],
+          "wallTint": "#ffffff",
+          "floorMaterial": "materials.polyhaven.concrete-floor-02",
+          "walls": {
+            "back": ["none", "none", "none", "none", "none"],
+            "left": "none"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bench-cushion",
+              "position": [1.2, 0, 0.4],
+              "tint": "#789685"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.bench-cushion",
+              "position": [2.2, 0, 0.4],
+              "tint": "#789685"
+            },
+            {
+              "assetId": "environment.kenney-nature.pot-large",
+              "position": [0.6, 0, 1.6],
+              "scale": [0.6, 0.6, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "environment.kenney-nature.plant-bush-large",
+              "position": [0.6, 0.35, 1.6],
+              "scale": [0.6, 0.6, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "furniture.kenney-furniture.table-round",
+              "position": [4.4, 0, 1.4]
+            },
+            {
+              "assetId": "furniture.kenney-furniture.stool-bar",
+              "position": [5.4, 0, 1.4],
+              "rotation": [0, -1.5708, 0]
+            },
+            {
+              "assetId": "furniture.kenney-furniture.washer",
+              "position": [7, 0, 0.45],
+              "tint": "#f2e4cd"
+            },
+            {
+              "assetId": "props.kenney-modular.detail-ac-b",
+              "position": [8.2, 0, 0.4],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-modular.detail-ac-a",
+              "position": [9.3, 0, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-modular.detail-ac-a",
+              "position": [9.3, 0, 1.7],
+              "interactive": false
+            },
+            {
+              "assetId": "environment.kenney-nature.pot-small",
+              "position": [3.2, 0, 0.4],
+              "scale": [0.6, 0.6, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "environment.kenney-nature.flower-red-a",
+              "position": [3.2, 0.4, 0.4],
+              "scale": [0.6, 0.6, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "environment.kenney-nature.pot-small",
+              "position": [6, 0, 0.4],
+              "scale": [0.6, 0.6, 0.6],
+              "interactive": false
+            },
+            {
+              "assetId": "environment.kenney-nature.flower-yellow-a",
+              "position": [6, 0.4, 0.4],
+              "scale": [0.6, 0.6, 0.6],
+              "interactive": false
+            }
+          ],
+          "lights": [
+            {
+              "position": [4.5, 2.2, 1.6],
+              "color": "#ffc07a",
+              "intensity": 4,
+              "distance": 7
+            }
+          ]
+        },
+        {
+          "id": "stairs-roof",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "position": [10, 0, 0],
+          "size": [4, 2.7, 4],
+          "wallTint": "#d9c4a5",
+          "floorMaterial": "materials.polyhaven.concrete-floor-02",
+          "walls": {
+            "back": ["wall", "wall"],
+            "left": "doorway",
+            "right": "wall"
+          },
+          "objects": [],
+          "lights": [],
+          "slabOpenings": [[0, 0, 0.7, 1.7]],
+          "signs": [
+            {
+              "text": "ROOM404",
+              "position": [2, 1.75, 0.1],
+              "width": 3.2,
+              "color": "#f4c477"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "stairs-1",
+      "type": "stairs",
+      "from": {
+        "room": "stairs-1",
+        "position": [0.35, 0, 0.84]
+      },
+      "to": {
+        "room": "stairs-2",
+        "position": [3.65, 0, 0.84]
+      }
+    },
+    {
+      "id": "stairs-2",
+      "type": "stairs",
+      "from": {
+        "room": "stairs-2",
+        "position": [3.65, 0, 0.84]
+      },
+      "to": {
+        "room": "stairs-3",
+        "position": [0.35, 0, 0.84]
+      }
+    },
+    {
+      "id": "stairs-3",
+      "type": "stairs",
+      "from": {
+        "room": "stairs-3",
+        "position": [0.35, 0, 0.84]
+      },
+      "to": {
+        "room": "stairs-4",
+        "position": [3.65, 0, 0.84]
+      }
+    },
+    {
+      "id": "stairs-4",
+      "type": "stairs",
+      "from": {
+        "room": "stairs-4",
+        "position": [3.65, 0, 0.84]
+      },
+      "to": {
+        "room": "stairs-roof",
+        "position": [0.35, 0, 0.84]
+      }
+    }
+  ],
+  "exterior": {
+    "objects": [
+      {
+        "assetId": "environment.kenney-roads.light-square",
+        "position": [-2.2, 0, 5.2],
+        "rotation": [0, 3.14159, 0]
+      },
+      {
+        "assetId": "environment.kenney-roads.light-square",
+        "position": [16.2, 0, 5.2],
+        "rotation": [0, 3.14159, 0]
+      },
+      {
+        "assetId": "environment.kenney-suburban.tree-large",
+        "position": [-3, 0, 3]
+      },
+      {
+        "assetId": "environment.kenney-nature.tree-default",
+        "position": [17.5, 0, 2.5]
+      },
+      {
+        "assetId": "vehicles.kenney-cars.taxi",
+        "position": [-6, 0, 8.5],
+        "rotation": [0, 1.5708, 0]
+      },
+      {
+        "assetId": "vehicles.kenney-cars.sedan",
+        "position": [17, 0, 11.2],
+        "rotation": [0, -1.5708, 0]
+      },
+      {
+        "assetId": "props.kenney-furniture.trashcan",
+        "position": [14.6, 0, 4.6]
+      },
+      {
+        "assetId": "environment.kenney-nature.plant-bush-large",
+        "position": [-1.5, 0, 4.4]
+      },
+      {
+        "assetId": "furniture.kaykit-furniture.table-small",
+        "position": [2.2, 0, 5],
+        "scale": [0.75, 0.75, 0.75],
+        "tint": "#6f9bc4"
+      },
+      {
+        "assetId": "furniture.kaykit-furniture.chair-stool",
+        "position": [1.45, 0, 5],
+        "scale": [0.8, 0.8, 0.8],
+        "tint": "#d16c68"
+      },
+      {
+        "assetId": "furniture.kaykit-furniture.chair-stool",
+        "position": [2.95, 0, 5],
+        "scale": [0.8, 0.8, 0.8],
+        "tint": "#d16c68"
+      },
+      {
+        "assetId": "props.kaykit-restaurant.stew-bowl",
+        "position": [2.2, 0.52, 5],
+        "scale": [0.4, 0.4, 0.4]
+      },
+      {
+        "assetId": "props.kenney-furniture.cardboard-box-closed",
+        "position": [6.9, 0, 4.4]
+      },
+      {
+        "assetId": "props.kenney-furniture.cardboard-box-open",
+        "position": [7.4, 0, 4.5],
+        "rotation": [0, 0.3, 0]
+      },
+      {
+        "assetId": "props.kenney-modular.detail-ac-b",
+        "position": [-0.45, 3.6, 2.6],
+        "rotation": [0, -1.5708, 0],
+        "scale": [0.8, 0.8, 0.8]
+      },
+      {
+        "assetId": "props.kenney-modular.detail-ac-b",
+        "position": [-0.45, 6.6, 2.6],
+        "rotation": [0, -1.5708, 0],
+        "scale": [0.8, 0.8, 0.8]
+      },
+      {
+        "assetId": "props.kenney-modular.detail-ac-b",
+        "position": [-0.45, 9.6, 2.6],
+        "rotation": [0, -1.5708, 0],
+        "scale": [0.8, 0.8, 0.8]
+      },
+      {
+        "assetId": "architecture.kenney-modular.building-sample-tower-a",
+        "position": [-3.2, 0, 1.5],
+        "scale": [1, 1.15, 1],
+        "tint": "#c9b8a6"
+      },
+      {
+        "assetId": "architecture.kenney-modular.building-sample-tower-b",
+        "position": [17.4, 0, 1.5],
+        "scale": [1, 1.5, 1],
+        "tint": "#b9c2b4"
+      },
+      {
+        "assetId": "architecture.kenney-modular.building-sample-tower-c",
+        "position": [0.5, 0, -10],
+        "scale": [1.2, 0.8, 1],
+        "tint": "#8b95a6"
+      },
+      {
+        "assetId": "architecture.kenney-modular.building-sample-tower-a",
+        "position": [7, 0, -12],
+        "scale": [1.3, 0.85, 1],
+        "tint": "#7f8a9c"
+      },
+      {
+        "assetId": "architecture.kenney-modular.building-sample-tower-d",
+        "position": [13.5, 0, -10],
+        "scale": [1.1, 0.7, 1],
+        "tint": "#8d95a3"
+      }
+    ],
+    "lights": [
+      {
+        "position": [-2.2, 4.4, 6.2],
+        "color": "#ffc27a",
+        "intensity": 7,
+        "distance": 9
+      },
+      {
+        "position": [16.2, 4.4, 6.2],
+        "color": "#ffc27a",
+        "intensity": 7,
+        "distance": 9
+      }
+    ],
+    "spots": [
+      {
+        "id": "street-door",
+        "position": [9, 0, 4.8],
+        "links": ["lobby"]
+      },
+      {
+        "id": "sidewalk-left",
+        "position": [-1.5, 0, 5.6],
+        "links": ["street-door"]
+      },
+      {
+        "id": "sidewalk-right",
+        "position": [14.5, 0, 5.3],
+        "links": ["street-door"]
+      }
+    ],
+    "ground": {
+      "size": [220, 70],
+      "color": "#6f7a62"
+    }
+  }
+}

@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "kenney.furniture-kit",
+      "provider": "kenney",
+      "name": "Furniture Kit",
+      "sourcePage": "https://kenney.nl/assets/furniture-kit",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Asset page states 'CC0 License'; License.txt inside archive (Creative Commons Zero).",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "furniture",
+      "role": "primary-environment",
+      "enabled": true,
+      "notes": "Interior furniture plus wall/floor/doorway modules used to build apartment rooms.",
+      "acquisition": {
+        "method": "kenney",
+        "downloadId": null
+      },
+      "import": {
+        "key": "kenney-furniture",
+        "root": "Models/GLTF format/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 2.0,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^(wall|floor|doorway|paneling|stairs)",
+            "category": "architecture",
+            "subcategory": "interior-module",
+            "tags": [
+              "module"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(bed|cabinetBed|pillow)",
+            "category": "furniture",
+            "subcategory": "bedroom",
+            "tags": [
+              "bedroom"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(bathroom|bathtub|shower|toilet|washer|dryer)",
+            "category": "furniture",
+            "subcategory": "bathroom",
+            "tags": [
+              "bathroom"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(kitchen|hood|toaster)",
+            "category": "furniture",
+            "subcategory": "kitchen",
+            "tags": [
+              "kitchen"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(lamp|ceilingFan)",
+            "category": "furniture",
+            "subcategory": "lighting",
+            "tags": [
+              "light"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(computer|laptop|television|radio|speaker)",
+            "category": "props",
+            "subcategory": "electronics",
+            "tags": [
+              "electronics"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(plant|pottedPlant)",
+            "category": "props",
+            "subcategory": "plants",
+            "tags": [
+              "plant"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^rug",
+            "category": "furniture",
+            "subcategory": "rugs",
+            "tags": [
+              "rug"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(books|bear|cardboardBox|trashcan)",
+            "category": "props",
+            "subcategory": "misc",
+            "tags": [],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "furniture",
+            "subcategory": "living",
+            "tags": [
+              "living"
+            ],
+            "skip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenney.building-kit",
+      "provider": "kenney",
+      "name": "Building Kit",
+      "sourcePage": "https://kenney.nl/assets/building-kit",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Asset page states 'CC0 License'; License.txt inside archive (Creative Commons Zero).",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "architecture",
+      "role": "primary-environment",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "kenney",
+        "downloadId": null
+      },
+      "import": {
+        "key": "kenney-building",
+        "root": "Models/GLB format/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 1.0,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^barricade",
+            "category": "architecture",
+            "subcategory": "skip",
+            "tags": [],
+            "skip": true
+          },
+          {
+            "match": "^(stairs)",
+            "category": "architecture",
+            "subcategory": "stairs",
+            "tags": [
+              "stairs"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(door)",
+            "category": "architecture",
+            "subcategory": "openings",
+            "tags": [
+              "door"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(roof)",
+            "category": "architecture",
+            "subcategory": "roof",
+            "tags": [
+              "roof"
+            ],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "architecture",
+            "subcategory": "building-kit",
+            "tags": [],
+            "skip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenney.modular-buildings",
+      "provider": "kenney",
+      "name": "Modular Buildings",
+      "sourcePage": "https://kenney.nl/assets/modular-buildings",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Asset page states 'CC0 License'; License.txt inside archive (Creative Commons Zero).",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "architecture",
+      "role": "primary-environment",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "kenney",
+        "downloadId": null
+      },
+      "import": {
+        "key": "kenney-modular",
+        "root": "Models/GLB format/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 4.0,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^(door|window)-",
+            "category": "architecture",
+            "subcategory": "openings",
+            "tags": [],
+            "skip": false
+          },
+          {
+            "match": "^roof",
+            "category": "architecture",
+            "subcategory": "roof",
+            "tags": [
+              "roof"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^building-sample",
+            "category": "architecture",
+            "subcategory": "buildings",
+            "tags": [
+              "building"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^detail",
+            "category": "props",
+            "subcategory": "exterior",
+            "tags": [],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "architecture",
+            "subcategory": "facade",
+            "tags": [
+              "facade"
+            ],
+            "skip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenney.city-kit-suburban",
+      "provider": "kenney",
+      "name": "City Kit (Suburban)",
+      "sourcePage": "https://kenney.nl/assets/city-kit-suburban",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Asset page states 'CC0 License'; License.txt inside archive (Creative Commons Zero).",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "environment",
+      "role": "primary-environment",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "kenney",
+        "downloadId": null
+      },
+      "import": {
+        "key": "kenney-suburban",
+        "root": "Models/GLB format/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 8.0,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^building-type",
+            "category": "architecture",
+            "subcategory": "residential",
+            "tags": [
+              "building",
+              "house"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^tree",
+            "category": "environment",
+            "subcategory": "vegetation",
+            "tags": [
+              "tree"
+            ],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "environment",
+            "subcategory": "street",
+            "tags": [],
+            "skip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenney.city-kit-roads",
+      "provider": "kenney",
+      "name": "City Kit (Roads)",
+      "sourcePage": "https://kenney.nl/assets/city-kit-roads",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Asset page states 'CC0 License'; License.txt inside archive (Creative Commons Zero).",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "environment",
+      "role": "primary-environment",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "kenney",
+        "downloadId": null
+      },
+      "import": {
+        "key": "kenney-roads",
+        "root": "Models/GLB format/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 8.0,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^road-(straight|straight-half|crossing|crossroad|intersection|bend|end|side|square)$",
+            "category": "environment",
+            "subcategory": "road",
+            "tags": [
+              "road"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(light-|traffic-light|road-sign|dumpster|electricity-pole|construction-cone|construction-barrier)",
+            "category": "environment",
+            "subcategory": "street-furniture",
+            "tags": [
+              "street"
+            ],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "environment",
+            "subcategory": "skip",
+            "tags": [],
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenney.car-kit",
+      "provider": "kenney",
+      "name": "Car Kit",
+      "sourcePage": "https://kenney.nl/assets/car-kit",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Asset page states 'CC0 License'; License.txt inside archive (Creative Commons Zero).",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "vehicles",
+      "role": "primary-environment",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "kenney",
+        "downloadId": null
+      },
+      "import": {
+        "key": "kenney-cars",
+        "root": "Models/GLB format/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 1.3,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^(sedan|sedan-sports|taxi|van|suv|suv-luxury|police|ambulance|delivery|delivery-flat|truck|truck-flat|hatchback-sports|garbage-truck|firetruck)$",
+            "category": "vehicles",
+            "subcategory": "car",
+            "tags": [
+              "vehicle"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^cone",
+            "category": "environment",
+            "subcategory": "street-furniture",
+            "tags": [
+              "street"
+            ],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "vehicles",
+            "subcategory": "skip",
+            "tags": [],
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenney.nature-kit",
+      "provider": "kenney",
+      "name": "Nature Kit",
+      "sourcePage": "https://kenney.nl/assets/nature-kit",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Asset page states 'CC0 License'; License.txt inside archive (Creative Commons Zero).",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "environment",
+      "role": "primary-environment",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "kenney",
+        "downloadId": null
+      },
+      "import": {
+        "key": "kenney-nature",
+        "root": "Models/GLTF format/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 3.0,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^tree_(default|oak|fat|detailed|palm|palmShort|palmTall|palmBend|cone|blocks)(_dark|_fall)?$",
+            "category": "environment",
+            "subcategory": "vegetation",
+            "tags": [
+              "tree"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(plant_|flower_|grass|pot_)",
+            "category": "environment",
+            "subcategory": "vegetation",
+            "tags": [
+              "plant"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^rock_(small|large)[A-C]$",
+            "category": "environment",
+            "subcategory": "rocks",
+            "tags": [
+              "rock"
+            ],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "environment",
+            "subcategory": "skip",
+            "tags": [],
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "kenney.mini-characters",
+      "provider": "kenney",
+      "name": "Mini Characters",
+      "sourcePage": "https://kenney.nl/assets/mini-characters",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Asset page states 'CC0 License'; License.txt inside archive (Creative Commons Zero).",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "characters",
+      "role": "primary-characters",
+      "enabled": true,
+      "notes": "21 skinned characters on one shared 7-joint rig with embedded animation clips; accessories.",
+      "acquisition": {
+        "method": "kenney",
+        "downloadId": null
+      },
+      "import": {
+        "key": "kenney-mini",
+        "root": "Models/GLB format/",
+        "extensions": [
+          ".glb"
+        ],
+        "unitScale": 1.9,
+        "pivot": "source",
+        "rules": [
+          {
+            "match": "^character-",
+            "category": "characters",
+            "subcategory": "humanoid",
+            "tags": [
+              "character",
+              "rig-kenney-mini"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(aid-glasses|aid-sunglasses|aid-mask|aid_hearing)$",
+            "category": "props",
+            "subcategory": "accessory",
+            "tags": [
+              "accessory",
+              "socket-head"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(weapon|shield)",
+            "category": "props",
+            "subcategory": "weapon",
+            "tags": [],
+            "skip": true
+          },
+          {
+            "match": ".*",
+            "category": "props",
+            "subcategory": "mobility",
+            "tags": [],
+            "skip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaykit.furniture-bits",
+      "provider": "kaykit",
+      "name": "KayKit Furniture Bits",
+      "sourcePage": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "license": "CC0-1.0",
+      "licenseEvidence": "LICENSE.txt in repository: 'Creative Commons Zero, CC0'. Also listed free on kaylousberg.itch.io.",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "furniture",
+      "role": "secondary",
+      "enabled": true,
+      "notes": "Evaluated for compatibility; different shading (gradient atlas) and scale.",
+      "acquisition": {
+        "method": "github-archive",
+        "repo": "KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+        "ref": "main"
+      },
+      "import": {
+        "key": "kaykit-furniture",
+        "root": "Assets/gltf/",
+        "extensions": [
+          ".gltf"
+        ],
+        "unitScale": 0.7,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^pictureframe",
+            "category": "props",
+            "subcategory": "decor",
+            "tags": [
+              "decor"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^(cactus|book)",
+            "category": "props",
+            "subcategory": "misc",
+            "tags": [],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "furniture",
+            "subcategory": "kaykit",
+            "tags": [
+              "kaykit"
+            ],
+            "skip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kaykit.restaurant-bits",
+      "provider": "kaykit",
+      "name": "KayKit Restaurant Bits",
+      "sourcePage": "https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0",
+      "license": "CC0-1.0",
+      "licenseEvidence": "LICENSE.txt in repository: 'Creative Commons Zero, CC0'. Also listed free on kaylousberg.itch.io.",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "props",
+      "role": "secondary",
+      "enabled": true,
+      "notes": "Food/kitchen props for the eat/drink interactions.",
+      "acquisition": {
+        "method": "github-archive",
+        "repo": "KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0",
+        "ref": "main"
+      },
+      "import": {
+        "key": "kaykit-restaurant",
+        "root": "Assets/gltf/",
+        "extensions": [
+          ".gltf"
+        ],
+        "unitScale": 0.7,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^(food_(burger|dinner|stew|vegetableburger)|plate|plate_small|bowl|bowl_small|pot_A|pot_B|pan_A|jar_A_small|ketchup|mustard|cuttingboard|stew_bowl)$",
+            "category": "props",
+            "subcategory": "food",
+            "tags": [
+              "food",
+              "eat"
+            ],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "props",
+            "subcategory": "skip",
+            "tags": [],
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "polyhaven.studio-small-09",
+      "provider": "polyhaven",
+      "name": "Studio Small 09",
+      "sourcePage": "https://polyhaven.com/a/studio_small_09",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license - all assets CC0; verified via api.polyhaven.com/info",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "environment",
+      "role": "lighting",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "polyhaven",
+        "assetId": "studio_small_09",
+        "kind": "hdri",
+        "resolution": "1k",
+        "maps": []
+      }
+    },
+    {
+      "id": "polyhaven.kloofendal-48d-partly-cloudy-puresky",
+      "provider": "polyhaven",
+      "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "sourcePage": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license - all assets CC0; verified via api.polyhaven.com/info",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "environment",
+      "role": "lighting",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "polyhaven",
+        "assetId": "kloofendal_48d_partly_cloudy_puresky",
+        "kind": "hdri",
+        "resolution": "1k",
+        "maps": []
+      }
+    },
+    {
+      "id": "polyhaven.moonless-golf",
+      "provider": "polyhaven",
+      "name": "Moonless Golf",
+      "sourcePage": "https://polyhaven.com/a/moonless_golf",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license - all assets CC0; verified via api.polyhaven.com/info",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "environment",
+      "role": "lighting",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "polyhaven",
+        "assetId": "moonless_golf",
+        "kind": "hdri",
+        "resolution": "1k",
+        "maps": []
+      }
+    },
+    {
+      "id": "polyhaven.wood-floor",
+      "provider": "polyhaven",
+      "name": "Wood Floor",
+      "sourcePage": "https://polyhaven.com/a/wood_floor",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license - all assets CC0; verified via api.polyhaven.com/info",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "materials",
+      "role": "material",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "polyhaven",
+        "assetId": "wood_floor",
+        "kind": "texture",
+        "resolution": "1k",
+        "maps": [
+          "Diffuse",
+          "nor_gl",
+          "Rough"
+        ]
+      }
+    },
+    {
+      "id": "polyhaven.floor-tiles-06",
+      "provider": "polyhaven",
+      "name": "Floor Tiles 06",
+      "sourcePage": "https://polyhaven.com/a/floor_tiles_06",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license - all assets CC0; verified via api.polyhaven.com/info",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "materials",
+      "role": "material",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "polyhaven",
+        "assetId": "floor_tiles_06",
+        "kind": "texture",
+        "resolution": "1k",
+        "maps": [
+          "Diffuse",
+          "nor_gl",
+          "Rough"
+        ]
+      }
+    },
+    {
+      "id": "polyhaven.plastered-wall-04",
+      "provider": "polyhaven",
+      "name": "Plastered Wall 04",
+      "sourcePage": "https://polyhaven.com/a/plastered_wall_04",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license - all assets CC0; verified via api.polyhaven.com/info",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "materials",
+      "role": "material",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "polyhaven",
+        "assetId": "plastered_wall_04",
+        "kind": "texture",
+        "resolution": "1k",
+        "maps": [
+          "Diffuse",
+          "nor_gl",
+          "Rough"
+        ]
+      }
+    },
+    {
+      "id": "polyhaven.concrete-floor-02",
+      "provider": "polyhaven",
+      "name": "Concrete Floor 02",
+      "sourcePage": "https://polyhaven.com/a/concrete_floor_02",
+      "license": "CC0-1.0",
+      "licenseEvidence": "https://polyhaven.com/license - all assets CC0; verified via api.polyhaven.com/info",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "materials",
+      "role": "material",
+      "enabled": true,
+      "notes": "",
+      "acquisition": {
+        "method": "polyhaven",
+        "assetId": "concrete_floor_02",
+        "kind": "texture",
+        "resolution": "1k",
+        "maps": [
+          "Diffuse",
+          "nor_gl",
+          "Rough"
+        ]
+      }
+    },
+    {
+      "id": "quaternius.ultimatemodularcharacters",
+      "provider": "quaternius",
+      "name": "Ultimate Modular Characters",
+      "sourcePage": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Pack page links creativecommons.org/publicdomain/zero/1.0 and states 'CC0 License'.",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "characters",
+      "role": "secondary",
+      "enabled": false,
+      "notes": "Hosted as a Google Drive folder (no stable archive URL). Download the folder manually from the pack page and save as assets/sources/manual/UltimateModularCharacters.zip. Higher-detail style; not on primary rig.",
+      "acquisition": {
+        "method": "manual",
+        "expectedFile": "UltimateModularCharacters.zip",
+        "instructions": "Hosted as a Google Drive folder (no stable archive URL). Download the folder manually from the pack page and save as assets/sources/manual/UltimateModularCharacters.zip. Higher-detail style; not on primary rig."
+      }
+    },
+    {
+      "id": "quaternius.universalbasecharacters",
+      "provider": "quaternius",
+      "name": "Universal Base Characters",
+      "sourcePage": "https://quaternius.com/packs/universalbasecharacters.html",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Pack page links creativecommons.org/publicdomain/zero/1.0 and states 'CC0 License'.",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "characters",
+      "role": "secondary",
+      "enabled": false,
+      "notes": "Distributed via itch.io name-your-price dialog (manual interaction). Download from https://quaternius.itch.io/universal-base-characters and save to assets/sources/manual/.",
+      "acquisition": {
+        "method": "manual",
+        "expectedFile": "UniversalBaseCharacters.zip",
+        "instructions": "Distributed via itch.io name-your-price dialog (manual interaction). Download from https://quaternius.itch.io/universal-base-characters and save to assets/sources/manual/."
+      }
+    },
+    {
+      "id": "quaternius.universalanimationlibrary",
+      "provider": "quaternius",
+      "name": "Universal Animation Library",
+      "sourcePage": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Pack page links creativecommons.org/publicdomain/zero/1.0 and states 'CC0 License'.",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "animations",
+      "role": "secondary",
+      "enabled": false,
+      "notes": "itch.io name-your-price dialog (manual). https://quaternius.itch.io/universal-animation-library. Targets Quaternius humanoid rig, not the 7-joint primary rig.",
+      "acquisition": {
+        "method": "manual",
+        "expectedFile": "UniversalAnimationLibrary.zip",
+        "instructions": "itch.io name-your-price dialog (manual). https://quaternius.itch.io/universal-animation-library. Targets Quaternius humanoid rig, not the 7-joint primary rig."
+      }
+    },
+    {
+      "id": "quaternius.universalanimationlibrary2",
+      "provider": "quaternius",
+      "name": "Universal Animation Library 2",
+      "sourcePage": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Pack page links creativecommons.org/publicdomain/zero/1.0 and states 'CC0 License'.",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "animations",
+      "role": "secondary",
+      "enabled": false,
+      "notes": "itch.io name-your-price dialog (manual). Same rig caveat as UAL1.",
+      "acquisition": {
+        "method": "manual",
+        "expectedFile": "UniversalAnimationLibrary2.zip",
+        "instructions": "itch.io name-your-price dialog (manual). Same rig caveat as UAL1."
+      }
+    }
+  ]
+}

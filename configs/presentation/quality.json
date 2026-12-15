@@ -1,0 +1,9 @@
+{
+  "$comment": "Graphics presets. `auto` (default) starts at `start` and moves between presets from measured FPS. lights = fixed point-light pool (constant shader cost, assigned to the most relevant lit rooms). shadowEvery = shadow map refresh interval in frames (0 = shadows off). fpsCap = 0 means display rate.",
+  "auto": { "start": "medium", "lowerBelowFps": 40, "raiseAboveFps": 75, "minDpr": 0.6 },
+  "presets": {
+    "low": { "dpr": 1, "shadowMap": 1024, "shadowEvery": 0, "msaa": 0, "ao": false, "bloom": false, "env": false, "lights": 4, "fpsCap": 30, "effects": false },
+    "medium": { "dpr": 1.25, "shadowMap": 1024, "shadowEvery": 3, "msaa": 2, "ao": false, "bloom": true, "env": true, "lights": 8, "fpsCap": 0, "effects": true },
+    "high": { "dpr": 2, "shadowMap": 2048, "shadowEvery": 1, "msaa": 4, "ao": true, "bloom": true, "env": true, "lights": 14, "fpsCap": 0, "effects": true }
+  }
+}

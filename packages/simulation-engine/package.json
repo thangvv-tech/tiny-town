@@ -1,0 +1,14 @@
+{
+  "name": "@scene-kit/simulation-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@scene-kit/asset-core": "workspace:*",
+    "@scene-kit/world-engine": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

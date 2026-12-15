@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "records": {
+    "kenney.furniture-kit": {
+      "id": "kenney.furniture-kit",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page states CC0 License",
+      "files": [
+        {
+          "name": "kenney.furniture-kit.zip",
+          "url": "https://kenney.nl/assets/furniture-kit",
+          "bytes": 5130729,
+          "sha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".dae",
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kenney.furniture-kit",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.784Z"
+    },
+    "kenney.building-kit": {
+      "id": "kenney.building-kit",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page states CC0 License",
+      "files": [
+        {
+          "name": "kenney.building-kit.zip",
+          "url": "https://kenney.nl/assets/building-kit",
+          "bytes": 1598905,
+          "sha256": "2740ef5772fb5fb3d7aab881db22d129f6b68afe711b1a79e6d5e9e19cf3eec6",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kenney.building-kit",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.788Z"
+    },
+    "kenney.modular-buildings": {
+      "id": "kenney.modular-buildings",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page states CC0 License",
+      "files": [
+        {
+          "name": "kenney.modular-buildings.zip",
+          "url": "https://kenney.nl/assets/modular-buildings",
+          "bytes": 1825490,
+          "sha256": "47e1614686b4c0fe55190e88b22ff2b8b10935edf61f37f478a9b6a99477edc6",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kenney.modular-buildings",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.801Z"
+    },
+    "kenney.city-kit-suburban": {
+      "id": "kenney.city-kit-suburban",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page states CC0 License",
+      "files": [
+        {
+          "name": "kenney.city-kit-suburban.zip",
+          "url": "https://kenney.nl/assets/city-kit-suburban",
+          "bytes": 3038740,
+          "sha256": "5869c35cf30b1c87bdb2d197b6d325eebadd2ef08ea27f04797e8e08d77a9a39",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kenney.city-kit-suburban",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.810Z"
+    },
+    "kenney.city-kit-roads": {
+      "id": "kenney.city-kit-roads",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page states CC0 License",
+      "files": [
+        {
+          "name": "kenney.city-kit-roads.zip",
+          "url": "https://kenney.nl/assets/city-kit-roads",
+          "bytes": 2852289,
+          "sha256": "374a4552115cbd11b4ec5c930ee31a533562dc78a09af249a655d03f7ea3b959",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kenney.city-kit-roads",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.817Z"
+    },
+    "kenney.car-kit": {
+      "id": "kenney.car-kit",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page states CC0 License",
+      "files": [
+        {
+          "name": "kenney.car-kit.zip",
+          "url": "https://kenney.nl/assets/car-kit",
+          "bytes": 4814237,
+          "sha256": "fac7dacac5c7874348cf19729af3ef205f3d366493edaf0a827d93f4fdf3d0c4",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kenney.car-kit",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.833Z"
+    },
+    "kenney.nature-kit": {
+      "id": "kenney.nature-kit",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page states CC0 License",
+      "files": [
+        {
+          "name": "kenney.nature-kit.zip",
+          "url": "https://kenney.nl/assets/nature-kit",
+          "bytes": 10537521,
+          "sha256": "fa7974a0d342bfe63c38664ba9f8ec1a4aab8ea25f099bdc56870e33588c4d9d",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".dae",
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kenney.nature-kit",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.858Z"
+    },
+    "kenney.mini-characters": {
+      "id": "kenney.mini-characters",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page states CC0 License",
+      "files": [
+        {
+          "name": "kenney.mini-characters.zip",
+          "url": "https://kenney.nl/assets/mini-characters",
+          "bytes": 4024187,
+          "sha256": "add348e98ab9e23d9973c4740ef2c5cceb229c742106aca2d56b30a8f1241bb7",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".fbx",
+        ".glb",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kenney.mini-characters",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.865Z"
+    },
+    "kaykit.furniture-bits": {
+      "id": "kaykit.furniture-bits",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "LICENSE.txt @ 96d5930a8d: CC0",
+      "files": [
+        {
+          "name": "kaykit.furniture-bits-96d5930a8d.zip",
+          "url": "https://codeload.github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0/zip/96d5930a8dbdb363409bbc2d3341718b00e17c9c",
+          "bytes": 683587,
+          "sha256": "84be044ad8aa6d7b2e5e6e01ce6f2cc97133c07c04f9de7d98dc2677a0234242",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".gltf",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kaykit.furniture-bits",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.867Z"
+    },
+    "kaykit.restaurant-bits": {
+      "id": "kaykit.restaurant-bits",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "LICENSE.txt @ 153c8a7535: CC0",
+      "files": [
+        {
+          "name": "kaykit.restaurant-bits-153c8a7535.zip",
+          "url": "https://codeload.github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0/zip/153c8a7535b48237854cb54ff6890679f8c574d1",
+          "bytes": 3174057,
+          "sha256": "5d2ebd136bfe116b78d5e931e0ceb14391fac3dee29e561d962b5fff90101d0a",
+          "expectedMd5": null
+        }
+      ],
+      "formats": [
+        ".gltf",
+        ".obj",
+        ".png"
+      ],
+      "extractedTo": "assets/raw/kaykit.restaurant-bits",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.875Z"
+    },
+    "polyhaven.studio-small-09": {
+      "id": "polyhaven.studio-small-09",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Poly Haven: all assets CC0 (polyhaven.com/license)",
+      "files": [
+        {
+          "name": "studio_small_09_1k.hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr",
+          "bytes": 1615248,
+          "sha256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45",
+          "expectedMd5": "d5d7eb9d26d341d6aa4d11c1a54fd97c"
+        }
+      ],
+      "formats": [
+        ".hdr"
+      ],
+      "extractedTo": "assets/raw/polyhaven.studio-small-09",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.888Z"
+    },
+    "polyhaven.kloofendal-48d-partly-cloudy-puresky": {
+      "id": "polyhaven.kloofendal-48d-partly-cloudy-puresky",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Poly Haven: all assets CC0 (polyhaven.com/license)",
+      "files": [
+        {
+          "name": "kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+          "bytes": 1435119,
+          "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798",
+          "expectedMd5": "c69498687e876bf68d2a8b8a62234eb9"
+        }
+      ],
+      "formats": [
+        ".hdr"
+      ],
+      "extractedTo": "assets/raw/polyhaven.kloofendal-48d-partly-cloudy-puresky",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.892Z"
+    },
+    "polyhaven.moonless-golf": {
+      "id": "polyhaven.moonless-golf",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Poly Haven: all assets CC0 (polyhaven.com/license)",
+      "files": [
+        {
+          "name": "moonless_golf_1k.hdr",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/moonless_golf_1k.hdr",
+          "bytes": 1672754,
+          "sha256": "4f597078024bd81429431e872d466d8808653ad62a8bc8c61d8052af7466c3aa",
+          "expectedMd5": "da9edde9ad39465900a7935dc15ab8d7"
+        }
+      ],
+      "formats": [
+        ".hdr"
+      ],
+      "extractedTo": "assets/raw/polyhaven.moonless-golf",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.897Z"
+    },
+    "polyhaven.wood-floor": {
+      "id": "polyhaven.wood-floor",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Poly Haven: all assets CC0 (polyhaven.com/license)",
+      "files": [
+        {
+          "name": "wood_floor_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg",
+          "bytes": 734493,
+          "sha256": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+          "expectedMd5": "b7e927d2bf2f8f103820ff3890c8407c"
+        },
+        {
+          "name": "wood_floor_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg",
+          "bytes": 423303,
+          "sha256": "452247f0d0d1b7fc7f8324ff3b6ed60bcc6de1405f4284eeb8d9bce90d4939c2",
+          "expectedMd5": "620f174d2c09b579c5d02d37b2106668"
+        },
+        {
+          "name": "wood_floor_rough_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_rough_1k.jpg",
+          "bytes": 527754,
+          "sha256": "061f1e1293251b2d28c76e3fac1ea9452b0e8648bb8f9b3728e09db386166e5c",
+          "expectedMd5": "36146634f1dbd1bc30cd071857584c10"
+        }
+      ],
+      "formats": [
+        ".jpg"
+      ],
+      "extractedTo": "assets/raw/polyhaven.wood-floor",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.901Z"
+    },
+    "polyhaven.floor-tiles-06": {
+      "id": "polyhaven.floor-tiles-06",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Poly Haven: all assets CC0 (polyhaven.com/license)",
+      "files": [
+        {
+          "name": "floor_tiles_06_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_diff_1k.jpg",
+          "bytes": 356257,
+          "sha256": "ac159ca6072e30dd9d5c65e2d6eae7bb55a7dc9f06e6d141e9119390563511c2",
+          "expectedMd5": "a911ad8dc31e4f49a7cf782a114f7aa6"
+        },
+        {
+          "name": "floor_tiles_06_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_nor_gl_1k.jpg",
+          "bytes": 121299,
+          "sha256": "efaff964d5688dd52ea3b876d5dac63ffee76d8d7270e30c11c81095246d5fdd",
+          "expectedMd5": "6089f05b33713ae6758d8301739fbc94"
+        },
+        {
+          "name": "floor_tiles_06_rough_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_rough_1k.jpg",
+          "bytes": 114013,
+          "sha256": "9c1996177892f220bcfdbc44675d0cd404482cfa80b1c577c7bcc100637ef8b6",
+          "expectedMd5": "4142e0781a51f8a3214ed9d5c59da348"
+        }
+      ],
+      "formats": [
+        ".jpg"
+      ],
+      "extractedTo": "assets/raw/polyhaven.floor-tiles-06",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.903Z"
+    },
+    "polyhaven.plastered-wall-04": {
+      "id": "polyhaven.plastered-wall-04",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Poly Haven: all assets CC0 (polyhaven.com/license)",
+      "files": [
+        {
+          "name": "plastered_wall_04_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_diff_1k.jpg",
+          "bytes": 299230,
+          "sha256": "52d789111bbe93d311c22e49d28b56256593c8f84c75742642403da857a36503",
+          "expectedMd5": "3a45e9e3ff0c6aa179371dff02bded1f"
+        },
+        {
+          "name": "plastered_wall_04_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_nor_gl_1k.jpg",
+          "bytes": 427268,
+          "sha256": "c0a41dc06e33072ec1156d89f3bd4b481a479616791d4e9df6c5ee7b3283db82",
+          "expectedMd5": "f18e649235bb688732fb0ef1d61a5286"
+        },
+        {
+          "name": "plastered_wall_04_rough_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plastered_wall_04/plastered_wall_04_rough_1k.jpg",
+          "bytes": 243061,
+          "sha256": "76587f1a3cf6bc009caaf3d1d7651ee52359e43ce91bf52e8a3ed07cff9db623",
+          "expectedMd5": "66c89044921accf705665e4ea9ba1d66"
+        }
+      ],
+      "formats": [
+        ".jpg"
+      ],
+      "extractedTo": "assets/raw/polyhaven.plastered-wall-04",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.906Z"
+    },
+    "polyhaven.concrete-floor-02": {
+      "id": "polyhaven.concrete-floor-02",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Poly Haven: all assets CC0 (polyhaven.com/license)",
+      "files": [
+        {
+          "name": "concrete_floor_02_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
+          "bytes": 776097,
+          "sha256": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+          "expectedMd5": "1cfee53d2f82fa59726ab7ae6a2e8c09"
+        },
+        {
+          "name": "concrete_floor_02_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
+          "bytes": 192757,
+          "sha256": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+          "expectedMd5": "c2065fd81f571f4e39163ea5661128fb"
+        },
+        {
+          "name": "concrete_floor_02_rough_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_rough_1k.jpg",
+          "bytes": 318550,
+          "sha256": "c7f026a611b7859903c61ec7fd4574944157223e9e7796413dd6e2a66eaeac7a",
+          "expectedMd5": "653d60d0db1872a49138455cf31c8326"
+        }
+      ],
+      "formats": [
+        ".jpg"
+      ],
+      "extractedTo": "assets/raw/polyhaven.concrete-floor-02",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.913Z"
+    },
+    "quaternius.ultimatemodularcharacters": {
+      "id": "quaternius.ultimatemodularcharacters",
+      "status": "manual-required",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page links CC0 deed",
+      "files": [],
+      "formats": [],
+      "extractedTo": null,
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.914Z"
+    },
+    "quaternius.universalbasecharacters": {
+      "id": "quaternius.universalbasecharacters",
+      "status": "manual-required",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page links CC0 deed",
+      "files": [],
+      "formats": [],
+      "extractedTo": null,
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.914Z"
+    },
+    "quaternius.universalanimationlibrary": {
+      "id": "quaternius.universalanimationlibrary",
+      "status": "manual-required",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page links CC0 deed",
+      "files": [],
+      "formats": [],
+      "extractedTo": null,
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.914Z"
+    },
+    "quaternius.universalanimationlibrary2": {
+      "id": "quaternius.universalanimationlibrary2",
+      "status": "manual-required",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Page links CC0 deed",
+      "files": [],
+      "formats": [],
+      "extractedTo": null,
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-14T14:06:32.914Z"
+    }
+  }
+}

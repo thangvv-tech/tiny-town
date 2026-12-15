@@ -1,0 +1,322 @@
+{
+  "hdri": {
+    "day": "environment.polyhaven.kloofendal-48d-partly-cloudy-puresky",
+    "night": "environment.polyhaven.moonless-golf",
+    "studio": "environment.polyhaven.studio-small-09"
+  },
+  "shadows": {
+    "enabled": true,
+    "mapSize": 2048
+  },
+  "weather": {
+    "rainChance": 0.35,
+    "rainFrom": 18,
+    "rainTo": 23.5,
+    "rain": {
+      "sunScale": 0.35,
+      "fog": "#2b3a4a",
+      "fogNear": 30,
+      "fogFar": 120,
+      "exposure": 0.92
+    }
+  },
+  "keyframes": [
+    {
+      "hour": 0,
+      "sun": {
+        "color": "#8ea3d6",
+        "intensity": 0.5,
+        "elevation": 38,
+        "azimuth": 25
+      },
+      "hemi": {
+        "sky": "#30456b",
+        "ground": "#141b26",
+        "intensity": 0.35
+      },
+      "env": 0.1,
+      "sky": "#0b1422",
+      "horizon": "#1c2c40",
+      "fog": "#121d29",
+      "interior": 1,
+      "exposure": 1.1
+    },
+    {
+      "hour": 4.5,
+      "sun": {
+        "color": "#8ea3d6",
+        "intensity": 0.4,
+        "elevation": 26,
+        "azimuth": 0
+      },
+      "hemi": {
+        "sky": "#2e4166",
+        "ground": "#141b26",
+        "intensity": 0.33
+      },
+      "env": 0.1,
+      "sky": "#0e1828",
+      "horizon": "#23344c",
+      "fog": "#141f2c",
+      "interior": 1,
+      "exposure": 1.1
+    },
+    {
+      "hour": 5,
+      "sun": {
+        "color": "#b4a6d0",
+        "intensity": 0.12,
+        "elevation": 10,
+        "azimuth": -50
+      },
+      "hemi": {
+        "sky": "#3b4a72",
+        "ground": "#1a1d2a",
+        "intensity": 0.34
+      },
+      "env": 0.12,
+      "sky": "#1d2a48",
+      "horizon": "#5d5a7e",
+      "fog": "#2a2c40",
+      "interior": 0.98,
+      "exposure": 1.09
+    },
+    {
+      "hour": 5.5,
+      "sun": {
+        "color": "#e8a7a0",
+        "intensity": 0.35,
+        "elevation": 2,
+        "azimuth": -78
+      },
+      "hemi": {
+        "sky": "#6c6f9e",
+        "ground": "#2e2836",
+        "intensity": 0.38
+      },
+      "env": 0.18,
+      "sky": "#33476f",
+      "horizon": "#c48a8a",
+      "fog": "#6a5868",
+      "interior": 0.9,
+      "exposure": 1.06
+    },
+    {
+      "hour": 6,
+      "sun": {
+        "color": "#ffa463",
+        "intensity": 1,
+        "elevation": 6,
+        "azimuth": -72
+      },
+      "hemi": {
+        "sky": "#a7a6c8",
+        "ground": "#4a3a3c",
+        "intensity": 0.42
+      },
+      "env": 0.26,
+      "sky": "#5574a6",
+      "horizon": "#ffb07a",
+      "fog": "#d39c88",
+      "interior": 0.65,
+      "exposure": 1
+    },
+    {
+      "hour": 6.75,
+      "sun": {
+        "color": "#ffc68e",
+        "intensity": 1.8,
+        "elevation": 14,
+        "azimuth": -62
+      },
+      "hemi": {
+        "sky": "#c4cde6",
+        "ground": "#6a5546",
+        "intensity": 0.42
+      },
+      "env": 0.34,
+      "sky": "#679ad0",
+      "horizon": "#ffd6ad",
+      "fog": "#e2c8b4",
+      "interior": 0.4,
+      "exposure": 0.93
+    },
+    {
+      "hour": 8,
+      "sun": {
+        "color": "#ffe8c8",
+        "intensity": 2.6,
+        "elevation": 30,
+        "azimuth": -45
+      },
+      "hemi": {
+        "sky": "#cfe0f2",
+        "ground": "#8a7458",
+        "intensity": 0.4
+      },
+      "env": 0.4,
+      "sky": "#6fa6d6",
+      "horizon": "#d8e6ee",
+      "fog": "#cfdde6",
+      "interior": 0.2,
+      "exposure": 0.88
+    },
+    {
+      "hour": 13,
+      "sun": {
+        "color": "#fff3e0",
+        "intensity": 3,
+        "elevation": 42,
+        "azimuth": 5
+      },
+      "hemi": {
+        "sky": "#d6e6f5",
+        "ground": "#8f7a5e",
+        "intensity": 0.4
+      },
+      "env": 0.45,
+      "sky": "#5f9fd8",
+      "horizon": "#d5e7f2",
+      "fog": "#cfe1ec",
+      "interior": 0.15,
+      "exposure": 0.88
+    },
+    {
+      "hour": 16.5,
+      "sun": {
+        "color": "#ffd9a8",
+        "intensity": 2.7,
+        "elevation": 28,
+        "azimuth": 45
+      },
+      "hemi": {
+        "sky": "#e6dccf",
+        "ground": "#7d6650",
+        "intensity": 0.45
+      },
+      "env": 0.45,
+      "sky": "#6a9bd0",
+      "horizon": "#f0d6b6",
+      "fog": "#e6d0b8",
+      "interior": 0.25,
+      "exposure": 0.88
+    },
+    {
+      "hour": 17.75,
+      "sun": {
+        "color": "#ffb072",
+        "intensity": 2,
+        "elevation": 14,
+        "azimuth": 60
+      },
+      "hemi": {
+        "sky": "#f0c4a0",
+        "ground": "#6e5440",
+        "intensity": 0.48
+      },
+      "env": 0.4,
+      "sky": "#7a8fc0",
+      "horizon": "#f8b98a",
+      "fog": "#e8b894",
+      "interior": 0.5,
+      "exposure": 0.9
+    },
+    {
+      "hour": 18.5,
+      "sun": {
+        "color": "#ff8f5e",
+        "intensity": 0.9,
+        "elevation": 5,
+        "azimuth": 72
+      },
+      "hemi": {
+        "sky": "#a98aa8",
+        "ground": "#3e2e38",
+        "intensity": 0.42
+      },
+      "env": 0.28,
+      "sky": "#4a5288",
+      "horizon": "#e88f72",
+      "fog": "#8a6070",
+      "interior": 0.8,
+      "exposure": 1
+    },
+    {
+      "hour": 19.25,
+      "sun": {
+        "color": "#c98a9a",
+        "intensity": 0.3,
+        "elevation": 1,
+        "azimuth": 78
+      },
+      "hemi": {
+        "sky": "#4e5288",
+        "ground": "#221c2a",
+        "intensity": 0.38
+      },
+      "env": 0.18,
+      "sky": "#25305a",
+      "horizon": "#8a6680",
+      "fog": "#3a3450",
+      "interior": 0.95,
+      "exposure": 1.07
+    },
+    {
+      "hour": 20,
+      "sun": {
+        "color": "#8ea3d6",
+        "intensity": 0.4,
+        "elevation": 24,
+        "azimuth": 40
+      },
+      "hemi": {
+        "sky": "#33476e",
+        "ground": "#161c28",
+        "intensity": 0.35
+      },
+      "env": 0.12,
+      "sky": "#121c30",
+      "horizon": "#2a3a56",
+      "fog": "#141f2c",
+      "interior": 1,
+      "exposure": 1.1
+    },
+    {
+      "hour": 21,
+      "sun": {
+        "color": "#8ea3d6",
+        "intensity": 0.5,
+        "elevation": 38,
+        "azimuth": 20
+      },
+      "hemi": {
+        "sky": "#30456b",
+        "ground": "#141b26",
+        "intensity": 0.35
+      },
+      "env": 0.1,
+      "sky": "#0d1624",
+      "horizon": "#1f3044",
+      "fog": "#121d29",
+      "interior": 1,
+      "exposure": 1.1
+    }
+  ],
+  "$comment": "Keyframes are interpolated continuously (no swaps): one HDRI (hdri.day) whose intensity follows env; sky gradient + sun/moon glow derive from sun direction. Dense keys around dawn/dusk keep transitions gradual.",
+  "rooms": {
+    "$comment": "Occupancy lighting: apartment rooms light up when an awake resident is home (fade ~0.4 s), sleeping homes go dark; public rooms follow hours. flicker = unstable bulbs.",
+    "publicOnFromNight": 0.35,
+    "shopHours": [
+      5.5,
+      22
+    ],
+    "switchSeconds": 0.4,
+    "dayFactor": 0.15,
+    "flicker": [
+      "apt-404-room"
+    ],
+    "alwaysOn": [
+      "apt-404-room"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "aspect": [9, 16],
+  "elevationDeg": 12,
+  "yawDeg": -9,
+  "distance": 60,
+  "smoothing": 5,
+  "visibleHeight": {
+    "min": 3,
+    "max": 40
+  },
+  "views": {
+    "building": {
+      "padding": 1.04
+    },
+    "floor": {
+      "padding": 1.25,
+      "widthFraction": 0.62
+    },
+    "room": {
+      "padding": 1.25
+    },
+    "follow": {
+      "height": 6.5
+    },
+    "apartment": {
+      "padding": 1.2
+    },
+    "exterior": {
+      "padding": 1,
+      "extend": [8, 2, 10]
+    }
+  },
+  "bounds": {
+    "min": [-30, -1, -30],
+    "max": [48, 22, 26]
+  },
+  "director": {
+    "shots": [
+      {
+        "mode": "exterior",
+        "seconds": 8,
+        "view": "exterior"
+      },
+      {
+        "mode": "building",
+        "seconds": 10
+      },
+      {
+        "mode": "apartment",
+        "seconds": 9
+      },
+      {
+        "mode": "follow",
+        "seconds": 12
+      },
+      {
+        "mode": "floor",
+        "seconds": 9
+      },
+      {
+        "mode": "room",
+        "seconds": 8
+      }
+    ],
+    "defaultInPresentation": true
+  }
+}

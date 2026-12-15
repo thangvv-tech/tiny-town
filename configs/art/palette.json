@@ -1,0 +1,127 @@
+{
+  "$comment": "Material families: Kenney material name -> palette colour (sRGB). Applied by the game at load so every pack shares one look. Asset Studio shows originals.",
+  "materials": {
+    "wood": "#c49a72",
+    "woodDark": "#7a5a43",
+    "carpet": "#bc7864",
+    "carpetDarker": "#8a5448",
+    "carpetBlue": "#6f8f99",
+    "carpetWhite": "#f2e4cd",
+    "metal": "#a9b1b3",
+    "metalDark": "#4b5258"
+  },
+  "architecture": {
+    "$comment": "Procedural architecture colours (sRGB). Walls are vertex-coloured: each face takes the colour of the room it faces (room wallTint) or facade for the outside.",
+    "facade": "#dfd0ae",
+    "facadeBand": "#c5aa73",
+    "plaster": "#b9ae97",
+    "concrete": "#a3a49b",
+    "concreteDark": "#7f817a",
+    "slabEdge": "#c9bea4",
+    "windowFrame": "#687e70",
+    "grille": "#4f6f6c",
+    "railing": "#5f7f7b",
+    "glass": "#9fb7b5",
+    "glassLit": "#ffd39a",
+    "doors": {
+      "wood": "#9d7957",
+      "old-wood": "#5e3f2b",
+      "metal": "#678b88",
+      "gate": "#4f6f6c"
+    },
+    "doorFrame": "#7d6247",
+    "terracotta": "#b67d65",
+    "stairTread": "#bfb6a3",
+    "grime": 0.82,
+    "stub": 0.55,
+    "plate": "#2f5d7c"
+  },
+  "floors": {
+    "$comment": "Slab top finish per room type. pattern: gach-bong | tile | terrazzo | concrete; tile = metres per tile.",
+    "default": {
+      "pattern": "tile",
+      "tile": 0.4,
+      "colors": ["#cfc5b0", "#c2b8a2"]
+    },
+    "apartment": {
+      "pattern": "gach-bong",
+      "tile": 0.4,
+      "colors": ["#d9cdb4", "#a85c4c", "#5c7c74"]
+    },
+    "living": {
+      "pattern": "gach-bong",
+      "tile": 0.4,
+      "colors": ["#dacfb7", "#9d5a49", "#4f6f6a"]
+    },
+    "bedroom": {
+      "pattern": "tile",
+      "tile": 0.5,
+      "colors": ["#d1c3a6", "#c6b797"]
+    },
+    "bathroom": {
+      "pattern": "tile",
+      "tile": 0.2,
+      "colors": ["#c9d1cc", "#b4bfba"]
+    },
+    "kitchen": {
+      "pattern": "tile",
+      "tile": 0.3,
+      "colors": ["#d4cab3", "#bdb39b"]
+    },
+    "balcony": {
+      "pattern": "tile",
+      "tile": 0.3,
+      "colors": ["#b67d65", "#a66f58"]
+    },
+    "corridor": {
+      "pattern": "terrazzo",
+      "tile": 1,
+      "colors": ["#b9b3a5", "#8c877c", "#d8d2c3"]
+    },
+    "stairwell": {
+      "pattern": "terrazzo",
+      "tile": 1,
+      "colors": ["#b4ad9f", "#89847a", "#d4cebf"]
+    },
+    "shop": {
+      "pattern": "gach-bong",
+      "tile": 0.4,
+      "colors": ["#d4c8ad", "#3f6f6a", "#b06a4f"]
+    },
+    "service": {
+      "pattern": "tile",
+      "tile": 0.4,
+      "colors": ["#c7bea9", "#b9af98"]
+    },
+    "reception": {
+      "pattern": "terrazzo",
+      "tile": 1,
+      "colors": ["#b9b3a5", "#8c877c", "#d8d2c3"]
+    },
+    "rooftop": {
+      "pattern": "concrete",
+      "tile": 1,
+      "colors": ["#a9a497", "#9a958a"]
+    }
+  },
+  "props": {
+    "$comment": "Colours for procedural props (proc:*).",
+    "stainless": "#c9cdd0",
+    "plasticBlue": "#3d6fb6",
+    "plasticRed": "#c2423a",
+    "plasticGreen": "#3f8a5a",
+    "fabric": ["#c25b4f", "#4f7fa8", "#e0b44c", "#8fae6e", "#d9d1c4"],
+    "wood": "#8f6a4a",
+    "woodDark": "#5e432f",
+    "metal": "#6f7b7c",
+    "leaf": "#4f7a45",
+    "leafDark": "#3d6136",
+    "soil": "#5a4636",
+    "paper": "#efe6d2",
+    "red": "#b3362b",
+    "gold": "#c9a24a",
+    "tire": "#26282a",
+    "scooter": ["#b8bcc0", "#8b2f2a", "#2f4f6f", "#d8d4c8"],
+    "glassCabinet": "#cfe0de"
+  }
+}

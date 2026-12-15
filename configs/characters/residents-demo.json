@@ -1,0 +1,12 @@
+{
+  "$comment": "Residents for the legacy module-world example. Selected by configs/game.json residents mapping.",
+  "residents": [
+    { "id": "bac-tam", "name": "Bác Tâm (bảo vệ)", "seed": "guard-tam", "role": "guard", "home": "lobby" },
+    { "id": "lan", "name": "Lan", "seed": "resident-lan", "role": "resident", "home": "apt-201" },
+    { "id": "hung", "name": "Hùng", "seed": "resident-hung", "role": "resident", "home": "apt-202" },
+    { "id": "mai", "name": "Mai", "seed": "resident-mai", "role": "resident", "home": "apt-302" },
+    { "id": "duc", "name": "Đức", "seed": "resident-duc", "role": "resident", "home": "room-404" },
+    { "id": "ngoc", "name": "Ngọc", "seed": "resident-ngoc", "role": "resident", "home": "commons" },
+    { "id": "khoa", "name": "Khoa", "seed": "resident-khoa", "role": "resident", "home": "apt-301" }
+  ]
+}
