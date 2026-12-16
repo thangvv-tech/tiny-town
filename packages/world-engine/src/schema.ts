@@ -75,7 +75,27 @@ export const RoomLight = z.object({
 
 export const Room = z.object({
   id: z.string(),
-  type: z.enum(['apartment', 'living', 'reception', 'corridor', 'stairwell', 'elevator', 'rooftop', 'service', 'bedroom', 'kitchen', 'bathroom', 'shop', 'balcony', 'office', 'studio', 'dining', 'terrace', 'lobby', 'cafe']),
+  type: z.enum([
+    'apartment',
+    'living',
+    'reception',
+    'corridor',
+    'stairwell',
+    'elevator',
+    'rooftop',
+    'service',
+    'bedroom',
+    'kitchen',
+    'bathroom',
+    'shop',
+    'balcony',
+    'office',
+    'studio',
+    'dining',
+    'terrace',
+    'lobby',
+    'cafe',
+  ]),
   /** Apartment (unit) this room belongs to; rooms without one are shared/public. */
   apartment: z.string().optional(),
   /** Room-local z of this room's walking lane (default: config.laneZ). */
@@ -172,7 +192,7 @@ export const VerticalLink = z.discriminatedUnion('type', [
     shaft: z.array(Vec2).length(4).optional(),
     floors: z.array(z.string()).min(2).optional(),
     doorEdge: z.number().int().min(0).max(3).optional(),
-      from: z.object({ room: z.string(), position: Vec3 }).optional(),
+    from: z.object({ room: z.string(), position: Vec3 }).optional(),
     to: z.object({ room: z.string(), position: Vec3 }).optional(),
     traversal: z.object({ waitSeconds: z.number().nonnegative().default(3), secondsPerFloor: z.number().nonnegative().default(4) }).prefault({}),
     waitSeconds: z.number().nonnegative().default(3),
@@ -184,7 +204,11 @@ export const VerticalLink = z.discriminatedUnion('type', [
     floors: z.tuple([z.string(), z.string()]),
     footprint: z.array(Vec2).length(4),
     bottomEdge: z.number().int().min(0).max(3),
-    maxSlope: z.number().positive().default(1 / 12),
+    maxSlope: z
+      .number()
+      .positive()
+      .default(1 / 12),
+    traversal: z.object({ waitSeconds: z.number().nonnegative().default(0), secondsPerFloor: z.number().nonnegative().default(0) }).prefault({}),
     railing: z.boolean().default(true),
     speed: z.number().positive().optional(),
   }),
@@ -238,7 +262,9 @@ export const WorldConfig = z.object({
     .prefault({}),
   floors: z.array(Floor).min(1),
   /** Explicit building/site hierarchy; floors without a declared id use building-0. */
-  buildings: z.array(z.object({ id: z.string(), origin: Vec3.default([0, 0, 0]), rotation: z.number().default(0) })).default([{ id: 'building-0', origin: [0, 0, 0], rotation: 0 }]),
+  buildings: z
+    .array(z.object({ id: z.string(), origin: Vec3.default([0, 0, 0]), rotation: z.number().default(0) }))
+    .default([{ id: 'building-0', origin: [0, 0, 0], rotation: 0 }]),
   wallOverrides: z.array(WallOverride).default([]),
   /** Explicit root for world connectivity validation. */
   entry: z.string().optional(),

@@ -1,0 +1,182 @@
+{
+  "water-tank": {
+    "width": 1.1,
+    "depth": 1.1,
+    "height": 1.6,
+    "solid": true
+  },
+  "laundry-rack": {
+    "width": 1.8,
+    "depth": 0.5,
+    "height": 1.6,
+    "solid": true
+  },
+  "laundry-line": {
+    "width": 2.4,
+    "depth": 0.1,
+    "height": 1.9,
+    "solid": false
+  },
+  "scooter": {
+    "width": 0.7,
+    "depth": 1.8,
+    "height": 1.1,
+    "solid": true
+  },
+  "bicycle": {
+    "width": 0.5,
+    "depth": 1.7,
+    "height": 1,
+    "solid": true
+  },
+  "mailboxes": {
+    "width": 1.2,
+    "depth": 0.25,
+    "height": 0.9,
+    "solid": false
+  },
+  "meter-box": {
+    "width": 0.6,
+    "depth": 0.2,
+    "height": 0.8,
+    "solid": false
+  },
+  "pipe": {
+    "width": 0.12,
+    "depth": 0.12,
+    "height": 3,
+    "solid": false
+  },
+  "awning": {
+    "width": 2.4,
+    "depth": 1,
+    "height": 0.3,
+    "solid": false
+  },
+  "notice-board": {
+    "width": 1.2,
+    "depth": 0.06,
+    "height": 0.9,
+    "solid": false
+  },
+  "food-cabinet": {
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 1.5,
+    "solid": true
+  },
+  "rice-cooker": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.28,
+    "solid": false
+  },
+  "standing-fan": {
+    "width": 0.45,
+    "depth": 0.45,
+    "height": 1.3,
+    "solid": false
+  },
+  "curtain": {
+    "width": 1.2,
+    "depth": 0.06,
+    "height": 1.6,
+    "solid": false
+  },
+  "shoe-rack": {
+    "width": 0.8,
+    "depth": 0.3,
+    "height": 0.6,
+    "solid": true
+  },
+  "calendar": {
+    "width": 0.35,
+    "depth": 0.02,
+    "height": 0.5,
+    "solid": false
+  },
+  "planter-veg": {
+    "width": 1,
+    "depth": 0.4,
+    "height": 0.45,
+    "solid": true
+  },
+  "potted-plant": {
+    "width": 0.45,
+    "depth": 0.45,
+    "height": 0.9,
+    "solid": true
+  },
+  "corrugated-shelter": {
+    "width": 3,
+    "depth": 2,
+    "height": 2.3,
+    "solid": false
+  },
+  "altar": {
+    "width": 0.8,
+    "depth": 0.35,
+    "height": 0.5,
+    "solid": false
+  },
+  "plastic-stool": {
+    "width": 0.3,
+    "depth": 0.3,
+    "height": 0.45,
+    "solid": false
+  },
+  "low-table": {
+    "width": 0.8,
+    "depth": 0.6,
+    "height": 0.5,
+    "solid": true
+  },
+  "goods-shelf": {
+    "width": 1.4,
+    "depth": 0.45,
+    "height": 1.8,
+    "solid": true
+  },
+  "ac-unit": {
+    "width": 0.8,
+    "depth": 0.3,
+    "height": 0.55,
+    "solid": false
+  },
+  "guard-desk": {
+    "width": 1.2,
+    "depth": 0.6,
+    "height": 0.8,
+    "solid": true
+  },
+  "roof-vent": {
+    "width": 0.5,
+    "depth": 0.5,
+    "height": 0.7,
+    "solid": true
+  },
+  "wall-photo": {
+    "width": 0.5,
+    "depth": 0.03,
+    "height": 0.4,
+    "solid": false
+  },
+  "wood-wardrobe": {
+    "width": 1.2,
+    "depth": 0.55,
+    "height": 1.9,
+    "solid": true
+  },
+  "street-tree": {
+    "width": 1.6,
+    "depth": 1.6,
+    "height": 5,
+    "solid": true
+  },
+  "street-stall": {
+    "width": 1.6,
+    "depth": 0.9,
+    "height": 2,
+    "solid": true
+  }
+}
