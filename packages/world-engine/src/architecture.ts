@@ -1,21 +1,15 @@
 import type { Vec3 } from '@scene-kit/asset-core';
 import type { NavGraph } from './nav.ts';
 import type { Floor, Room, WorldConfig } from './schema.ts';
+import { pointInPolygon, polygonOf, type Point2 } from './topology.ts';
 
-/**
- * Procedural construction from room topology (pure data, no rendering):
- * - every room edge becomes part of a wall line; edges shared by two rooms merge into one interior wall,
- *   unshared edges become exterior walls placed outside the room rectangle;
- * - doors/windows become openings on those walls; doors and `open` edges become nav connections;
- * - rooms tagged with the same `stairwell` on consecutive floors get a U-stair (two flights + mid landing).
- * Visibility (cutaway) is a rendering concern: walls only carry a `cut` hint (they hide rooms behind them).
- */
-
+/** Procedural construction from canonical room-edge topology. */
 export type WallKind = 'wall' | 'railing' | 'shopfront' | 'parapet';
 export interface Opening {
   id: string;
   kind: 'door' | 'window';
-  at: number; // world coordinate along the wall axis (centre)
+  /** Metres from `WallPiece.points[0]`, along the segment. */
+  at: number;
   width: number;
   sill: number;
   height: number;
@@ -24,73 +18,126 @@ export interface Opening {
 export interface WallPiece {
   key: string;
   floorId: string;
-  axis: 'x' | 'z'; // direction the wall runs
-  line: number; // room boundary (world z for axis x, world x for axis z)
-  center: number; // wall centre across its thickness
+  /** Compatibility fields for axis-aligned consumers. */
+  axis: 'x' | 'z';
+  line: number;
+  center: number;
   from: number;
   to: number;
+  /** Segment endpoints on the room boundary, ordered along canonical line direction. */
+  points: [Point2, Point2];
+  /** Centre displacement along the segment's left normal. Exterior walls move outward. */
+  normalOffset: number;
   y0: number;
   height: number;
   thickness: number;
   kind: WallKind;
-  rooms: [string | null, string | null]; // rooms on the negative / positive side of the line
+  finish?: string;
+  /** Rooms on right/left of `points[0] -> points[1]`; null denotes outdoors. */
+  rooms: [string | null, string | null];
   exterior: boolean;
-  /** Camera-facing wall (runs along X with a room behind it): cut down in cutaway views. */
   cut: boolean;
-  /** Room whose face of this wall the default camera sees (null = building facade). */
   faceRoom: string | null;
   openings: Opening[];
 }
-export interface StairFlight {
-  key: string;
-  floorId: string;
-  stairwell: string;
-  from: Vec3; // bottom centre of the flight
-  to: Vec3; // top centre
-  width: number;
-}
-export interface Landing {
-  key: string;
-  floorId: string;
-  min: Vec3;
-  max: Vec3;
-}
+export interface StairFlight { key: string; floorId: string; stairwell: string; from: Vec3; to: Vec3; width: number; riser: number }
+export interface Landing { key: string; floorId: string; min: Vec3; max: Vec3 }
+export interface RampSurface { id: string; floorId: string; lower: Vec3; upper: Vec3; width: number; length: number; railing: boolean }
 export interface Architecture {
+  ramps: RampSurface[];
   walls: WallPiece[];
   flights: StairFlight[];
   landings: Landing[];
-  /** Door/open-edge connections, for validation and the circulation debug view. */
+  elevators: { id: string; floorId: string; min: Vec3; max: Vec3; doorId: string }[];
   connections: { id: string; floorId: string; position: Vec3; axis: 'x' | 'z'; rooms: [string, string | null]; kind: 'door' | 'open' }[];
 }
 
-interface RoomRect {
+interface RoomRect { room: Room; floor: Floor; x0: number; x1: number; z0: number; z1: number; y: number; laneZ: number }
+interface EdgeRecord {
   room: Room;
+  rect: RoomRect;
+  a: Point2;
+  b: Point2;
+  kind: string;
+  set: boolean;
+  interior: 1 | -1;
+  thickness?: number;
+}
+interface LineGroup { u: Point2; n: Point2; offset: number; edges: EdgeRecord[] }
+interface Atom {
   floor: Floor;
-  x0: number;
-  x1: number;
-  z0: number;
-  z1: number;
-  y: number;
-  laneZ: number; // world
+  a: Point2;
+  b: Point2;
+  rooms: [string | null, string | null];
+  kind: WallKind;
+  thickness: number;
+  finish?: string;
+  normalOffset: number;
+  y0: number;
+  height: number;
 }
 
-const EPS = 1e-3;
+const EPS = 1e-4;
 const r3 = (n: number) => Math.round(n * 1000) / 1000;
-const STRENGTH: Record<string, number> = { none: 0, open: 0, parapet: 1, railing: 2, shopfront: 3, wall: 4 };
+const dot = (a: Point2, b: Point2) => a[0] * b[0] + a[1] * b[1];
+const cross = (a: Point2, b: Point2) => a[0] * b[1] - a[1] * b[0];
+const sub = (a: Point2, b: Point2): Point2 => [a[0] - b[0], a[1] - b[1]];
+const add = (a: Point2, b: Point2, k = 1): Point2 => [r3(a[0] + b[0] * k), r3(a[1] + b[1] * k)];
+const length = (a: Point2) => Math.hypot(a[0], a[1]);
+const pointOn = (a: Point2, u: Point2, t: number): Point2 => add(a, u, t);
+const strength: Record<string, number> = { none: 0, open: 0, parapet: 1, railing: 2, shopfront: 3, wall: 4 };
+const same = (a: number, b: number) => Math.abs(a - b) < EPS;
+
+function canonicalDirection(a: Point2, b: Point2): Point2 {
+  const d = sub(b, a);
+  const l = length(d) || 1;
+  let u: Point2 = [d[0] / l, d[1] / l];
+  if (u[0] < -EPS || (Math.abs(u[0]) <= EPS && u[1] < 0)) u = [-u[0], -u[1]];
+  return u;
+}
+function edgeKind(room: Room, a: Point2, b: Point2): { kind: string; set: boolean } {
+  const [x0, z0] = [room.position[0], room.position[2]];
+  const [x1, z1] = [x0 + room.size[0], z0 + room.size[2]];
+  const e = room.edges;
+  const side = Math.abs(a[1] - z0) < EPS && Math.abs(b[1] - z0) < EPS ? 'back'
+    : Math.abs(a[1] - z1) < EPS && Math.abs(b[1] - z1) < EPS ? 'front'
+      : Math.abs(a[0] - x0) < EPS && Math.abs(b[0] - x0) < EPS ? 'left'
+        : Math.abs(a[0] - x1) < EPS && Math.abs(b[0] - x1) < EPS ? 'right' : null;
+  const value = side ? e[side] : undefined;
+  return { kind: value ?? 'wall', set: value !== undefined };
+}
+function polygonArea(poly: Point2[]) {
+  return poly.reduce((sum, a, i) => sum + cross(a, poly[(i + 1) % poly.length]!), 0) / 2;
+}
+function roomPair(rooms: [string | null, string | null]) { return [...rooms].sort((a, b) => (a ?? '').localeCompare(b ?? '')).join('|'); }
+function axisFields(a: Point2, b: Point2, offset: number) {
+  const horizontal = Math.abs(a[1] - b[1]) < EPS;
+  const axis: 'x' | 'z' = horizontal ? 'x' : 'z';
+  const line = horizontal ? a[1] : a[0];
+  const center = horizontal ? line + offset : line - offset;
+  return { axis, line: r3(line), center: r3(center), from: r3(horizontal ? a[0] : a[1]), to: r3(horizontal ? b[0] : b[1]) };
+}
+function wallKey(floor: Floor, a: Point2, b: Point2, rooms: [string | null, string | null], ordinal: number) {
+  if (Math.abs(a[1] - b[1]) < EPS) return `${floor.id}:x@${r3(a[1])}:${r3(a[0])}`;
+  if (Math.abs(a[0] - b[0]) < EPS) return `${floor.id}:z@${r3(a[0])}:${r3(a[1])}`;
+  return `${floor.id}:${roomPair(rooms)}:${ordinal}`;
+}
 
 export function stairOpenings(config: WorldConfig): Map<string, [number, number, number, number][]> {
   const out = new Map<string, [number, number, number, number][]>();
-  for (const group of stairGroups(config).values()) {
+  for (const group of stairGroups(config).values())
     for (const { room } of group.slice(1)) out.set(room.id, [[0, 0, room.size[0], room.size[2] - config.structure.stairLanding]]);
-  }
   return out;
 }
-
+function stairSettings(config: WorldConfig, stairwell: string) {
+  const link = config.verticalLinks.find((candidate) => candidate.type === 'stairs' && candidate.stairwell === stairwell);
+  return { riser: link?.type === 'stairs' ? link.stairs.riser : config.structure.stairRiser, width: link?.type === 'stairs' ? (link.stairs.width ?? config.structure.stairWidth) : config.structure.stairWidth };
+}
 function stairGroups(config: WorldConfig) {
   const groups = new Map<string, { room: Room; floor: Floor }[]>();
-  for (const floor of config.floors)
-    for (const room of floor.rooms) if (room.stairwell) groups.set(room.stairwell, [...(groups.get(room.stairwell) ?? []), { room, floor }]);
-  for (const g of groups.values()) g.sort((a, b) => a.floor.elevation - b.floor.elevation);
+  for (const floor of config.floors) for (const room of floor.rooms)
+    if (room.stairwell) groups.set(room.stairwell, [...(groups.get(room.stairwell) ?? []), { room, floor }]);
+  for (const group of groups.values()) group.sort((a, b) => a.floor.elevation - b.floor.elevation);
   return groups;
 }
 
@@ -101,265 +148,216 @@ export function buildArchitecture(
   attachToLane: (nodeId: string, p: Vec3) => void,
   issues: string[],
 ): Architecture {
-  const s = config.structure;
   const walls: WallPiece[] = [];
+  const ramps: Architecture['ramps'] = [];
   const flights: StairFlight[] = [];
   const landings: Landing[] = [];
+  const elevators: Architecture['elevators'] = [];
   const connections: Architecture['connections'] = [];
   const rects = new Map<string, RoomRect>();
-  for (const floor of config.floors)
+  for (const floor of config.floors) for (const room of floor.rooms) {
+    const x0 = room.position[0], z0 = room.position[2];
+    rects.set(room.id, { room, floor, x0, x1: x0 + room.size[0], z0, z1: z0 + room.size[2], y: floor.elevation + room.position[1], laneZ: z0 + (room.laneZ ?? config.laneZ) });
+  }
+
+  for (const floor of config.floors) {
+    const groups: LineGroup[] = [];
     for (const room of floor.rooms) {
-      const x0 = room.position[0];
-      const z0 = room.position[2];
-      rects.set(room.id, {
-        room,
-        floor,
-        x0,
-        x1: x0 + room.size[0],
-        z0,
-        z1: z0 + room.size[2],
-        y: floor.elevation + room.position[1],
-        laneZ: z0 + (room.laneZ ?? config.laneZ),
+      const rect = rects.get(room.id)!;
+      const poly = polygonOf(room);
+      const winding: 1 | -1 = polygonArea(poly) >= 0 ? 1 : -1;
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i]!, b = poly[(i + 1) % poly.length]!;
+        const u = canonicalDirection(a, b), n: Point2 = [-u[1], u[0]], offset = dot(n, a);
+        const { kind, set } = edgeKind(room, a, b);
+        const aligned = dot(sub(b, a), u) >= 0 ? 1 : -1;
+        const edge: EdgeRecord = { room, rect, a, b, kind, set, interior: (winding * aligned) as 1 | -1, thickness: room.edgeThickness[String(i)] };
+        let group = groups.find((g) => Math.abs(cross(g.u, u)) < EPS && Math.abs(g.offset - offset) < EPS);
+        if (!group) groups.push((group = { u, n, offset, edges: [] }));
+        group.edges.push(edge);
+      }
+    }
+
+    const atoms: Atom[] = [];
+    for (const group of groups) {
+      const origin: Point2 = [group.n[0] * group.offset, group.n[1] * group.offset];
+      const cuts = [...new Set(group.edges.flatMap((e) => [dot(group.u, e.a), dot(group.u, e.b)]).map((v) => Math.round(v / EPS) * EPS))].sort((a, b) => a - b);
+      for (let i = 0; i + 1 < cuts.length; i++) {
+        const [t0, t1] = [cuts[i]!, cuts[i + 1]!];
+        if (t1 - t0 < EPS) continue;
+        const mid = (t0 + t1) / 2;
+        const covering = group.edges.filter((e) => {
+          const lo = Math.min(dot(group.u, e.a), dot(group.u, e.b));
+          const hi = Math.max(dot(group.u, e.a), dot(group.u, e.b));
+          return mid > lo - EPS && mid < hi + EPS;
+        });
+        const byRoom = new Map<string, EdgeRecord>();
+        for (const edge of covering) byRoom.set(edge.room.id, edge);
+        if (byRoom.size > 2) {
+          issues.push(`${floor.id}: more than two rooms share wall interval at ${r3(mid)}`);
+          continue;
+        }
+        if (!byRoom.size) continue;
+        const sides: [EdgeRecord | undefined, EdgeRecord | undefined] = [undefined, undefined];
+        for (const edge of byRoom.values()) sides[edge.interior > 0 ? 1 : 0] = edge;
+        if (sides[0] && sides[1] && ((sides[0].kind === 'open' && (sides[1].kind === 'open' || !sides[1].set)) || (sides[1].kind === 'open' && !sides[0].set))) {
+          const a = pointOn(origin, group.u, t0), b = pointOn(origin, group.u, t1);
+          addConnection(`open:${[sides[0].room.id, sides[1].room.id].sort().join('|')}@${r3(group.offset)}`, floor, a, b, sides[0].rect, sides[1].rect, 'open');
+          continue;
+        }
+        const exterior = !sides[0] || !sides[1];
+        const owner = sides[0] ?? sides[1]!;
+        const override = config.wallOverrides.find((o) => roomPair(o.rooms) === roomPair([sides[0]?.room.id ?? null, sides[1]?.room.id ?? null]));
+        const declared = [sides[0]?.kind, sides[1]?.kind].filter((v): v is string => !!v && v !== 'open');
+        let kind = declared.sort((a, b) => strength[b]! - strength[a]!)[0] ?? 'none';
+        if (exterior && kind === 'wall' && !owner.set && (owner.room.type === 'balcony' || owner.room.type === 'terrace')) kind = 'railing';
+        if (override?.kind) kind = override.kind;
+        if (kind === 'none') continue;
+        const thickness = override?.thickness ?? Math.max(...[...byRoom.values()].map((edge) => edge.thickness ?? (kind === 'railing' ? 0.06 : exterior ? config.structure.exteriorWall : config.structure.interiorWall)));
+        const a = pointOn(origin, group.u, t0), b = pointOn(origin, group.u, t1);
+        atoms.push({
+          floor, a, b, rooms: [sides[0]?.room.id ?? null, sides[1]?.room.id ?? null], kind: kind as WallKind, thickness,
+          finish: override?.finish, normalOffset: exterior ? -(owner.interior * thickness) / 2 : 0,
+          y0: owner.rect.y, height: kind === 'parapet' ? config.structure.parapet : kind === 'railing' ? config.structure.railing : Math.max(...[...byRoom.values()].map((e) => e.room.size[1])),
+        });
+      }
+    }
+
+    atoms.sort((a, b) => a.a[0] - b.a[0] || a.a[1] - b.a[1] || a.b[0] - b.b[0]);
+    const merged: Atom[] = [];
+    for (const atom of atoms) {
+      const previous = merged.at(-1);
+      if (previous && Math.abs(cross(sub(previous.b, previous.a), sub(atom.b, atom.a))) < EPS && same(previous.b[0], atom.a[0]) && same(previous.b[1], atom.a[1]) && roomPair(previous.rooms) === roomPair(atom.rooms) && previous.rooms[0] === atom.rooms[0] && previous.rooms[1] === atom.rooms[1] && previous.kind === atom.kind && previous.thickness === atom.thickness && previous.finish === atom.finish && previous.normalOffset === atom.normalOffset && previous.height === atom.height && previous.y0 === atom.y0) previous.b = atom.b;
+      else merged.push(atom);
+    }
+    const ordinals = new Map<string, number>();
+    for (const atom of merged) {
+      const pair = roomPair(atom.rooms), ordinal = ordinals.get(pair) ?? 0;
+      ordinals.set(pair, ordinal + 1);
+      const fields = axisFields(atom.a, atom.b, atom.normalOffset);
+      walls.push({
+        key: wallKey(floor, atom.a, atom.b, atom.rooms, ordinal), floorId: floor.id, ...fields, points: [atom.a, atom.b], normalOffset: atom.normalOffset,
+        y0: atom.y0, height: atom.height, thickness: atom.thickness, kind: atom.kind, finish: atom.finish, rooms: atom.rooms, exterior: atom.rooms.includes(null),
+        cut: fields.axis === 'x' && !!atom.rooms[0] && (atom.kind === 'wall' || atom.kind === 'shopfront' || atom.kind === 'railing'), faceRoom: fields.axis === 'x' ? atom.rooms[1] : atom.rooms[0], openings: [],
       });
     }
 
-  for (const floor of config.floors) {
-    const rs = floor.rooms.map((r) => rects.get(r.id)!);
-    // Edge records: along `axis` at `line`, covering [a, b]; side = which side of the line the room is on.
-    for (const axis of ['x', 'z'] as const) {
-      const edges: { line: number; a: number; b: number; rr: RoomRect; side: 'neg' | 'pos'; kind: string; set: boolean }[] = [];
-      for (const rr of rs) {
-        const e = rr.room.edges;
-        if (axis === 'x') {
-          edges.push({ line: rr.z0, a: rr.x0, b: rr.x1, rr, side: 'pos', kind: e.back ?? 'wall', set: !!e.back });
-          edges.push({ line: rr.z1, a: rr.x0, b: rr.x1, rr, side: 'neg', kind: e.front ?? 'wall', set: !!e.front });
-        } else {
-          edges.push({ line: rr.x0, a: rr.z0, b: rr.z1, rr, side: 'pos', kind: e.left ?? 'wall', set: !!e.left });
-          edges.push({ line: rr.x1, a: rr.z0, b: rr.z1, rr, side: 'neg', kind: e.right ?? 'wall', set: !!e.right });
-        }
+    for (const [index, door] of floor.doors.entries()) {
+      const id = door.id ?? `${floor.id}:door${index}`;
+      const [aId, bId] = door.between;
+      const A = rects.get(aId), B = bId === 'exterior' ? null : rects.get(bId);
+      if (!A || (bId !== 'exterior' && !B)) { issues.push(`door ${id}: unknown room ${!A ? aId : bId}`); continue; }
+      // Site-space portals may join an exterior wall from another building floor at same elevation.
+      const crossFloor = !!B && (floor.buildingId === 'site' || B.floor.buildingId === 'site');
+      const candidates = walls.filter((wall) => (B ? (crossFloor ? (wall.rooms.includes(aId) || wall.rooms.includes(bId)) : wall.floorId === floor.id && wall.rooms.includes(aId) && wall.rooms.includes(bId)) : wall.floorId === floor.id && wall.exterior && wall.rooms.includes(aId)));
+      const piece = candidates.find((wall) => containsDoor(wall, door.at, door.width));
+      if (!piece) {
+        const open = B && connections.find((connection) => connection.floorId === floor.id && connection.kind === 'open' && connection.rooms.includes(aId) && connection.rooms.includes(bId));
+        if (!open) { issues.push(`door ${id}: no wall between ${aId} and ${bId} spans ${door.at} (width ${door.width})`); continue; }
+        addConnection(id, floor, [open.position[0], open.position[2]], [open.position[0], open.position[2]], A, B, 'door');
+        continue;
       }
-      const lines = [...new Set(edges.map((e) => r3(e.line)))];
-      for (const line of lines) {
-        const onLine = edges.filter((e) => Math.abs(e.line - line) < EPS);
-        const cuts = [...new Set(onLine.flatMap((e) => [r3(e.a), r3(e.b)]))].sort((p, q) => p - q);
-        let open: { a: number; b: number; neg: RoomRect; pos: RoomRect } | null = null;
-        let cur: WallPiece | null = null;
-        const flushOpen = () => {
-          if (open) addOpenConnection(axis, line, open.a, open.b, open.neg, open.pos);
-          open = null;
+      const at = doorOffset(piece, door.at);
+      if (piece.openings.some((o) => Math.abs(o.at - at) < (o.width + door.width) / 2 - EPS)) issues.push(`door ${id}: overlaps another opening`);
+      piece.openings.push({ id, kind: 'door', at, width: door.width, sill: 0, height: Math.min(door.height, piece.height - 0.1), style: door.style });
+      const p = pointAt(piece, at);
+      if (B && B.floor.id !== floor.id) {
+        const node = (rect: RoomRect) => {
+          const nodeId = `${id}:${rect.room.id}`;
+          nav.addNode(nodeId, [p[0], rect.y, p[1]], rect.floor.id, rect.room.id);
+          laneNodes.get(rect.room.id)!.push({ x: p[0], id: nodeId });
+          return nodeId;
         };
-        for (let i = 0; i + 1 < cuts.length; i++) {
-          const [a, b] = [cuts[i]!, cuts[i + 1]!];
-          const mid = (a + b) / 2;
-          const neg = onLine.find((e) => e.side === 'neg' && e.a < mid && mid < e.b);
-          const pos = onLine.find((e) => e.side === 'pos' && e.a < mid && mid < e.b);
-          if (!neg && !pos) {
-            cur = null;
-            flushOpen();
-            continue;
-          }
-          // `open` wins over a default edge; an explicitly declared edge on the other side wins over `open`.
-          if (neg && pos && ((neg.kind === 'open' && (pos.kind === 'open' || !pos.set)) || (pos.kind === 'open' && !neg.set))) {
-            cur = null;
-            if (open && open.neg === neg.rr && open.pos === pos.rr && Math.abs(open.b - a) < EPS) open.b = b;
-            else {
-              flushOpen();
-              open = { a, b, neg: neg.rr, pos: pos.rr };
-            }
-            continue;
-          }
-          flushOpen();
-          const kinds = [neg?.kind, pos?.kind].filter((k): k is string => !!k && k !== 'open');
-          const kind = kinds.sort((p, q) => STRENGTH[q]! - STRENGTH[p]!)[0] ?? 'none';
-          if (kind === 'none') {
-            cur = null;
-            continue;
-          }
-          const exterior = !neg || !pos;
-          const t = exterior ? s.exteriorWall : s.interiorWall;
-          const center = !exterior ? line : neg ? line + t / 2 : line - t / 2;
-          const y0 = (neg ?? pos)!.rr.y;
-          const roomH = Math.max(neg?.rr.room.size[1] ?? 0, pos?.rr.room.size[1] ?? 0);
-          const height = kind === 'parapet' ? s.parapet : kind === 'railing' ? s.railing : roomH;
-          const rooms: [string | null, string | null] = [neg?.rr.room.id ?? null, pos?.rr.room.id ?? null];
-          if (
-            cur &&
-            Math.abs(cur.to - a) < EPS &&
-            cur.kind === kind &&
-            cur.rooms[0] === rooms[0] &&
-            cur.rooms[1] === rooms[1] &&
-            Math.abs(cur.height - height) < EPS
-          ) {
-            cur.to = b;
-            continue;
-          }
-          cur = {
-            key: `${floor.id}:${axis}@${line}:${a}`,
-            floorId: floor.id,
-            axis,
-            line,
-            center,
-            from: a,
-            to: b,
-            y0,
-            height,
-            thickness: kind === 'railing' ? 0.06 : t,
-            kind: kind as WallKind,
-            rooms,
-            exterior,
-            cut: axis === 'x' && !!neg && (kind === 'wall' || kind === 'shopfront' || kind === 'railing'),
-            faceRoom: axis === 'x' ? (pos?.rr.room.id ?? null) : (neg?.rr.room.id ?? null),
-            openings: [],
-          };
-          walls.push(cur);
-        }
-        flushOpen();
-      }
-    }
-
-    // Doors: an opening on the wall between the two rooms (or the room and the outside) + nav through it.
-    for (const [di, d] of floor.doors.entries()) {
-      const id = d.id ?? `${floor.id}:door${di}`;
-      const [aId, bId] = d.between;
-      const A = rects.get(aId);
-      const B = bId === 'exterior' ? null : rects.get(bId);
-      if (!A || (bId !== 'exterior' && !B)) {
-        issues.push(`door ${id}: unknown room ${!A ? aId : bId}`);
-        continue;
-      }
-      const piece = walls.find(
-        (w) =>
-          w.floorId === floor.id &&
-          w.from + d.width / 2 - EPS <= d.at &&
-          d.at <= w.to - d.width / 2 + EPS &&
-          (B ? w.rooms.includes(aId) && w.rooms.includes(bId) : w.exterior && w.rooms.includes(aId)) &&
-          w.kind !== 'railing',
-      );
-      const openEdge = B && sharedOpen(A, B, d.at);
-      if (!piece && !openEdge) {
-        issues.push(`door ${id}: no wall between ${aId} and ${bId} spans ${d.at} (width ${d.width})`);
-        continue;
-      }
-      if (piece) {
-        if (piece.openings.some((o) => Math.abs(o.at - d.at) < (o.width + d.width) / 2)) issues.push(`door ${id}: overlaps another opening`);
-        piece.openings.push({ id, kind: 'door', at: d.at, width: d.width, sill: 0, height: Math.min(d.height, piece.height - 0.1), style: d.style });
-      }
-      const axis = piece?.axis ?? (Math.abs(A.z1 - B!.z0) < EPS || Math.abs(B!.z1 - A.z0) < EPS ? 'x' : 'z');
-      const line = piece?.line ?? (axis === 'x' ? (Math.abs(A.z1 - B!.z0) < EPS ? A.z1 : A.z0) : Math.abs(A.x1 - B!.x0) < EPS ? A.x1 : A.x0);
-      connect(id, axis, line, d.at, A, B ?? null, 'door');
+        nav.connect(node(A), node(B), { kind: 'door' });
+        connections.push({ id, floorId: floor.id, position: [p[0], A.y, p[1]], axis: piece.axis, rooms: [A.room.id, B.room.id], kind: 'door' });
+      } else addConnection(id, floor, p, p, A, B ?? null, 'door');
     }
   }
 
-  // Windows on the room's own walls.
-  for (const rr of rects.values())
-    for (const [wi, w] of rr.room.windows.entries()) {
-      const axis = w.side === 'front' || w.side === 'back' ? 'x' : 'z';
-      const line = w.side === 'front' ? rr.z1 : w.side === 'back' ? rr.z0 : w.side === 'left' ? rr.x0 : rr.x1;
-      const at = (axis === 'x' ? rr.x0 : rr.z0) + w.at;
-      const piece = walls.find(
-        (p) =>
-          p.axis === axis &&
-          Math.abs(p.line - line) < EPS &&
-          p.rooms.includes(rr.room.id) &&
-          p.from + w.width / 2 - EPS <= at &&
-          at <= p.to - w.width / 2 + EPS,
-      );
-      if (!piece || piece.kind !== 'wall') {
-        issues.push(`${rr.room.id}.windows[${wi}]: no ${w.side} wall spans it`);
-        continue;
-      }
-      if (piece.openings.some((o) => Math.abs(o.at - at) < (o.width + w.width) / 2)) issues.push(`${rr.room.id}.windows[${wi}]: overlaps another opening`);
-      piece.openings.push({ id: `${rr.room.id}:win${wi}`, kind: 'window', at, width: w.width, sill: w.sill, height: w.height, style: w.style });
-    }
+  for (const rect of rects.values()) for (const [index, window] of rect.room.windows.entries()) {
+    const axis = window.side === 'front' || window.side === 'back' ? 'x' : 'z';
+    const coordinate = (axis === 'x' ? rect.x0 : rect.z0) + window.at;
+    const boundary = window.side === 'front' ? rect.z1 : window.side === 'back' ? rect.z0 : window.side === 'left' ? rect.x0 : rect.x1;
+    const piece = walls.find((wall) => wall.floorId === rect.floor.id && wall.kind === 'wall' && wall.rooms.includes(rect.room.id) && wall.axis === axis && Math.abs(wall.line - boundary) < EPS && containsDoor(wall, coordinate, window.width));
+    if (!piece) { issues.push(`${rect.room.id}.windows[${index}]: no ${window.side} wall spans it`); continue; }
+    const at = doorOffset(piece, coordinate);
+    if (piece.openings.some((o) => Math.abs(o.at - at) < (o.width + window.width) / 2 - EPS)) issues.push(`${rect.room.id}.windows[${index}]: overlaps another opening`);
+    piece.openings.push({ id: `${rect.room.id}:win${index}`, kind: 'window', at, width: window.width, sill: window.sill, height: window.height, style: window.style });
+  }
 
-  // U-stairs between consecutive rooms of each stairwell.
-  for (const [sw, group] of stairGroups(config)) {
-    for (let i = 0; i + 1 < group.length; i++) {
-      const lo = rects.get(group[i]!.room.id)!;
-      const hi = rects.get(group[i + 1]!.room.id)!;
-      if (Math.abs(lo.x0 - hi.x0) > EPS || Math.abs(lo.x1 - hi.x1) > EPS || Math.abs(lo.z0 - hi.z0) > EPS || Math.abs(lo.z1 - hi.z1) > EPS) {
-        issues.push(`stairwell ${sw}: ${lo.room.id} and ${hi.room.id} must share the same footprint`);
-        continue;
-      }
-      if (lo.z1 - lo.z0 < s.stairLanding + s.stairMidLanding + 2) issues.push(`stairwell ${sw}: ${lo.room.id} is too shallow for a U-stair`);
-      const xm = (lo.x0 + lo.x1) / 2;
-      const xL = r3((lo.x0 + xm) / 2);
-      const xR = r3((xm + lo.x1) / 2);
-      const w = xm - lo.x0 - 0.12;
-      const yMid = r3((lo.y + hi.y) / 2);
-      const zA = r3(lo.z1 - s.stairLanding);
-      const zM = r3(lo.z0 + s.stairMidLanding);
-      const zMid = r3(lo.z0 + s.stairMidLanding / 2);
-      const key = `${sw}:${lo.floor.id}`;
-      flights.push({ key: `${key}:up`, floorId: lo.floor.id, stairwell: sw, from: [xL, lo.y, zA], to: [xL, yMid, zM], width: w });
-      flights.push({ key: `${key}:down`, floorId: lo.floor.id, stairwell: sw, from: [xR, yMid, zM], to: [xR, hi.y, zA], width: w });
-      landings.push({ key: `${key}:mid`, floorId: lo.floor.id, min: [lo.x0, yMid - 0.15, lo.z0], max: [lo.x1, yMid, zM] });
-      const n = (suffix: string, p: Vec3, rr: RoomRect) => {
-        const id = `stair:${key}:${suffix}`;
-        nav.addNode(id, p, rr.floor.id, rr.room.id);
-        return id;
-      };
-      const A = n('a', [xL, lo.y, zA], lo);
-      attachToLane(A, [xL, lo.y, zA]);
-      const chain = [A, n('b', [xL, yMid, zM], lo), n('c', [xL, yMid, zMid], lo), n('d', [xR, yMid, zMid], lo), n('e', [xR, yMid, zM], lo)];
-      const D = n('f', [xR, hi.y, zA], hi);
-      attachToLane(D, [xR, hi.y, zA]);
-      [...chain, D].forEach((id, k, all) => k && nav.connect(all[k - 1]!, id));
+  for (const link of config.verticalLinks) if (link.type === 'ramp') {
+    const [lowerId, upperId] = link.floors;
+    const lo = config.floors.find((floor) => floor.id === lowerId), hi = config.floors.find((floor) => floor.id === upperId);
+    if (!lo || !hi) continue;
+    const poly = link.footprint;
+    const bottomA = poly[link.bottomEdge]!, bottomB = poly[(link.bottomEdge + 1) % 4]!;
+    const topA = poly[(link.bottomEdge + 2) % 4]!, topB = poly[(link.bottomEdge + 3) % 4]!;
+    const midpoint = (a: Point2, b: Point2): Point2 => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const low = midpoint(bottomA, bottomB), high = midpoint(topA, topB);
+    const lowerRoom = lo.rooms.find((room) => poly.every((point) => pointInPolygon(point, polygonOf(room))));
+    const upperRoom = hi.rooms.find((room) => poly.every((point) => pointInPolygon(point, polygonOf(room))));
+    if (!lowerRoom || !upperRoom) continue;
+    const lowerRect = rects.get(lowerRoom.id)!, upperRect = rects.get(upperRoom.id)!;
+    const lowerPoint: Vec3 = [low[0], lowerRect.y, low[1]], upperPoint: Vec3 = [high[0], upperRect.y, high[1]];
+    ramps.push({ id: link.id, floorId: lowerId, lower: lowerPoint, upper: upperPoint, width: Math.hypot(bottomB[0] - bottomA[0], bottomB[1] - bottomA[1]), length: Math.hypot(high[0] - low[0], high[1] - low[1]), railing: link.railing });
+  }
+
+  for (const [sw, group] of stairGroups(config)) for (let i = 0; i + 1 < group.length; i++) {
+    const lo = rects.get(group[i]!.room.id)!, hi = rects.get(group[i + 1]!.room.id)!;
+    const settings = stairSettings(config, sw);
+    if (Math.abs(lo.x0 - hi.x0) > EPS || Math.abs(lo.x1 - hi.x1) > EPS || Math.abs(lo.z0 - hi.z0) > EPS || Math.abs(lo.z1 - hi.z1) > EPS) { issues.push(`stairwell ${sw}: ${lo.room.id} and ${hi.room.id} must share the same footprint`); continue; }
+    if (lo.z1 - lo.z0 < config.structure.stairLanding + config.structure.stairMidLanding + 2) issues.push(`stairwell ${sw}: ${lo.room.id} is too shallow for a U-stair`);
+    const xm = (lo.x0 + lo.x1) / 2, xL = r3((lo.x0 + xm) / 2), xR = r3((xm + lo.x1) / 2), width = settings.width ?? xm - lo.x0 - 0.12;
+    const yMid = r3((lo.y + hi.y) / 2), zA = r3(lo.z1 - config.structure.stairLanding), zM = r3(lo.z0 + config.structure.stairMidLanding), zMid = r3(lo.z0 + config.structure.stairMidLanding / 2), key = `${sw}:${lo.floor.id}`;
+    flights.push({ key: `${key}:up`, floorId: lo.floor.id, stairwell: sw, from: [xL, lo.y, zA], to: [xL, yMid, zM], width, riser: settings.riser });
+    flights.push({ key: `${key}:down`, floorId: lo.floor.id, stairwell: sw, from: [xR, yMid, zM], to: [xR, hi.y, zA], width, riser: settings.riser });
+    landings.push({ key: `${key}:mid`, floorId: lo.floor.id, min: [lo.x0, yMid - 0.15, lo.z0], max: [lo.x1, yMid, zM] });
+    const node = (suffix: string, p: Vec3, rect: RoomRect) => { const id = `stair:${key}:${suffix}`; nav.addNode(id, p, rect.floor.id, rect.room.id); return id; };
+    const A = node('a', [xL, lo.y, zA], lo); attachToLane(A, [xL, lo.y, zA]);
+    const chain = [A, node('b', [xL, yMid, zM], lo), node('c', [xL, yMid, zMid], lo), node('d', [xR, yMid, zMid], lo), node('e', [xR, yMid, zM], lo)];
+    const D = node('f', [xR, hi.y, zA], hi); attachToLane(D, [xR, hi.y, zA]);
+    [...chain, D].forEach((id, k, all) => k && nav.connect(all[k - 1]!, id, { kind: 'stairs', linkId: key }));
+  }
+
+  for (const link of config.verticalLinks) if (link.type === 'elevator' && link.floors) {
+    for (const floorId of link.floors) {
+      const floor = config.floors.find((f) => f.id === floorId);
+      const room = floor?.rooms.find((r) => r.id === `elevator:${link.id}:${floorId}`);
+      const door = room && floor?.doors.find((d) => d.id === `${link.id}:${floorId}:door`);
+      if (!floor || !room || !door) continue;
+      const x0 = room.position[0], z0 = room.position[2];
+      elevators.push({ id: link.id, floorId, min: [x0 + 0.08, floor.elevation + 0.03, z0 + 0.08], max: [x0 + room.size[0] - 0.08, floor.elevation + Math.min(room.size[1], 2.3), z0 + room.size[2] - 0.08], doorId: door.id! });
     }
   }
+  return { ramps, walls, flights, landings, elevators, connections };
 
-  return { walls, flights, landings, connections };
-
-  function sharedOpen(A: RoomRect, B: RoomRect, at: number) {
-    const xShared = Math.abs(A.z1 - B.z0) < EPS || Math.abs(B.z1 - A.z0) < EPS;
-    const kindA = xShared
-      ? Math.abs(A.z1 - B.z0) < EPS
-        ? A.room.edges.front
-        : A.room.edges.back
-      : Math.abs(A.x1 - B.x0) < EPS
-        ? A.room.edges.right
-        : A.room.edges.left;
-    const kindB = xShared
-      ? Math.abs(A.z1 - B.z0) < EPS
-        ? B.room.edges.back
-        : B.room.edges.front
-      : Math.abs(A.x1 - B.x0) < EPS
-        ? B.room.edges.left
-        : B.room.edges.right;
-    const [lo, hi] = xShared ? [Math.max(A.x0, B.x0), Math.min(A.x1, B.x1)] : [Math.max(A.z0, B.z0), Math.min(A.z1, B.z1)];
-    return (kindA === 'open' || kindB === 'open') && lo < at && at < hi;
+  function pointAt(wall: WallPiece, distance: number): Point2 {
+    const d = sub(wall.points[1], wall.points[0]), l = length(d) || 1;
+    return add(wall.points[0], [d[0] / l, d[1] / l], distance);
   }
-
-  function addOpenConnection(axis: 'x' | 'z', line: number, a: number, b: number, neg: RoomRect, pos: RoomRect) {
-    const at = axis === 'x' ? r3((a + b) / 2) : r3(Math.max(a, Math.min(b, (neg.laneZ + pos.laneZ) / 2)));
-    connect(`open:${neg.room.id}|${pos.room.id}@${r3(line)}`, axis, line, at, neg, pos, 'open');
+  function doorOffset(wall: WallPiece, coordinate: number) {
+    const [a, b] = wall.points;
+    return Math.abs(a[1] - b[1]) < EPS ? coordinate - Math.min(a[0], b[0]) : Math.abs(a[0] - b[0]) < EPS ? coordinate - Math.min(a[1], b[1]) : coordinate;
   }
-
-  /** Door node on the wall line, joined to each room's lane. */
-  function connect(id: string, axis: 'x' | 'z', line: number, at: number, A: RoomRect, B: RoomRect | null, kind: 'door' | 'open') {
-    const y = A.y;
-    const pos: Vec3 = axis === 'x' ? [r3(at), y, r3(line)] : [r3(line), y, r3(at)];
+  function containsDoor(wall: WallPiece, coordinate: number, width: number) {
+    return containsDistance(wall, doorOffset(wall, coordinate), width);
+  }
+  function containsDistance(wall: WallPiece, distance: number, width: number) {
+    const l = length(sub(wall.points[1], wall.points[0]));
+    return distance >= width / 2 - EPS && distance <= l - width / 2 + EPS;
+  }
+  function addConnection(id: string, floor: Floor, a: Point2, b: Point2, A: RoomRect, B: RoomRect | null, kind: 'door' | 'open') {
     if (nav.has(id)) return;
-    nav.addNode(id, pos, A.floor.id, null);
-    connections.push({ id, floorId: A.floor.id, position: pos, axis, rooms: [A.room.id, B?.room.id ?? null], kind });
-    for (const rr of [A, B]) {
-      if (!rr) continue;
-      if (axis === 'x') {
-        const laneId = `${id}:${rr.room.id}`;
-        nav.addNode(laneId, [r3(at), y, r3(rr.laneZ)], rr.floor.id, rr.room.id);
-        laneNodes.get(rr.room.id)!.push({ x: at, id: laneId });
-        nav.connect(id, laneId);
-      } else {
-        // Side walls: the opening sits where this room's lane meets the wall.
-        if (Math.abs(rr.laneZ - at) < 0.05) {
-          laneNodes.get(rr.room.id)!.push({ x: line + (rr.x0 >= line - EPS ? 0.01 : -0.01), id });
-        } else {
-          const laneId = `${id}:${rr.room.id}`;
-          nav.addNode(laneId, [r3(line + (rr.x0 >= line - EPS ? 0.3 : -0.3)), y, r3(rr.laneZ)], rr.floor.id, rr.room.id);
-          laneNodes.get(rr.room.id)!.push({ x: line + (rr.x0 >= line - EPS ? 0.3 : -0.3), id: laneId });
-          nav.connect(id, laneId);
-        }
-      }
+    const p: Vec3 = [r3((a[0] + b[0]) / 2), A.y, r3((a[1] + b[1]) / 2)];
+    const axis: 'x' | 'z' = Math.abs(a[1] - b[1]) <= Math.abs(a[0] - b[0]) ? 'x' : 'z';
+    nav.addNode(id, p, floor.id, null);
+    connections.push({ id, floorId: floor.id, position: p, axis, rooms: [A.room.id, B?.room.id ?? null], kind });
+    for (const rect of [A, B]) {
+      if (!rect) continue;
+      const laneId = `${id}:${rect.room.id}`;
+      nav.addNode(laneId, [p[0], rect.y, r3(rect.laneZ)], rect.floor.id, rect.room.id);
+      laneNodes.get(rect.room.id)!.push({ x: p[0], id: laneId });
+      nav.connect(id, laneId, { kind });
     }
   }
 }

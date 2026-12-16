@@ -1,7 +1,7 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { AssetRegistry, LiveEvent } from '@scene-kit/asset-core';
-import { ApartmentTemplate, WorldDesignSession } from '@scene-kit/world-engine';
+import { ApartmentTemplate, WorldConfig, WorldConfigSession, WorldDesignSession } from '@scene-kit/world-engine';
 import { readFileSync } from 'node:fs';
 import ktt404 from '../../../configs/worlds/ktt-404.json' with { type: 'json' };
 import { AgentCommand, commandJsonSchema, MockLiveEventSource, SimSnapshot } from '@scene-kit/simulation-engine';
@@ -33,6 +33,21 @@ export function buildServer(db: Db, opts: { mockLive?: boolean; mockIntervalMs?:
 
   const prefabId = z.string().regex(/^[a-zA-Z0-9_-]{1,100}$/);
   const prefabRegistry = new AssetRegistry(JSON.parse(readFileSync(new URL('../../../assets/manifests/registry.json', import.meta.url), 'utf8')));
+  app.get('/api/world-drafts/:id', async (req, reply) => {
+    const id = prefabId.safeParse((req.params as { id: string }).id);
+    if (!id.success) return reply.code(400).send({ error: 'invalid draft id' });
+    return db.getWorldDraft(id.data) ?? reply.code(404).send({ error: 'draft not found' });
+  });
+  app.put('/api/world-drafts/:id', async (req, reply) => {
+    const id = prefabId.safeParse((req.params as { id: string }).id);
+    const body = z.object({ world: WorldConfig, expectedRevision: z.number().int().positive().nullable() }).safeParse(req.body);
+    if (!id.success || !body.success) return reply.code(400).send({ error: 'invalid world draft' });
+    try { new WorldConfigSession(body.data.world, prefabRegistry).compile(); }
+    catch (error) { return reply.code(400).send({ error: error instanceof Error ? error.message : String(error) }); }
+    const revision = db.saveWorldDraft(id.data, body.data.world, body.data.expectedRevision);
+    if (revision === null) return reply.code(409).send({ error: 'world draft revision conflict' });
+    return { ok: true, revision };
+  });
   app.get('/api/prefabs', async () => ({ prefabs: db.listPrefabs() }));
   app.get('/api/prefabs/:id', async (req, reply) => {
     const id = prefabId.safeParse((req.params as { id: string }).id);

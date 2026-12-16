@@ -1,0 +1,13 @@
+{
+  "$comment": "Residents of Song Viet Court. Homes use unit IDs or a public shop room.",
+  "residents": [
+    { "id": "an", "name": "An", "seed": "song-an", "role": "resident", "home": "a-shop" },
+    { "id": "binh", "name": "Bình", "seed": "song-binh", "role": "resident", "home": "a-201" },
+    { "id": "chi", "name": "Chi", "seed": "song-chi", "role": "resident", "home": "a-202" },
+    { "id": "dung", "name": "Dũng", "seed": "song-dung", "role": "resident", "home": "a-301" },
+    { "id": "em", "name": "Em", "seed": "song-em", "role": "resident", "home": "a-401" },
+    { "id": "giang", "name": "Giang", "seed": "song-giang", "role": "resident", "home": "b-lobby" },
+    { "id": "ha", "name": "Hà", "seed": "song-ha", "role": "resident", "home": "b-lobby" },
+    { "id": "hoa", "name": "Hoa", "seed": "song-hoa", "role": "resident", "home": "a-shop" }
+  ]
+}

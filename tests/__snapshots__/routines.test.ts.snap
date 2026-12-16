@@ -1,0 +1,636 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`routines > keeps legacy KTT roles on their 24-hour configured schedule 1`] = `
+[
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "home": 1,
+        "roof": 1,
+        "wash": 3,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "home": 1,
+        "roof": 1,
+        "wash": 3,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "home": 1,
+        "roof": 1,
+        "wash": 3,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "home": 1,
+        "roof": 1,
+        "wash": 3,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "away": 3,
+        "home": 2,
+        "roof": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "away": 3,
+        "home": 2,
+        "roof": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "away": 3,
+        "home": 2,
+        "roof": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "away": 3,
+        "home": 2,
+        "roof": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "away": 3,
+        "home": 2,
+        "roof": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "away": 3,
+        "home": 2,
+        "roof": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "cook": 3,
+        "eatOut": 3,
+        "home": 2,
+        "nap": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "cook": 3,
+        "eatOut": 3,
+        "home": 2,
+        "nap": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "cook": 3,
+        "eatOut": 3,
+        "home": 2,
+        "nap": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "cook": 3,
+        "eatOut": 3,
+        "home": 2,
+        "nap": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "away": 2,
+        "home": 3,
+        "nap": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "away": 2,
+        "home": 3,
+        "nap": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "away": 2,
+        "home": 3,
+        "nap": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "away": 2,
+        "home": 3,
+        "nap": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "away": 2,
+        "home": 3,
+        "nap": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "away": 2,
+        "home": 3,
+        "nap": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "away": 2,
+        "home": 3,
+        "nap": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "away": 2,
+        "home": 3,
+        "nap": 1,
+        "social": 2,
+        "wander": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "roof": 2,
+        "social": 2,
+        "wash": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "roof": 2,
+        "social": 2,
+        "wash": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "roof": 2,
+        "social": 2,
+        "wash": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "roof": 2,
+        "social": 2,
+        "wash": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "roof": 2,
+        "social": 2,
+        "wash": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "cook": 3,
+        "eatOut": 2,
+        "roof": 2,
+        "social": 2,
+        "wash": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "home": 3,
+        "social": 2,
+        "tv": 3,
+        "wash": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "home": 3,
+        "social": 2,
+        "tv": 3,
+        "wash": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "home": 3,
+        "social": 2,
+        "tv": 3,
+        "wash": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "home": 3,
+        "social": 2,
+        "tv": 3,
+        "wash": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "home": 3,
+        "social": 2,
+        "tv": 3,
+        "wash": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "home": 3,
+        "social": 2,
+        "tv": 3,
+        "wash": 1,
+      },
+    },
+  ],
+  [
+    {
+      "id": "bac-tam",
+      "weights": {
+        "patrol": 7,
+        "post": 13,
+      },
+    },
+    {
+      "id": "lan",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+    {
+      "id": "co-huong",
+      "weights": {
+        "sleep": 1,
+      },
+    },
+  ],
+]
+`;

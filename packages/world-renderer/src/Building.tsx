@@ -1,8 +1,11 @@
 import { use, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import {
+  AnimationMixer,
   BoxGeometry,
   BufferAttribute,
+  ExtrudeGeometry,
+  Shape,
   BufferGeometry,
   CanvasTexture,
   Group,
@@ -11,6 +14,7 @@ import {
   Matrix4,
   Quaternion,
   Vector3,
+  Vector2,
   Color,
   MeshStandardMaterial,
   RepeatWrapping,
@@ -21,7 +25,8 @@ import {
   type Texture,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { AnimationController, assetUrl, instantiate, loadGLTF, type GLTF } from '@scene-kit/character-engine/three';
+import { assetUrl, instantiate, loadGLTF, type GLTF } from '@scene-kit/character-engine/three';
+import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import type { AssetRegistry } from '@scene-kit/asset-core';
 import type { Piece, SignSpec, SlabBox, WorldLayout } from '@scene-kit/world-engine';
 import { Architecture, finishTexture, type ArchPalette } from './Architecture.tsx';
@@ -168,6 +173,16 @@ function Slab({ slab, registry, sideMat, finish }: { slab: SlabBox; registry: As
     return new MeshStandardMaterial({ map: tex('diff', true), normalMap: tex('nor_gl', false), roughnessMap: tex('rough', false), roughness: 1 });
   }, [slab.material, registry, sx, sz, sideMat, finish]);
   const geo = useMemo(() => {
+    if (slab.polygon) {
+      const shape = new Shape(slab.polygon.map(([x, z]) => new Vector2(x - slab.min[0], z - slab.min[2])) as never);
+      for (const hole of slab.holes ?? []) shape.holes.push(new Shape(hole.map(([x, z]) => new Vector2(x - slab.min[0], z - slab.min[2])) as never));
+      const g = new ExtrudeGeometry(shape, { depth: sy, bevelEnabled: false });
+      g.rotateX(Math.PI / 2);
+      g.translate(0, sy / 2, 0);
+      g.clearGroups();
+      g.addGroup(0, g.index?.count ?? g.attributes.position!.count, 0); // ExtrudeGeometry is non-indexed
+      return g;
+    }
     // BoxGeometry has 6 face groups (6 draw calls); reorder to [5 side faces][top] = 2 groups.
     const g = new BoxGeometry(sx, sy, sz);
     const idx = Array.from(g.index!.array);
@@ -245,26 +260,32 @@ function Sign({ sign, atmos }: { sign: SignSpec; atmos: AtmosRef }) {
   );
 }
 
-/** Street lamp bulb, on at dusk (its light comes from the shared light pool, see RoomLights). */
-function ExteriorObject({
-  obj,
-  registry,
-}: {
-  obj: { assetId: string; position: [number, number, number]; rotation?: [number, number, number]; animation?: string };
-  registry: AssetRegistry;
-}) {
-  const entry = registry.get(obj.assetId);
+export function exteriorRenderGroups(layout: WorldLayout, registry: AssetRegistry) {
+  const front: Piece[] = [], back: Piece[] = [];
+  const animated: { piece: Piece; animation?: string }[] = [];
+  for (const [index, obj] of layout.config.exterior.objects.entries()) {
+    const piece = layout.pieces.find((p) => p.key === `ext:${obj.id ?? index}`);
+    if (!piece || piece.assetId.startsWith('proc:') || !registry.has(piece.assetId)) continue;
+    const entry = registry.get(piece.assetId);
+    if (entry.animations.length || entry.skeleton) animated.push({ piece, animation: obj.animation });
+    else (piece.position[2] >= 0 ? front : back).push(piece);
+  }
+  return { front, back, animated };
+}
+
+function ExteriorObject({ piece, animation, registry }: { piece: Piece; animation?: string; registry: AssetRegistry }) {
+  const entry = registry.get(piece.assetId);
   const gltf = use(useMemo(() => loadGLTF(assetUrl(entry.model!)), [entry.model]));
-  const { model, ctrl } = useMemo(() => {
-    const model = instantiate(gltf);
-    const ctrl = new AnimationController(model, gltf.animations);
-    if (obj.animation) ctrl.play(obj.animation as never, { loop: true });
-    else if (gltf.animations.length) ctrl.play(gltf.animations[0]!.name as never, { loop: true });
-    return { model, ctrl };
-  }, [gltf, obj.animation]); // eslint-disable-line react-hooks/exhaustive-deps
-  useFrame((_, dt) => ctrl.mixer.update(dt));
-  const [rx, ry, rz] = obj.rotation ?? [0, 0, 0];
-  return <group position={obj.position} rotation={[rx, ry, rz]}><primitive object={model} /></group>;
+  const { model, mixer } = useMemo(() => {
+    const model = cloneSkinned(gltf.scene);
+    const mixer = new AnimationMixer(model);
+    const clip = gltf.animations.find((clip) => clip.name === animation) ?? gltf.animations.find((clip) => entry.animations.find((item) => item.name === clip.name)?.canonical === 'idle') ?? gltf.animations[0];
+    if (clip) mixer.clipAction(clip).play();
+    return { model, mixer };
+  }, [gltf, animation]);
+  useEffect(() => () => { mixer.stopAllAction(); mixer.uncacheRoot(model); }, [mixer, model]);
+  useFrame((_, dt) => mixer.update(dt));
+  return <group position={piece.position} rotation={piece.rotation} scale={piece.scale}><primitive object={model} /></group>;
 }
 
 function StreetLight({ l, atmos }: { l: { position: [number, number, number]; color: string; intensity: number; distance: number }; atmos: AtmosRef }) {
@@ -474,6 +495,7 @@ export function Building({
   // Cut slab edges: light concrete for procedural buildings (no heavy dark outlines); slate for the legacy shell.
   const structureMat = useMemo(() => new MeshStandardMaterial({ color: layout.architecture ? arch.slabEdge : STRUCTURE, roughness: 0.85 }), [layout, arch]);
   const ground = layout.config.exterior.ground;
+  const exterior = useMemo(() => exteriorRenderGroups(layout, registry), [layout, registry]);
   const wetMats = useMemo(
     () => [new MeshStandardMaterial({ color: ground?.color ?? '#6f7a62', roughness: 1 }), new MeshStandardMaterial({ color: SIDEWALK, roughness: 0.95 })],
     [ground],
@@ -582,7 +604,7 @@ export function Building({
         <StaticBatch
           layout={layout}
           batchKey="exterior:front"
-          pieces={layout.pieces.filter((p) => p.floorId === null && p.position[2] >= 0 && !p.assetId.startsWith('proc:'))}
+          pieces={exterior.front}
           registry={registry}
         />
       )}
@@ -590,18 +612,18 @@ export function Building({
         <StaticBatch
           layout={layout}
           batchKey="exterior:back"
-          pieces={layout.pieces.filter((p) => p.floorId === null && p.position[2] < 0 && !p.assetId.startsWith('proc:'))}
+          pieces={exterior.back}
           registry={registry}
         />
       </group>
       {layout.config.exterior.lights.map((l, i) => (
         <StreetLight key={i} l={l} atmos={atmos} />
       ))}
-      {layout.config.exterior.objects
-        .filter((o) => !o.assetId.startsWith('proc:') && registry.has(o.assetId))
-        .map((o, i) => (
-          <ExteriorObject key={i} obj={o} registry={registry} />
-        ))}
+      {!isolate && exterior.animated.map(({ piece, animation }) => (
+        <group key={piece.key} visible={piece.position[2] >= 0 || cutAt < 0}>
+          <ExteriorObject piece={piece} animation={animation} registry={registry} />
+        </group>
+      ))}
       {!isolate && ground && (
         // Ground starts just behind the skyline: with an elevated ortho camera, ground far behind the building would fill the sky.
         <mesh

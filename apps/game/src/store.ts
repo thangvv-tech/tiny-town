@@ -53,11 +53,12 @@ export interface UiState {
 }
 
 const params = new URLSearchParams(location.search);
+const visual = params.get('visual') === '1';
 
 export const useUi = create<UiState>((set) => ({
   presentation: params.get('mode') === 'obs',
   // OBS mode defaults to the auto director; editor defaults to the full-building view.
-  cameraMode: (params.get('camera') as CameraMode) ?? (params.get('mode') === 'obs' ? 'auto' : 'building'),
+  cameraMode: (params.get('camera') as CameraMode) ?? (visual ? 'building' : params.get('mode') === 'obs' ? 'auto' : 'building'),
   focusFloor: params.get('floor'),
   focusRoom: params.get('room'),
   focusApartment: params.get('apartment') ? (params.get('apartment')!.startsWith('apt-') ? params.get('apartment') : `apt-${params.get('apartment')}`) : null,
@@ -69,9 +70,9 @@ export const useUi = create<UiState>((set) => ({
   showNav: params.has('nav'),
   hourOverride: params.has('hour') ? Number(params.get('hour')) : null,
   liveEnabled: params.get('live') !== 'off',
-  quality: (['low', 'medium', 'high'] as const).find((q) => q === params.get('quality')) ?? AUTO_QUALITY.start,
-  autoQuality: !['low', 'medium', 'high'].includes(params.get('quality') ?? ''),
-  weatherOverride: params.get('weather') === 'rain' || params.get('weather') === 'clear' ? (params.get('weather') as Weather) : null,
+  quality: visual ? 'medium' : (['low', 'medium', 'high'] as const).find((q) => q === params.get('quality')) ?? AUTO_QUALITY.start,
+  autoQuality: !visual && !['low', 'medium', 'high'].includes(params.get('quality') ?? ''),
+  weatherOverride: visual ? 'clear' : params.get('weather') === 'rain' || params.get('weather') === 'clear' ? (params.get('weather') as Weather) : null,
   selectedRoom: null,
   server: 'connecting',
   safeFrame: false,

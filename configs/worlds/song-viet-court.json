@@ -1,0 +1,1092 @@
+{
+  "id": "song-viet-court",
+  "name": "Sông Việt Court",
+  "construction": "procedural",
+  "module": {
+    "width": 2,
+    "wall": "architecture.kenney-furniture.wall",
+    "window": "architecture.kenney-furniture.wall-window",
+    "doorway": "architecture.kenney-furniture.wall-doorway",
+    "door": "architecture.kenney-furniture.doorway-front",
+    "floorTile": "architecture.kenney-furniture.floor-full",
+    "slabMaterial": "materials.polyhaven.concrete-floor-02"
+  },
+  "laneZ": 1,
+  "cutaway": "front",
+  "structure": {
+    "exteriorWall": 0.22,
+    "interiorWall": 0.12,
+    "parapet": 1,
+    "railing": 1.05,
+    "stairLanding": 1.2,
+    "stairMidLanding": 1,
+    "stairWidth": 0.8,
+    "stairRiser": 0.17
+  },
+  "props": {},
+  "buildings": [
+    {
+      "id": "site",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "building-a",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": 0
+    },
+    {
+      "id": "building-b",
+      "origin": [
+        20,
+        0,
+        0
+      ],
+      "rotation": 90
+    }
+  ],
+  "templates": {
+    "studio": {
+      "label": "Studio hiên",
+      "width": 3,
+      "depth": 4.2,
+      "paints": [
+        "#e6dccb",
+        "#efd6aa"
+      ],
+      "rooms": [
+        {
+          "key": "main",
+          "type": "studio",
+          "x": 0,
+          "z": 0,
+          "w": 3,
+          "d": 4.2,
+          "laneZ": 0.7,
+          "objects": [],
+          "lights": []
+        }
+      ],
+      "doors": [],
+      "entrance": {
+        "room": "main",
+        "at": 1.75,
+        "style": "wood"
+      }
+    },
+    "oneBed": {
+      "label": "Căn một phòng",
+      "width": 3.5,
+      "depth": 4.2,
+      "paints": [
+        "#e6dccb",
+        "#efd6aa"
+      ],
+      "rooms": [
+        {
+          "key": "main",
+          "type": "studio",
+          "x": 0,
+          "z": 0,
+          "w": 3.5,
+          "d": 4.2,
+          "laneZ": 0.7,
+          "objects": [],
+          "lights": []
+        }
+      ],
+      "doors": [],
+      "entrance": {
+        "room": "main",
+        "at": 1.75,
+        "style": "wood"
+      }
+    },
+    "family": {
+      "label": "Căn gia đình",
+      "width": 3.5,
+      "depth": 4.2,
+      "paints": [
+        "#e6dccb",
+        "#efd6aa"
+      ],
+      "rooms": [
+        {
+          "key": "main",
+          "type": "studio",
+          "x": 0,
+          "z": 0,
+          "w": 3.5,
+          "d": 4.2,
+          "laneZ": 0.7,
+          "objects": [],
+          "lights": []
+        }
+      ],
+      "doors": [],
+      "entrance": {
+        "room": "main",
+        "at": 1.75,
+        "style": "wood"
+      }
+    }
+  },
+  "verticalLinks": [
+    {
+      "id": "a-lift",
+      "type": "elevator",
+      "shaft": [
+        [
+          7,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "floors": [
+        "a-1",
+        "a-2",
+        "a-3",
+        "a-4"
+      ],
+      "doorEdge": 0,
+      "waitSeconds": 2,
+      "secondsPerFloor": 4
+    },
+    {
+      "id": "b-stairs",
+      "type": "stairs",
+      "floors": [
+        "b-1",
+        "b-2"
+      ],
+      "stairwell": "b-stairs"
+    }
+  ],
+  "floors": [
+    {
+      "id": "site",
+      "buildingId": "site",
+      "elevation": 0,
+      "height": 3.4,
+      "slab": 0.2,
+      "rooms": [
+        {
+          "id": "site-courtyard",
+          "type": "terrace",
+          "position": [
+            0,
+            0,
+            -8
+          ],
+          "size": [
+            20,
+            0.2,
+            8
+          ],
+          "laneZ": 4,
+          "edges": {
+            "front": "railing"
+          },
+          "objects": [],
+          "lights": []
+        },
+        {
+          "id": "site-street",
+          "type": "terrace",
+          "position": [
+            -4,
+            0,
+            -14
+          ],
+          "size": [
+            32,
+            2.8,
+            6
+          ],
+          "laneZ": 3,
+          "edges": {},
+          "objects": [],
+          "lights": []
+        }
+      ],
+      "doors": [
+        {
+          "id": "court-street",
+          "between": [
+            "site-courtyard",
+            "site-street"
+          ],
+          "at": 8,
+          "width": 2,
+          "style": "opening"
+        },
+        {
+          "id": "court-a-door",
+          "between": [
+            "site-courtyard",
+            "a-lobby"
+          ],
+          "at": 4,
+          "width": 1.2,
+          "style": "gate"
+        },
+        {
+          "id": "court-b-door",
+          "between": [
+            "site-courtyard",
+            "b-lobby"
+          ],
+          "at": -3,
+          "width": 1.2,
+          "style": "gate"
+        }
+      ]
+    },
+    {
+      "id": "a-1",
+      "buildingId": "building-a",
+      "elevation": 0,
+      "height": 3.4,
+      "slab": 0.2,
+      "rooms": [
+        {
+          "id": "a-lobby",
+          "type": "lobby",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            10,
+            2.8,
+            2
+          ],
+          "laneZ": 1,
+          "edges": {},
+          "objects": [],
+          "lights": []
+        },
+        {
+          "id": "a-shop",
+          "type": "shop",
+          "position": [
+            0,
+            0,
+            2
+          ],
+          "size": [
+            4,
+            2.8,
+            4.2
+          ],
+          "laneZ": 1,
+          "edges": {},
+          "objects": [],
+          "lights": []
+        }
+      ],
+      "doors": [
+        {
+          "id": "a-lobby-shop",
+          "between": [
+            "a-lobby",
+            "a-shop"
+          ],
+          "at": 2,
+          "style": "opening"
+        }
+      ]
+    },
+    {
+      "id": "a-2",
+      "buildingId": "building-a",
+      "elevation": 3.4,
+      "height": 3,
+      "slab": 0.2,
+      "voids": [
+        {
+          "id": "a-light-well",
+          "polygon": [
+            [
+              5,
+              4.8
+            ],
+            [
+              6.5,
+              4.8
+            ],
+            [
+              6.5,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "spansFloors": [
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        }
+      ],
+      "rooms": [
+        {
+          "id": "a-gallery-2",
+          "type": "corridor",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            10,
+            2.8,
+            2
+          ],
+          "laneZ": 1,
+          "edges": {
+            "front": "railing"
+          },
+          "objects": [],
+          "lights": []
+        }
+      ],
+      "units": [
+        {
+          "id": "a-201",
+          "template": "studio",
+          "x": 0,
+          "z": 2,
+          "entranceTo": "a-gallery-2"
+        },
+        {
+          "id": "a-202",
+          "template": "oneBed",
+          "x": 3.5,
+          "z": 2,
+          "entranceTo": "a-gallery-2"
+        }
+      ],
+      "doors": []
+    },
+    {
+      "id": "a-3",
+      "buildingId": "building-a",
+      "elevation": 6.4,
+      "height": 3,
+      "slab": 0.2,
+      "voids": [
+        {
+          "id": "a-light-well",
+          "polygon": [
+            [
+              5,
+              4.8
+            ],
+            [
+              6.5,
+              4.8
+            ],
+            [
+              6.5,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "spansFloors": [
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        }
+      ],
+      "rooms": [
+        {
+          "id": "a-gallery-3",
+          "type": "corridor",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            10,
+            2.8,
+            2
+          ],
+          "laneZ": 1,
+          "edges": {
+            "front": "railing"
+          },
+          "objects": [],
+          "lights": []
+        }
+      ],
+      "units": [
+        {
+          "id": "a-301",
+          "template": "family",
+          "x": 0,
+          "z": 2,
+          "entranceTo": "a-gallery-3"
+        }
+      ],
+      "doors": []
+    },
+    {
+      "id": "a-4",
+      "buildingId": "building-a",
+      "elevation": 9.4,
+      "height": 3,
+      "slab": 0.2,
+      "voids": [
+        {
+          "id": "a-light-well",
+          "polygon": [
+            [
+              5,
+              4.8
+            ],
+            [
+              6.5,
+              4.8
+            ],
+            [
+              6.5,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "spansFloors": [
+            "a-2",
+            "a-3",
+            "a-4"
+          ]
+        }
+      ],
+      "rooms": [
+        {
+          "id": "a-gallery-4",
+          "type": "corridor",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            10,
+            2.8,
+            2
+          ],
+          "laneZ": 1,
+          "edges": {
+            "front": "railing"
+          },
+          "objects": [],
+          "lights": []
+        },
+        {
+          "id": "a-angled-room",
+          "type": "office",
+          "position": [
+            0,
+            0,
+            2
+          ],
+          "size": [
+            3,
+            2.8,
+            2
+          ],
+          "laneZ": 1,
+          "edges": {},
+          "objects": [],
+          "lights": [],
+          "polygon": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              3.3
+            ]
+          ]
+        }
+      ],
+      "units": [
+        {
+          "id": "a-401",
+          "template": "family",
+          "x": 3.5,
+          "z": 2,
+          "entranceTo": "a-gallery-4"
+        }
+      ],
+      "doors": [
+        {
+          "id": "a-gallery-angle",
+          "between": [
+            "a-gallery-4",
+            "a-angled-room"
+          ],
+          "at": 1.5,
+          "style": "wood"
+        }
+      ]
+    },
+    {
+      "id": "b-1",
+      "buildingId": "building-b",
+      "elevation": 0,
+      "height": 3.4,
+      "slab": 0.2,
+      "rooms": [
+        {
+          "id": "b-lobby",
+          "type": "lobby",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            6,
+            2.8,
+            3
+          ],
+          "laneZ": 1,
+          "edges": {},
+          "objects": [],
+          "lights": []
+        },
+        {
+          "id": "b-balcony",
+          "type": "balcony",
+          "position": [
+            0,
+            0,
+            3
+          ],
+          "size": [
+            6,
+            2.8,
+            1.2
+          ],
+          "laneZ": 0.6,
+          "edges": {
+            "front": "railing",
+            "left": "railing",
+            "right": "railing"
+          },
+          "objects": [],
+          "lights": []
+        },
+        {
+          "id": "b-stair-1",
+          "type": "stairwell",
+          "position": [
+            6,
+            0,
+            0
+          ],
+          "size": [
+            6,
+            2.8,
+            5.2
+          ],
+          "laneZ": 1.2,
+          "edges": {},
+          "objects": [],
+          "lights": [],
+          "stairwell": "b-stairs"
+        }
+      ],
+      "doors": [
+        {
+          "id": "b-lobby-balcony",
+          "between": [
+            "b-lobby",
+            "b-balcony"
+          ],
+          "at": 3,
+          "style": "opening"
+        },
+        {
+          "id": "b-lobby-stair",
+          "between": [
+            "b-lobby",
+            "b-stair-1"
+          ],
+          "at": 1.5,
+          "style": "opening"
+        }
+      ]
+    },
+    {
+      "id": "b-2",
+      "buildingId": "building-b",
+      "elevation": 3.4,
+      "height": 3,
+      "slab": 0.2,
+      "rooms": [
+        {
+          "id": "b-corridor-2",
+          "type": "corridor",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            6,
+            2.8,
+            2
+          ],
+          "laneZ": 1,
+          "edges": {
+            "front": "railing"
+          },
+          "objects": [],
+          "lights": []
+        },
+        {
+          "id": "b-stair-2",
+          "type": "stairwell",
+          "position": [
+            6,
+            0,
+            0
+          ],
+          "size": [
+            6,
+            2.8,
+            5.2
+          ],
+          "laneZ": 1.2,
+          "edges": {},
+          "objects": [],
+          "lights": [],
+          "stairwell": "b-stairs"
+        }
+      ],
+      "units": [
+        {
+          "id": "b-201",
+          "template": "studio",
+          "x": 0,
+          "z": 2,
+          "entranceTo": "b-corridor-2"
+        },
+        {
+          "id": "b-202",
+          "template": "studio",
+          "x": 3,
+          "z": 2,
+          "entranceTo": "b-corridor-2"
+        }
+      ],
+      "doors": [
+        {
+          "id": "b-corridor-stair",
+          "between": [
+            "b-corridor-2",
+            "b-stair-2"
+          ],
+          "at": 1,
+          "style": "opening"
+        }
+      ]
+    }
+  ],
+  "wallOverrides": [
+    {
+      "rooms": [
+        "b-lobby",
+        "b-balcony"
+      ],
+      "thickness": 0.32,
+      "kind": "railing"
+    }
+  ],
+  "entry": "site-courtyard",
+  "exits": [
+    "site-street"
+  ],
+  "simulation": {
+    "visitorHome": "a-lobby",
+    "visitorGreeting": "Chào sân chung",
+    "guardPatrol": [
+      "site-courtyard",
+      "a-lobby",
+      "b-lobby"
+    ]
+  },
+  "exterior": {
+    "ground": {
+      "size": [
+        36,
+        26
+      ],
+      "color": "#c9b994"
+    },
+    "objects": [],
+    "lights": [],
+    "neighbors": [],
+    "spots": [
+      {
+        "id": "main-gate",
+        "position": [
+          8,
+          0,
+          -14
+        ],
+        "links": [
+          "site-street"
+        ]
+      }
+    ],
+    "street": {
+      "courtyard": 8,
+      "sidewalk": 2.4,
+      "road": 7.2
+    }
+  },
+  "camera": {
+    "elevationDeg": 26,
+    "yawDeg": -35,
+    "distance": 72,
+    "views": {
+      "building": {
+        "padding": 1.2
+      },
+      "exterior": {
+        "padding": 1.16
+      }
+    }
+  },
+  "lighting": {
+    "keyframes": [
+      {
+        "hour": 0,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 0.5,
+          "elevation": 38,
+          "azimuth": 39
+        },
+        "hemi": {
+          "sky": "#30456b",
+          "ground": "#141b26",
+          "intensity": 0.35
+        },
+        "env": 0.1,
+        "sky": "#0b1422",
+        "horizon": "#1c2c40",
+        "fog": "#121d29",
+        "interior": 1,
+        "exposure": 1.1
+      },
+      {
+        "hour": 4.5,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 0.4,
+          "elevation": 26,
+          "azimuth": 14
+        },
+        "hemi": {
+          "sky": "#2e4166",
+          "ground": "#141b26",
+          "intensity": 0.33
+        },
+        "env": 0.1,
+        "sky": "#0e1828",
+        "horizon": "#23344c",
+        "fog": "#141f2c",
+        "interior": 1,
+        "exposure": 1.1
+      },
+      {
+        "hour": 5,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 0.12,
+          "elevation": 10,
+          "azimuth": -36
+        },
+        "hemi": {
+          "sky": "#3b4a72",
+          "ground": "#1a1d2a",
+          "intensity": 0.34
+        },
+        "env": 0.12,
+        "sky": "#1d2a48",
+        "horizon": "#5d5a7e",
+        "fog": "#2a2c40",
+        "interior": 0.98,
+        "exposure": 1.09
+      },
+      {
+        "hour": 5.5,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 0.35,
+          "elevation": 2,
+          "azimuth": -64
+        },
+        "hemi": {
+          "sky": "#6c6f9e",
+          "ground": "#2e2836",
+          "intensity": 0.38
+        },
+        "env": 0.18,
+        "sky": "#33476f",
+        "horizon": "#c48a8a",
+        "fog": "#6a5868",
+        "interior": 0.9,
+        "exposure": 1.06
+      },
+      {
+        "hour": 6,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 1,
+          "elevation": 6,
+          "azimuth": -58
+        },
+        "hemi": {
+          "sky": "#a7a6c8",
+          "ground": "#4a3a3c",
+          "intensity": 0.42
+        },
+        "env": 0.26,
+        "sky": "#5574a6",
+        "horizon": "#ffb07a",
+        "fog": "#d39c88",
+        "interior": 0.65,
+        "exposure": 1
+      },
+      {
+        "hour": 6.75,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 1.8,
+          "elevation": 14,
+          "azimuth": -48
+        },
+        "hemi": {
+          "sky": "#c4cde6",
+          "ground": "#6a5546",
+          "intensity": 0.42
+        },
+        "env": 0.34,
+        "sky": "#679ad0",
+        "horizon": "#ffd6ad",
+        "fog": "#e2c8b4",
+        "interior": 0.4,
+        "exposure": 0.93
+      },
+      {
+        "hour": 8,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 2.6,
+          "elevation": 30,
+          "azimuth": -31
+        },
+        "hemi": {
+          "sky": "#cfe0f2",
+          "ground": "#8a7458",
+          "intensity": 0.4
+        },
+        "env": 0.4,
+        "sky": "#6fa6d6",
+        "horizon": "#d8e6ee",
+        "fog": "#cfdde6",
+        "interior": 0.2,
+        "exposure": 0.88
+      },
+      {
+        "hour": 13,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 3,
+          "elevation": 42,
+          "azimuth": 19
+        },
+        "hemi": {
+          "sky": "#d6e6f5",
+          "ground": "#8f7a5e",
+          "intensity": 0.4
+        },
+        "env": 0.45,
+        "sky": "#5f9fd8",
+        "horizon": "#d5e7f2",
+        "fog": "#cfe1ec",
+        "interior": 0.15,
+        "exposure": 0.88
+      },
+      {
+        "hour": 16.5,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 2.7,
+          "elevation": 28,
+          "azimuth": 59
+        },
+        "hemi": {
+          "sky": "#e6dccf",
+          "ground": "#7d6650",
+          "intensity": 0.45
+        },
+        "env": 0.45,
+        "sky": "#6a9bd0",
+        "horizon": "#f0d6b6",
+        "fog": "#e6d0b8",
+        "interior": 0.25,
+        "exposure": 0.88
+      },
+      {
+        "hour": 17.75,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 2,
+          "elevation": 14,
+          "azimuth": 74
+        },
+        "hemi": {
+          "sky": "#f0c4a0",
+          "ground": "#6e5440",
+          "intensity": 0.48
+        },
+        "env": 0.4,
+        "sky": "#7a8fc0",
+        "horizon": "#f8b98a",
+        "fog": "#e8b894",
+        "interior": 0.5,
+        "exposure": 0.9
+      },
+      {
+        "hour": 18.5,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 0.9,
+          "elevation": 5,
+          "azimuth": 86
+        },
+        "hemi": {
+          "sky": "#a98aa8",
+          "ground": "#3e2e38",
+          "intensity": 0.42
+        },
+        "env": 0.28,
+        "sky": "#4a5288",
+        "horizon": "#e88f72",
+        "fog": "#8a6070",
+        "interior": 0.8,
+        "exposure": 1
+      },
+      {
+        "hour": 19.25,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 0.3,
+          "elevation": 1,
+          "azimuth": 92
+        },
+        "hemi": {
+          "sky": "#4e5288",
+          "ground": "#221c2a",
+          "intensity": 0.38
+        },
+        "env": 0.18,
+        "sky": "#25305a",
+        "horizon": "#8a6680",
+        "fog": "#3a3450",
+        "interior": 0.95,
+        "exposure": 1.07
+      },
+      {
+        "hour": 20,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 0.4,
+          "elevation": 24,
+          "azimuth": 54
+        },
+        "hemi": {
+          "sky": "#33476e",
+          "ground": "#161c28",
+          "intensity": 0.35
+        },
+        "env": 0.12,
+        "sky": "#121c30",
+        "horizon": "#2a3a56",
+        "fog": "#141f2c",
+        "interior": 1,
+        "exposure": 1.1
+      },
+      {
+        "hour": 21,
+        "sun": {
+          "color": "#ffd09a",
+          "intensity": 0.5,
+          "elevation": 38,
+          "azimuth": 34
+        },
+        "hemi": {
+          "sky": "#30456b",
+          "ground": "#141b26",
+          "intensity": 0.35
+        },
+        "env": 0.1,
+        "sky": "#0d1624",
+        "horizon": "#1f3044",
+        "fog": "#121d29",
+        "interior": 1,
+        "exposure": 1.1
+      }
+    ]
+  }
+}

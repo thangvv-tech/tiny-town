@@ -1,0 +1,23 @@
+{
+  "$comment": "Song Viet Court sends residents between both buildings. Conditions prove target scheduling, rain-market routes, and elevator travel.",
+  "doors": { "openSeconds": 0.45, "holdSeconds": 1.4, "reach": 1.3 },
+  "activities": {
+    "home": { "scope": "home", "actions": ["sit", "look"], "duration": [8, 16] },
+    "shop": { "scope": "public", "target": { "spaceKind": "shop" }, "duration": [6, 12] },
+    "courtyard": { "scope": "public", "target": { "room": "site-courtyard" }, "duration": [4, 8] },
+    "visit-a-unit": { "scope": "public", "target": { "building": "building-a" }, "duration": [5, 10], "when": { "time": [17, 24], "probability": 1 } },
+    "market": { "scope": "public", "target": { "unit": "a-401" }, "duration": [5, 10], "when": { "event": "market", "probability": 1 } },
+    "lift-to-court": { "scope": "public", "target": { "node": "a-lift:a-4" }, "duration": [4, 8], "when": { "time": [7, 17], "probability": 1 } },
+    "balcony": { "scope": "public", "target": { "room": "b-lobby" }, "duration": [4, 8] }
+  },
+  "schedules": {
+    "resident": [
+      { "from": 0, "to": 7, "weights": { "home": 1 } },
+      { "from": 7, "to": 12, "weights": { "shop": 2, "courtyard": 2, "market": 1, "lift-to-court": 3 } },
+      { "from": 12, "to": 17, "weights": { "home": 2, "shop": 2, "courtyard": 2, "lift-to-court": 3 } },
+      { "from": 17, "to": 24, "weights": { "home": 2, "visit-a-unit": 3, "courtyard": 2 } }
+    ],
+    "guard": [{ "from": 0, "to": 24, "weights": { "courtyard": 1 } }],
+    "visitor": [{ "from": 0, "to": 24, "weights": { "shop": 1 } }]
+  }
+}

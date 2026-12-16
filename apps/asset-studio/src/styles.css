@@ -390,3 +390,39 @@ tr.q-missing td:nth-child(2) {
   padding: var(--s5);
   color: var(--red);
 }
+
+/* Configured world editor: compiled topology is source of every plan mark. */
+.configured-editor {
+  display: grid;
+  grid-template-columns: 220px minmax(420px, 1fr) 260px;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+.configured-tree,
+.configured-inspector {
+  overflow: auto;
+  padding: var(--s3);
+  background: var(--ink-800);
+}
+.configured-tree { border-right: 1px solid var(--line); }
+.configured-inspector { border-left: 1px solid var(--line); }
+.configured-tree label,
+.configured-inspector label,
+.configured-tree button,
+.configured-inspector button { display: block; width: 100%; margin: 4px 0; text-align: left; }
+.configured-tree select,
+.configured-inspector input { width: 100%; }
+.tree-floor { display: grid; margin: 4px 0 8px 12px; }
+.tree-room { margin-left: 12px !important; color: var(--text-dim); }
+.configured-main { overflow: hidden; padding: var(--s3); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--s3); }
+.configured-main > .row { grid-column: 1 / -1; margin: 0; }
+.configured-plan { min-height: 0; height: calc(100vh - 112px); background: var(--ink-900); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s2); }
+.configured-plan svg { display: block; width: 100%; height: calc(100% - 32px); touch-action: none; }
+.plan-label { fill: #f2e4cd; font: 700 .32px var(--font-ui); pointer-events: none; paint-order: stroke; stroke: #121d29; stroke-width: .04px; }
+.configured-preview { position: relative; height: calc(100vh - 112px); margin: 0; overflow: hidden; border-radius: var(--r-md); background: var(--ink-900); }
+.preview-title { position: absolute; z-index: 1; top: var(--s2); left: var(--s2); color: var(--text); font-size: var(--fs-sm); pointer-events: none; }
+.configured-preview canvas { display: block; width: 100% !important; height: 100% !important; }
+.diagnostic { color: #ffd3d0; border-color: rgba(209, 108, 104, .6); white-space: normal; }
+.configured-inspector textarea { width: 100%; min-height: 100px; margin-top: var(--s3); background: var(--ink-900); color: var(--text); }
+@media (max-width: 900px) { .configured-editor { grid-template-columns: 180px minmax(360px, 1fr); } .configured-inspector { grid-column: 1 / -1; max-height: 220px; border-left: 0; border-top: 1px solid var(--line); } }

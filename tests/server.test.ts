@@ -30,6 +30,15 @@ describe('server', () => {
     expect((await app.inject('/api/snapshots/latest?worldId=nope')).statusCode).toBe(404);
   });
 
+  it('saves a validated world draft separately from production configuration', async () => {
+    const world = configuredWorld();
+    const put = await app.inject({ method: 'PUT', url: '/api/world-drafts/preview-1', payload: { world, expectedRevision: null } });
+    expect(put.statusCode).toBe(200);
+    expect(put.json().revision).toBe(1);
+    expect((await app.inject('/api/world-drafts/preview-1')).json().world.id).toBe(world.id);
+    expect((await app.inject({ method: 'PUT', url: '/api/world-drafts/preview-1', payload: { world, expectedRevision: null } })).statusCode).toBe(409);
+  });
+
   it('persists prefab updates and rejects invalid prefab requests', async () => {
     const prefab = { label: 'Studio', width: 4, depth: 4, rooms: [{ key: 'main', type: 'living', x: 0, z: 0, w: 4, d: 4 }], entrance: { room: 'main', at: 2 } };
     expect((await app.inject('/api/prefabs/flat-1')).statusCode).toBe(404);

@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-const gameConfig = JSON.parse(readFileSync(new URL('../../configs/game.json', import.meta.url), 'utf8')) as { brand: { name: string } };
+const gameConfig = JSON.parse(readFileSync(new URL('../../configs/game.json', import.meta.url), 'utf8')) as { brand: { name: string }; residents: Record<string, string> };
+const kttResidents = JSON.parse(readFileSync(new URL(`../../configs/characters/${gameConfig.residents['ktt-404']}.json`, import.meta.url), 'utf8')) as { residents: { role: string }[] };
+const expectedGuards = kttResidents.residents.filter((resident) => resident.role === 'guard').length;
 const worldConfig = JSON.parse(readFileSync(new URL('../../configs/worlds/ktt-404.json', import.meta.url), 'utf8')) as {
   id: string;
   floors: { units?: { id: string; label?: string }[] }[];
@@ -19,7 +21,7 @@ test('configured world renders, residents simulate, OBS mode hides editor UI', a
     return { agents: w.sim.agents.length, guards: w.sim.agents.filter((a) => a.role === 'guard').length, pieces: w.layout.pieces.length };
   });
   expect(info.agents).toBeGreaterThanOrEqual(6);
-  expect(info.guards).toBe(1);
+  expect(info.guards).toBe(expectedGuards);
   expect(info.pieces).toBeGreaterThan(100);
   await expect(page.getByTestId('panel')).toBeVisible();
   // Operator Studio: hierarchy selection drives camera + inspector.
@@ -94,7 +96,7 @@ test('asset studio: search, preview, character generator round-trip, report', as
 
 test('world editor compiles session prefab and loads asset thumbnails', async ({ page }) => {
   await page.goto('http://localhost:5174/');
-  await page.getByRole('button', { name: 'World Editor' }).click();
+  await page.getByRole('button', { name: 'Prefab Editor' }).click();
   const thumbs = page.locator('img').filter({ has: page.locator('xpath=..') });
   await expect(page.locator('img').first()).toBeVisible();
   const dimensions = await page.locator('img').evaluateAll((images) => images.slice(0, 5).map((image) => { const img = image as HTMLImageElement; return { complete: img.complete, width: img.naturalWidth, height: img.naturalHeight }; }));
@@ -117,15 +119,41 @@ test('world editor compiles session prefab and loads asset thumbnails', async ({
   await expect(page.getByLabel('X (m):')).toHaveValue('0.75');
 });
 
+test('configured world editor draws compiled plan and reports overlap', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('http://localhost:5174/');
+  await page.getByRole('button', { name: 'World Editor' }).click();
+  await expect(page.getByLabel('Floor', { exact: true })).toBeVisible();
+  const plan = page.getByTestId('configured-world-plan');
+  const wallCount = await plan.getByTestId('plan-wall').count();
+  expect(wallCount).toBeGreaterThan(0);
+  await expect(plan.getByText(`${wallCount} compiled walls`)).toBeVisible();
+  await expect(page.getByTestId('configured-world-preview').locator('canvas')).toBeVisible();
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: 'docs/screenshots/editor-plan.png' });
+  const rooms = plan.locator('[data-testid^="plan-room-"]');
+  const source = rooms.nth(1);
+  const target = rooms.nth(2);
+  const sourceBox = await source.boundingBox();
+  const targetBox = await target.boundingBox();
+  await page.mouse.move(sourceBox!.x + sourceBox!.width / 2, sourceBox!.y + sourceBox!.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(targetBox!.x + targetBox!.width / 2, targetBox!.y + targetBox!.height / 2);
+  await page.mouse.up();
+  await expect(page.getByTestId('world-diagnostics')).toContainText('overlap');
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: 'docs/screenshots/editor-overlap.png' });
+});
+
 test('world editor previews every built-in prefab in 3D', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('http://localhost:5174/');
-  await page.getByRole('button', { name: 'World Editor' }).click();
+  await page.getByRole('button', { name: 'Prefab Editor' }).click();
   const selector = page.getByLabel('Select Prefab');
   const names = await selector.locator('option').evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
   await page.getByRole('button', { name: '3D Day' }).click();
-  for (const name of names) {
+  for (const name of names.filter((name) => !name.startsWith('custom-'))) {
     await selector.selectOption(name);
     await expect(page.getByTestId('shared-world-renderer'), name).toHaveAttribute('data-render-ready', 'true', { timeout: 30000 });
     await expect(page.getByTestId('shared-world-renderer').locator('canvas'), name).toBeVisible();
@@ -139,7 +167,7 @@ test('world editor previews every built-in prefab in 3D', async ({ page }) => {
 
 test('world editor moves furniture in room-local coordinates', async ({ page }) => {
   await page.goto('http://localhost:5174/');
-  await page.getByRole('button', { name: 'World Editor' }).click();
+  await page.getByRole('button', { name: 'Prefab Editor' }).click();
   await page.locator('text=bed-single').first().click();
   await expect(page.getByLabel('X (m):', { exact: true })).toHaveValue('0.75');
   const object = page.locator('svg title').filter({ hasText: 'bed-single' }).locator('..');
@@ -155,7 +183,7 @@ test('world editor moves furniture in room-local coordinates', async ({ page }) 
 
 test('world editor retains unsaved prefab edits when switching', async ({ page }) => {
   await page.goto('http://localhost:5174/');
-  await page.getByRole('button', { name: 'World Editor' }).click();
+  await page.getByRole('button', { name: 'Prefab Editor' }).click();
   await page.getByRole('button', { name: '+ New Prefab' }).click();
   const selector = page.getByLabel('Select Prefab');
   const name = await selector.inputValue();
@@ -169,7 +197,7 @@ test('editor reloads server prefab in a fresh browser context', async ({ browser
   const first = await browser.newContext();
   const page = await first.newPage();
   await page.goto('http://localhost:5174/');
-  await page.getByRole('button', { name: 'World Editor' }).click();
+  await page.getByRole('button', { name: 'Prefab Editor' }).click();
   await page.getByRole('button', { name: '+ New Prefab' }).click();
   const name = await page.getByLabel('Select Prefab').inputValue();
   await page.getByRole('button', { name: 'Save Prefab' }).click();
@@ -177,7 +205,7 @@ test('editor reloads server prefab in a fresh browser context', async ({ browser
   const second = await browser.newContext();
   const other = await second.newPage();
   await other.goto('http://localhost:5174/');
-  await other.getByRole('button', { name: 'World Editor' }).click();
+  await other.getByRole('button', { name: 'Prefab Editor' }).click();
   await expect(other.getByLabel('Select Prefab').locator('option', { hasText: name })).toHaveCount(1);
   await other.getByLabel('Select Prefab').selectOption(name);
   await expect(other.getByLabel('w (m):')).toHaveValue('6.4');
@@ -187,7 +215,7 @@ test('editor reloads server prefab in a fresh browser context', async ({ browser
 
 test('saved prefab loads into a separate game with a navigating resident', async ({ page }) => {
   await page.goto('http://localhost:5174/');
-  await page.getByRole('button', { name: 'World Editor' }).click();
+  await page.getByRole('button', { name: 'Prefab Editor' }).click();
   await page.getByRole('button', { name: 'Save Prefab' }).click();
   await expect(page.getByText('Saved "golden-one-bedroom-v1"', { exact: false })).toBeVisible();
   await page.goto('http://localhost:5173/?prefab=golden-one-bedroom-v1&live=off');

@@ -1,28 +1,8 @@
 import { Color } from 'three';
 import { hashString } from '@scene-kit/asset-core';
+import type { LightingConfig, LightingKeyframe } from '@scene-kit/world-engine';
 
-export interface LightKey {
-  hour: number;
-  sun: { color: string; intensity: number; elevation: number; azimuth: number };
-  hemi: { sky: string; ground: string; intensity: number };
-  env: number;
-  sky: string;
-  horizon?: string;
-  fog: string;
-  interior: number;
-  exposure: number;
-}
-export interface LightingConfig {
-  hdri: { day: string; night: string; studio: string };
-  shadows: { enabled: boolean; mapSize: number };
-  weather?: {
-    rainChance: number; // probability a given game day has an evening shower
-    rainFrom: number;
-    rainTo: number;
-    rain: { sunScale: number; fog: string; fogNear: number; fogFar: number; exposure: number };
-  };
-  keyframes: LightKey[];
-}
+export type { LightingConfig, LightingKeyframe as LightKey } from '@scene-kit/world-engine';
 
 export type Weather = 'clear' | 'rain';
 
@@ -54,7 +34,7 @@ export interface LightSample {
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const mix = (a: string, b: string, t: number) => new Color(a).lerp(new Color(b), t);
 
-const sorted = new WeakMap<LightingConfig, LightKey[]>();
+const sorted = new WeakMap<LightingConfig, LightingKeyframe[]>();
 /** Smoothstep easing between keys: no visible kinks when a segment starts/ends. */
 const ease = (t: number) => t * t * (3 - 2 * t);
 

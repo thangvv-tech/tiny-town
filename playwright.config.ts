@@ -5,7 +5,7 @@ const gl = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 90_000,
-  use: { launchOptions: { args: gl } },
+  use: { launchOptions: { args: gl }, viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, screenshot: 'only-on-failure' },
   webServer: [
     {
       command: 'node apps/server/src/main.ts',

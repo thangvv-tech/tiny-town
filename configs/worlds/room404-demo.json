@@ -1501,17 +1501,31 @@
       ]
     }
   ],
-  "connections": [
+  "entry": "ext:sidewalk-left",
+  "exits": ["ext:sidewalk-left", "ext:sidewalk-right"],
+  "verticalLinks": [
     {
       "id": "stairs-1",
       "type": "stairs",
       "from": {
         "room": "stairs-1",
-        "position": [0.35, 0, 0.84]
+        "position": [
+          0.35,
+          0,
+          0.84
+        ]
       },
       "to": {
         "room": "stairs-2",
-        "position": [3.65, 0, 0.84]
+        "position": [
+          3.65,
+          0,
+          0.84
+        ]
+      },
+      "traversal": {
+        "waitSeconds": 0,
+        "secondsPerFloor": 0
       }
     },
     {
@@ -1519,11 +1533,23 @@
       "type": "stairs",
       "from": {
         "room": "stairs-2",
-        "position": [3.65, 0, 0.84]
+        "position": [
+          3.65,
+          0,
+          0.84
+        ]
       },
       "to": {
         "room": "stairs-3",
-        "position": [0.35, 0, 0.84]
+        "position": [
+          0.35,
+          0,
+          0.84
+        ]
+      },
+      "traversal": {
+        "waitSeconds": 0,
+        "secondsPerFloor": 0
       }
     },
     {
@@ -1531,11 +1557,23 @@
       "type": "stairs",
       "from": {
         "room": "stairs-3",
-        "position": [0.35, 0, 0.84]
+        "position": [
+          0.35,
+          0,
+          0.84
+        ]
       },
       "to": {
         "room": "stairs-4",
-        "position": [3.65, 0, 0.84]
+        "position": [
+          3.65,
+          0,
+          0.84
+        ]
+      },
+      "traversal": {
+        "waitSeconds": 0,
+        "secondsPerFloor": 0
       }
     },
     {
@@ -1543,11 +1581,23 @@
       "type": "stairs",
       "from": {
         "room": "stairs-4",
-        "position": [3.65, 0, 0.84]
+        "position": [
+          3.65,
+          0,
+          0.84
+        ]
       },
       "to": {
         "room": "stairs-roof",
-        "position": [0.35, 0, 0.84]
+        "position": [
+          0.35,
+          0,
+          0.84
+        ]
+      },
+      "traversal": {
+        "waitSeconds": 0,
+        "secondsPerFloor": 0
       }
     }
   ],

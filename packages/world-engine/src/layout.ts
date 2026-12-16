@@ -2,7 +2,8 @@ import type { AssetRegistry, InteractionPoint, Vec3 } from '@scene-kit/asset-cor
 import { buildArchitecture, stairOpenings, type Architecture } from './architecture.ts';
 import { NavGraph } from './nav.ts';
 import { expandUnits } from './templates.ts';
-import { WorldConfig, type Floor, type PlacedObject, type Room } from './schema.ts';
+import { Room as RoomSchema, WorldConfig, type Floor, type PlacedObject, type Room } from './schema.ts';
+import { pointInPolygon, polygonOf, validateTopology } from './topology.ts';
 
 export interface Piece {
   key: string;
@@ -22,6 +23,9 @@ export interface SlabBox {
   min: Vec3;
   max: Vec3;
   material: string | null;
+  /** World x/z loops; renderer extrudes outline minus holes. Omit for box fast path. */
+  polygon?: [number, number][];
+  holes?: [number, number][][];
 }
 export interface LightSpec {
   key: string;
@@ -74,6 +78,8 @@ export interface WorldLayout {
   rooms: RoomInfo[];
   floors: { id: string; name: string; elevation: number; height: number; kind: Floor['kind'] }[];
   nav: NavGraph;
+  entries: string[];
+  exits: string[];
   /** Procedural walls/openings/stairs (null for legacy module construction). */
   architecture: Architecture | null;
   bounds: { min: Vec3; max: Vec3 };
@@ -119,7 +125,109 @@ export function subtractRects(base: [number, number, number, number], holes: [nu
 /** Validates config + asset references and produces a render/simulation-ready layout. Pure, deterministic. */
 export function buildWorld(input: unknown, registry: AssetRegistry, options?: { draftIssues?: string[] }): WorldLayout {
   const issues: string[] = [];
-  const config = expandUnits(WorldConfig.parse(input), issues);
+  const config = structuredClone(expandUnits(WorldConfig.parse(input), issues));
+  // Apply building pose before topology noding. Site floors stay world-space.
+  const buildings = new Map(config.buildings.map((building) => [building.id, building]));
+  for (const link of config.verticalLinks) {
+    if (link.type !== 'elevator' || !link.shaft || !link.floors?.length) continue;
+    const floor = config.floors.find((candidate) => candidate.id === link.floors![0]);
+    const building = floor && buildings.get(floor.buildingId);
+    if (!building || floor?.buildingId === 'site' || (!building.rotation && !building.origin.some(Boolean))) continue;
+    const yaw = (building.rotation * Math.PI) / 180;
+    link.shaft = link.shaft.map(([x, z]) => [
+      Math.round((x * Math.cos(yaw) + z * Math.sin(yaw) + building.origin[0]) * 1000) / 1000,
+      Math.round((-x * Math.sin(yaw) + z * Math.cos(yaw) + building.origin[2]) * 1000) / 1000,
+    ]);
+  }
+  for (const floor of config.floors) {
+    const building = buildings.get(floor.buildingId);
+    if (!building || floor.buildingId === 'site' || (!building.rotation && !building.origin.some(Boolean))) continue;
+    const yaw = (building.rotation * Math.PI) / 180;
+    const transform = ([x, z]: [number, number]): [number, number] => [
+      Math.round((x * Math.cos(yaw) + z * Math.sin(yaw) + building.origin[0]) * 1000) / 1000,
+      Math.round((-x * Math.sin(yaw) + z * Math.cos(yaw) + building.origin[2]) * 1000) / 1000,
+    ];
+    const oldRooms = new Map(floor.rooms.map((room) => [room.id, structuredClone(room)]));
+    for (const room of floor.rooms) {
+      const old = oldRooms.get(room.id)!;
+      const polygon = polygonOf(old).map(transform);
+      const xs = polygon.map((point) => point[0]), zs = polygon.map((point) => point[1]);
+      const x0 = Math.min(...xs), z0 = Math.min(...zs);
+      room.polygon = polygon;
+      room.position = [x0, room.position[1] + building.origin[1], z0];
+      room.size = [Math.max(...xs) - x0, room.size[1], Math.max(...zs) - z0];
+      const local = ([x, y, z]: Vec3): Vec3 => {
+        const p = transform([old.position[0] + x, old.position[2] + z]);
+        return [p[0] - x0, y, p[1] - z0];
+      };
+      room.objects.forEach((object) => { object.position = local(object.position); object.rotation[1] += yaw; });
+      room.lights.forEach((light) => { light.position = local(light.position); });
+      room.signs.forEach((sign) => { sign.position = local(sign.position); });
+      room.spots.forEach((spot) => { spot.position = local(spot.position); });
+      const lane = transform([old.position[0] + old.size[0] / 2, old.position[2] + (old.laneZ ?? config.laneZ)]);
+      room.laneZ = lane[1] - z0;
+    }
+    floor.voids.forEach((voidSpec) => { voidSpec.polygon = voidSpec.polygon.map(transform); });
+    for (const door of floor.doors) {
+      const a = oldRooms.get(door.between[0]);
+      if (!a) continue;
+      const b = door.between[1] === 'exterior' ? undefined : oldRooms.get(door.between[1]);
+      const candidates = polygonOf(a).flatMap((p, i) => {
+        const q = polygonOf(a)[(i + 1) % polygonOf(a).length]!;
+        return (b ? polygonOf(b) : []).some((u, j) => {
+          const v = polygonOf(b!)[(j + 1) % polygonOf(b!).length]!;
+          const cross = (x: [number, number], y: [number, number]) => x[0] * y[1] - x[1] * y[0];
+          const d: [number, number] = [q[0] - p[0], q[1] - p[1]];
+          const e: [number, number] = [v[0] - u[0], v[1] - u[1]];
+          if (Math.abs(cross(d, e)) >= EPS || Math.abs(cross(d, [u[0] - p[0], u[1] - p[1]])) >= EPS) return false;
+          const axis = Math.abs(d[0]) >= Math.abs(d[1]) ? 0 : 1;
+          return Math.min(Math.max(p[axis], q[axis]), Math.max(u[axis], v[axis])) > Math.max(Math.min(p[axis], q[axis]), Math.min(u[axis], v[axis])) + EPS;
+        }) || !b ? [[p, q] as [[number, number], [number, number]]] : [];
+      });
+      const edge = candidates.find(([p, q]) => Math.abs(p[1] - q[1]) < EPS ? door.at >= Math.min(p[0], q[0]) - EPS && door.at <= Math.max(p[0], q[0]) + EPS : door.at >= Math.min(p[1], q[1]) - EPS && door.at <= Math.max(p[1], q[1]) + EPS);
+      if (!edge) continue;
+      const [p, q] = edge;
+      const localPoint: [number, number] = Math.abs(p[1] - q[1]) < EPS ? [door.at, p[1]] : [p[0], door.at];
+      const point = transform(localPoint);
+      const tp = transform(p), tq = transform(q);
+      door.at = Math.abs(tp[1] - tq[1]) < EPS ? point[0] : point[1];
+    }
+  }
+  // Elevator shafts are generated spaces so walls and portals use same topology compiler as rooms.
+  for (const link of config.verticalLinks) {
+    if (link.type !== 'elevator' || !link.shaft || !link.floors || link.doorEdge === undefined) continue;
+    const xs = [...new Set(link.shaft.map((p) => p[0]))].sort((a, b) => a - b);
+    const zs = [...new Set(link.shaft.map((p) => p[1]))].sort((a, b) => a - b);
+    if (xs.length !== 2 || zs.length !== 2 || link.shaft.some(([x, z]) => !xs.includes(x) || !zs.includes(z))) {
+      issues.push(`elevator ${link.id}: shaft must be a rectangular polygon`);
+      continue;
+    }
+    const [x0, x1] = xs as [number, number], [z0, z1] = zs as [number, number];
+    const polygon: [number, number][] = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+    for (const [index, floorId] of link.floors.entries()) {
+      const floor = config.floors.find((f) => f.id === floorId);
+      if (!floor) { issues.push(`elevator ${link.id}: unknown floor ${floorId}`); continue; }
+      const id = `elevator:${link.id}:${floor.id}`;
+      if (floor.rooms.some((r) => r.id === id)) continue;
+      floor.rooms.push(RoomSchema.parse({
+        id, type: 'elevator', position: [x0, 0, z0], size: [x1 - x0, floor.height - floor.slab, z1 - z0], polygon,
+        laneZ: (z1 - z0) / 2, slabOpenings: index ? [[0, 0, x1 - x0, z1 - z0]] : [],
+      }));
+      const a = polygon[link.doorEdge]!, b = polygon[(link.doorEdge + 1) % 4]!;
+      const horizontal = Math.abs(a[1] - b[1]) < EPS;
+      const shared = floor.rooms.filter((room) => room.id !== id).find((room) => {
+        const p = polygonOf(room);
+        return p.some((q, i) => {
+          const r = p[(i + 1) % p.length]!;
+          return horizontal
+            ? Math.abs(q[1] - a[1]) < EPS && Math.abs(r[1] - a[1]) < EPS && Math.max(Math.min(q[0], r[0]), Math.min(a[0], b[0])) < Math.min(Math.max(q[0], r[0]), Math.max(a[0], b[0])) - EPS
+            : Math.abs(q[0] - a[0]) < EPS && Math.abs(r[0] - a[0]) < EPS && Math.max(Math.min(q[1], r[1]), Math.min(a[1], b[1])) < Math.min(Math.max(q[1], r[1]), Math.max(a[1], b[1])) - EPS;
+        });
+      });
+      if (!shared) { issues.push(`elevator ${link.id}: ${floor.id} doorEdge has no adjacent room`); continue; }
+      floor.doors.push({ id: `${link.id}:${floor.id}:door`, between: [id, shared.id], at: horizontal ? (a[0] + b[0]) / 2 : (a[1] + b[1]) / 2, width: Math.min(0.9, Math.hypot(a[0] - b[0], a[1] - b[1]) - 0.1), height: 2.1, style: 'metal' });
+    }
+  }
   const procedural = config.construction === 'procedural';
   const need = (id: string, where: string) => {
     if (id.startsWith('proc:')) {
@@ -131,9 +239,32 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
   if (!procedural) for (const k of ['wall', 'window', 'doorway', 'door', 'floorTile'] as const) need(m[k], `module.${k}`);
   if (!registry.has(m.slabMaterial)) issues.push(`module.slabMaterial: unknown asset "${m.slabMaterial}"`);
 
+  validateTopology(config, issues);
+  const floorById = new Map(config.floors.map((floor) => [floor.id, floor]));
+  for (const link of config.verticalLinks) if (link.type === 'ramp') {
+    const [lowerId, upperId] = link.floors;
+    const lower = floorById.get(lowerId), upper = floorById.get(upperId);
+    if (!lower || !upper) { issues.push(`ramp ${link.id}: unknown floor ${!lower ? lowerId : upperId}`); continue; }
+    const floorOrder = config.floors.filter((floor) => floor.buildingId === lower.buildingId).sort((a, b) => a.elevation - b.elevation);
+    const lowerIndex = floorOrder.findIndex((floor) => floor.id === lowerId), upperIndex = floorOrder.findIndex((floor) => floor.id === upperId);
+    if (lower.buildingId !== upper.buildingId || upperIndex !== lowerIndex + 1)
+      issues.push(`ramp ${link.id}: floors ${lowerId} and ${upperId} must be consecutive in the same building`);
+    const contained = (floor: Floor) => floor.rooms.some((room) => link.footprint.every((point) => pointInPolygon(point, polygonOf(room))));
+    if (!contained(lower)) issues.push(`ramp ${link.id}: footprint must be inside a room on lower floor ${lowerId}`);
+    if (!contained(upper)) issues.push(`ramp ${link.id}: footprint must be inside a room on upper floor ${upperId}`);
+    const bottom = link.footprint[link.bottomEdge]!, top = link.footprint[(link.bottomEdge + 2) % 4]!;
+    const length = Math.hypot(top[0] - bottom[0], top[1] - bottom[1]);
+    const slope = Math.abs(upper.elevation - lower.elevation) / length;
+    if (slope > link.maxSlope) issues.push(`ramp ${link.id}: slope ${slope.toFixed(4)} exceeds max ${link.maxSlope}`);
+  }
+
   const pieces: Piece[] = [];
   const slabs: SlabBox[] = [];
   const lights: LightSpec[] = [];
+  const buildingById = new Map(config.buildings.map((b) => [b.id, b]));
+  const buildingOf = (floor: Floor) => buildingById.get(floor.buildingId) ?? (floor.buildingId === 'site' ? { id: 'site', origin: [0, 0, 0] as Vec3, rotation: 0 } : undefined);
+  const worldPoint = (_floor: Floor, p: Vec3): Vec3 => p;
+  for (const floor of config.floors) if (!buildingOf(floor)) issues.push(`${floor.id}: unknown building ${floor.buildingId}`);
   const signs: SignSpec[] = [];
   const slots: InteractionSlot[] = [];
   const rooms: RoomInfo[] = [];
@@ -153,12 +284,25 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
   }
 
   const stairHoles = procedural ? stairOpenings(config) : new Map<string, [number, number, number, number][]>();
+  const rampHoles = new Map<string, [number, number][][]>();
+  for (const link of config.verticalLinks) if (link.type === 'ramp') {
+    const upperId = link.floors[1];
+    for (const floor of config.floors) if (floor.id === upperId)
+      for (const room of floor.rooms) if (link.footprint.every((point) => pointInPolygon(point, polygonOf(room)))) {
+        rampHoles.set(room.id, [...(rampHoles.get(room.id) ?? []), link.footprint]);
+        break;
+      }
+  }
   const laneOf = (room: Room) => room.laneZ ?? config.laneZ;
-  const floorsByElev = [...config.floors].sort((a, b) => a.elevation - b.elevation);
-  for (let i = 0; procedural && i + 1 < floorsByElev.length; i++) {
-    const [a, b] = [floorsByElev[i]!, floorsByElev[i + 1]!];
-    if (Math.abs(a.elevation + a.height - b.elevation) > EPS)
-      issues.push(`${b.id}: elevation ${b.elevation} != ${a.id} elevation + height (${a.elevation + a.height})`);
+  const floorsByBuilding = new Map<string, Floor[]>();
+  for (const floor of config.floors) floorsByBuilding.set(floor.buildingId, [...(floorsByBuilding.get(floor.buildingId) ?? []), floor]);
+  for (const floors of floorsByBuilding.values()) {
+    const floorsByElev = [...floors].sort((a, b) => a.elevation - b.elevation);
+    for (let i = 0; procedural && i + 1 < floorsByElev.length; i++) {
+      const [a, b] = [floorsByElev[i]!, floorsByElev[i + 1]!];
+      if (Math.abs(a.elevation + a.height - b.elevation) > EPS)
+        issues.push(`${b.id}: elevation ${b.elevation} != ${a.id} elevation + height (${a.elevation + a.height})`);
+    }
   }
   for (const floor of config.floors) {
     const fr = floor.rooms;
@@ -183,18 +327,17 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
       laneNodes.set(room.id, [{ x: origin[0] + w / 2, id: centerNode }]);
       rooms.push({ id: room.id, floorId: floor.id, type: room.type, label: room.label ?? room.id, min, max, centerNode });
 
-      // Slab (floor surface + structure), minus stair openings.
-      for (const [i, [x0, z0, x1, z1]] of subtractRects([0, 0, w, d], [...room.slabOpenings, ...(stairHoles.get(room.id) ?? [])]).entries()) {
-        slabs.push({
-          key: `${room.id}:slab:${i}`,
-          floorId: floor.id,
-          roomId: room.id,
-          min: [origin[0] + x0, origin[1] - floor.slab, origin[2] + z0],
-          max: [origin[0] + x1, origin[1], origin[2] + z1],
-          material: room.floorMaterial ?? null,
-        });
-        if (room.floorMaterial && !registry.has(room.floorMaterial)) issues.push(`${room.id}: unknown floor material ${room.floorMaterial}`);
-      }
+      // Slab = room outline minus floor voids and rectangular stair cuts. Renderer extrudes this shape directly.
+      const outline = polygonOf(room);
+      const holes = [...floor.voids.map((v) => v.polygon).filter((hole) => pointInPolygon(hole[0]!, outline)), ...(rampHoles.get(room.id) ?? [])];
+      for (const [x0, z0, x1, z1] of [...room.slabOpenings, ...(stairHoles.get(room.id) ?? [])]) holes.push([[origin[0] + x0, origin[2] + z0], [origin[0] + x1, origin[2] + z0], [origin[0] + x1, origin[2] + z1], [origin[0] + x0, origin[2] + z1]]);
+      slabs.push({
+        key: `${room.id}:slab`, floorId: floor.id, roomId: room.id,
+        min: [Math.min(...outline.map((p) => p[0])), origin[1] - floor.slab, Math.min(...outline.map((p) => p[1]))],
+        max: [Math.max(...outline.map((p) => p[0])), origin[1], Math.max(...outline.map((p) => p[1]))],
+        polygon: outline, holes, material: room.floorMaterial ?? null,
+      });
+      if (room.floorMaterial && !registry.has(room.floorMaterial)) issues.push(`${room.id}: unknown floor material ${room.floorMaterial}`);
 
       // Enclosed rooms on the roof (stair housing) get a roof cap.
       if (procedural && floor.kind === 'rooftop' && room.type !== 'rooftop')
@@ -245,6 +388,15 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
 
   function buildModuleWalls(room: Room, floor: Floor, origin: Vec3) {
     const [w, h, d] = room.size;
+    /** Legacy modules have no topology. Canonical owner prevents shared-edge duplicates. */
+    const owns = (axis: 'x' | 'z', line: number, from: number, to: number) => !floor.rooms.some((other) => {
+      if (other.id >= room.id) return false;
+      const ox0 = other.position[0], ox1 = ox0 + other.size[0], oz0 = other.position[2], oz1 = oz0 + other.size[2];
+      return axis === 'x'
+        ? (Math.abs(oz0 - line) < EPS || Math.abs(oz1 - line) < EPS) && Math.max(from, ox0) < Math.min(to, ox1) - EPS
+        : (Math.abs(ox0 - line) < EPS || Math.abs(ox1 - line) < EPS) && Math.max(from, oz0) < Math.min(to, oz1) - EPS;
+    });
+    const addWall = (axis: 'x' | 'z', line: number, from: number, to: number, piece: Piece) => { if (owns(axis, line, from, to)) pieces.push(piece); };
     // Walls: modules of fixed width; stretched vertically to the interior height.
     const mod = registry.has(m.wall) ? registry.get(m.wall).dimensions : null;
     const sy = mod ? h / mod.height : 1;
@@ -256,7 +408,7 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
     back.forEach((spec, i) => {
       if (spec === 'none') return;
       const pos: Vec3 = [origin[0] + (i + 0.5) * m.width, origin[1], origin[2]];
-      pieces.push({
+      addWall('x', origin[2], pos[0] - m.width / 2, pos[0] + m.width / 2, {
         key: `${room.id}:back:${i}`,
         assetId: asset(spec),
         position: pos,
@@ -288,7 +440,7 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
       for (let j = 0; j < nSide; j++) {
         const s = j === laneModule ? spec : spec === 'window' ? 'window' : 'wall';
         const pos: Vec3 = [x, origin[1], origin[2] + (j + 0.5) * m.width];
-        pieces.push({
+        addWall('z', x, pos[2] - m.width / 2, pos[2] + m.width / 2, {
           key: `${room.id}:${side}:${j}`,
           assetId: asset(s),
           position: pos,
@@ -396,17 +548,69 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
   for (const c of config.connections) {
     const ends = [c.from, c.to].map((e, i) => {
       const r = roomById.get(e.room);
-      if (!r) {
-        issues.push(`connection ${c.id}: unknown room ${e.room}`);
-        return null;
-      }
+      if (!r) { issues.push(`connection ${c.id}: unknown room ${e.room}`); return null; }
       const id = `${c.id}:${i ? 'to' : 'from'}`;
       const p = add(r.origin, e.position);
       nav.addNode(id, p, r.floor.id, e.room);
       attachToLane(id, p);
       return id;
     });
-    if (ends[0] && ends[1]) nav.connect(ends[0], ends[1]);
+    if (ends[0] && ends[1]) nav.connect(ends[0], ends[1], { kind: c.type === 'path' ? 'path' : c.type });
+  }
+  for (const c of config.verticalLinks) {
+    if (c.type === 'ramp') {
+      const [lowerId, upperId] = c.floors;
+      const lower = config.floors.find((floor) => floor.id === lowerId)!, upper = config.floors.find((floor) => floor.id === upperId)!;
+      const point = (edge: number) => {
+        const a = c.footprint[edge]!, b = c.footprint[(edge + 1) % 4]!;
+        return [r3((a[0] + b[0]) / 2), r3((a[1] + b[1]) / 2)] as [number, number];
+      };
+      const bottom = point(c.bottomEdge), top = point((c.bottomEdge + 2) % 4);
+      const findRoom = (floor: Floor) => floor.rooms.find((room) => c.footprint.every((p) => pointInPolygon(p, polygonOf(room))));
+      const lowerRoom = findRoom(lower), upperRoom = findRoom(upper);
+      if (!lowerRoom || !upperRoom) continue;
+      const endpoints = [
+        { id: `ramp:${c.id}:lower`, floor: lower, room: lowerRoom, p: bottom },
+        { id: `ramp:${c.id}:upper`, floor: upper, room: upperRoom, p: top },
+      ];
+      for (const end of endpoints) {
+        const origin = roomById.get(end.room.id)!.origin;
+        const position: Vec3 = [end.p[0], origin[1], end.p[1]];
+        nav.addNode(end.id, position, end.floor.id, end.room.id);
+        attachToLane(end.id, position);
+      }
+      nav.connect(endpoints[0]!.id, endpoints[1]!.id, { kind: 'ramp', linkId: c.id, traversal: { speed: c.speed ?? 1.3 * 0.8 } });
+    }
+    if (c.type === 'elevator' && c.floors && c.shaft && c.doorEdge !== undefined) {
+      const floors = c.floors.map((id) => config.floors.find((f) => f.id === id));
+      if (floors.some((f) => !f)) { issues.push(`elevator ${c.id}: unknown floor`); continue; }
+      const edge = [c.shaft[c.doorEdge]!, c.shaft[(c.doorEdge + 1) % c.shaft.length]!];
+      const [a, b] = edge as [[number, number], [number, number]];
+      const door: Vec3 = [(a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2];
+      const nodes: string[] = [];
+      for (const floor of floors as Floor[]) {
+        const room = floor.rooms.find((r) => r.id === `elevator:${c.id}:${floor.id}`);
+        if (!room) { issues.push(`elevator ${c.id}: ${floor.id} needs matching elevator shaft room`); continue; }
+        const id = `${c.id}:${floor.id}`;
+        const p = worldPoint(floor, [door[0], floor.elevation, door[2]]);
+        nav.addNode(id, p, floor.id, room.id);
+        attachToLane(id, p);
+        nodes.push(id);
+      }
+      for (let i = 1; i < nodes.length; i++) nav.connect(nodes[i - 1]!, nodes[i]!, { kind: 'elevator', linkId: c.id, traversal: { waitSeconds: c.waitSeconds, secondsPerFloor: c.secondsPerFloor } });
+      continue;
+    }
+    if (c.type === 'ramp' || !c.from || !c.to) continue;
+    const ends = [c.from, c.to].map((e, i) => {
+      const r = roomById.get(e.room);
+      if (!r) { issues.push(`connection ${c.id}: unknown room ${e.room}`); return null; }
+      const id = `${c.id}:${i ? 'to' : 'from'}`;
+      const p = add(r.origin, e.position);
+      nav.addNode(id, p, r.floor.id, e.room);
+      attachToLane(id, p);
+      return id;
+    });
+    if (ends[0] && ends[1]) nav.connect(ends[0], ends[1], { kind: c.type, linkId: c.id, traversal: c.traversal });
   }
 
   // Approach segments (lane -> interaction point) must not pass through other furniture.
@@ -472,8 +676,8 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
     }
   }
 
-  // Reachability from the main entrance (first room = lobby): all rooms, floors and anchors must connect.
-  const unreachable = nav.unreachableFrom(rooms[0]?.centerNode ?? '');
+  // Validate connectivity from configured entry.
+  const unreachable = config.entry ? nav.unreachableFrom(config.entry) : [];
   if (unreachable.length) issues.push(`unreachable nav nodes: ${unreachable.slice(0, 8).join(', ')}${unreachable.length > 8 ? '...' : ''}`);
   if (issues.length && !options?.draftIssues) throw new WorldValidationError(issues);
   options?.draftIssues?.push(...issues);
@@ -493,6 +697,8 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
     rooms,
     floors: config.floors.map((f) => ({ id: f.id, name: f.name ?? f.id, elevation: f.elevation, height: f.height, kind: f.kind })),
     nav,
+    entries: config.entry && nav.has(config.entry) ? [config.entry] : [],
+    exits: config.exits.filter((id) => nav.has(id)),
     architecture,
     bounds,
   };

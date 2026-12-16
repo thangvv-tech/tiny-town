@@ -245,6 +245,8 @@ function Traffic({ world, atmos }: { world: GameWorld; atmos: AtmosRef }) {
 /** Ambient life. Fans always (cheap); screens, steam and traffic only on presets with `effects`. */
 export function Ambient({ world, atmos }: { world: GameWorld; atmos: AtmosRef }) {
   const q = QUALITY[useUi((s) => s.quality)];
+  const visual = new URLSearchParams(location.search).get('visual') === '1';
+  if (visual) return null;
   const root = useRef<Group>(null);
   return (
     <group ref={root}>

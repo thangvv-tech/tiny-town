@@ -6,6 +6,11 @@ export interface NavNode {
   floorId: string | null;
   roomId: string | null;
 }
+export interface NavEdgeMeta {
+  kind: 'walk' | 'door' | 'open' | 'stairs' | 'elevator' | 'ramp' | 'path';
+  linkId?: string;
+  traversal?: { waitSeconds?: number; secondsPerFloor?: number; speed?: number };
+}
 
 const dist = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
@@ -13,6 +18,8 @@ const dist = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b
 export class NavGraph {
   private nodes = new Map<string, NavNode>();
   private adj = new Map<string, string[]>();
+  private meta = new Map<string, NavEdgeMeta>();
+  private edgeKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 
   addNode(id: string, position: Vec3, floorId: string | null, roomId: string | null) {
     if (this.nodes.has(id)) throw new Error(`duplicate nav node ${id}`);
@@ -20,12 +27,17 @@ export class NavGraph {
     this.adj.set(id, []);
   }
 
-  connect(a: string, b: string) {
+  connect(a: string, b: string, meta: NavEdgeMeta = { kind: 'walk' }) {
     const la = this.adj.get(a);
     const lb = this.adj.get(b);
     if (!la || !lb) throw new Error(`connect: unknown node ${la ? b : a}`);
     if (!la.includes(b)) la.push(b);
     if (!lb.includes(a)) lb.push(a);
+    this.meta.set(this.edgeKey(a, b), meta);
+  }
+
+  edgeMeta(a: string, b: string): NavEdgeMeta {
+    return this.meta.get(this.edgeKey(a, b)) ?? { kind: 'walk' };
   }
 
   has(id: string) {

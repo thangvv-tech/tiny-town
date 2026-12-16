@@ -1,8 +1,28 @@
 import { z } from 'zod';
+import { CameraPresentation, LightingPresentation } from './presentation.ts';
 
 const Vec3 = z.tuple([z.number(), z.number(), z.number()]);
-const Vec2 = z.tuple([z.number(), z.number()]);
+export const Vec2 = z.tuple([z.number(), z.number()]);
 const Hex = z.string().regex(/^#[0-9a-f]{6}$/i);
+
+/** Canonical topology overrides. Walls remain derived from space polygons. */
+export const WallOverride = z.object({
+  id: z.string().optional(),
+  /** Adjacent space ids. Omit one side for an exterior edge. Order does not matter. */
+  rooms: z.tuple([z.string(), z.string().nullable()]),
+  thickness: z.number().positive().optional(),
+  kind: z.enum(['wall', 'railing', 'shopfront', 'parapet']).optional(),
+  finish: z.string().optional(),
+});
+export type WallOverride = z.infer<typeof WallOverride>;
+
+export const VoidSpec = z.object({
+  id: z.string(),
+  polygon: z.array(Vec2).min(3),
+  /** Floor ids crossed by this void, including owning floor. */
+  spansFloors: z.array(z.string()).min(1).optional(),
+});
+export type VoidSpec = z.infer<typeof VoidSpec>;
 
 export const PlacedObject = z.object({
   id: z.string().optional(),
@@ -55,7 +75,7 @@ export const RoomLight = z.object({
 
 export const Room = z.object({
   id: z.string(),
-  type: z.enum(['apartment', 'living', 'reception', 'corridor', 'stairwell', 'rooftop', 'service', 'bedroom', 'kitchen', 'bathroom', 'shop', 'balcony', 'office', 'studio', 'dining', 'terrace', 'lobby', 'cafe']),
+  type: z.enum(['apartment', 'living', 'reception', 'corridor', 'stairwell', 'elevator', 'rooftop', 'service', 'bedroom', 'kitchen', 'bathroom', 'shop', 'balcony', 'office', 'studio', 'dining', 'terrace', 'lobby', 'cafe']),
   /** Apartment (unit) this room belongs to; rooms without one are shared/public. */
   apartment: z.string().optional(),
   /** Room-local z of this room's walking lane (default: config.laneZ). */
@@ -68,6 +88,10 @@ export const Room = z.object({
   label: z.string().optional(),
   position: Vec3, // floor-local min corner
   size: Vec3, // width, interior height, depth (meters)
+  /** Optional floor-local simple polygon. Absent uses position/size rectangle. */
+  polygon: z.array(Vec2).min(3).optional(),
+  /** Per-polygon-edge wall thickness in metres; adjacent declarations resolve to max. */
+  edgeThickness: z.record(z.string(), z.number().positive()).default({}),
   wallTint: Hex.default('#ffffff'),
   floorMaterial: z.string().optional(), // registry texture-set id; default uses floor module asset
   /** Floor finish key in configs/art/palette.json `floors` (default: by room type). */
@@ -98,6 +122,8 @@ export const Floor = z.object({
   height: z.number().positive(), // slab-to-slab
   slab: z.number().positive().default(0.3),
   kind: z.enum(['interior', 'rooftop']).default('interior'),
+  buildingId: z.string().default('building-0'),
+  voids: z.array(VoidSpec).default([]),
   rooms: z.array(Room).default([]),
   doors: z.array(DoorSpec).default([]),
   /** Apartment units expanded from templates (see templates.ts) into rooms + doors. */
@@ -124,10 +150,46 @@ export type Floor = z.infer<typeof Floor>;
 
 export const Connection = z.object({
   id: z.string(),
-  type: z.enum(['stairs', 'elevator', 'path']),
+  type: z.literal('path'),
   from: z.object({ room: z.string(), position: Vec3 }), // room-local
   to: z.object({ room: z.string(), position: Vec3 }),
 });
+
+export const VerticalLink = z.discriminatedUnion('type', [
+  z.object({
+    id: z.string(),
+    type: z.literal('stairs'),
+    from: z.object({ room: z.string(), position: Vec3 }).optional(),
+    to: z.object({ room: z.string(), position: Vec3 }).optional(),
+    floors: z.array(z.string()).min(2).optional(),
+    stairwell: z.string().optional(),
+    traversal: z.object({ waitSeconds: z.number().nonnegative().default(0), secondsPerFloor: z.number().nonnegative().default(0) }).prefault({}),
+    stairs: z.object({ riser: z.number().positive().default(0.17), width: z.number().positive().optional(), form: z.literal('u').default('u') }).prefault({}),
+  }),
+  z.object({
+    id: z.string(),
+    type: z.literal('elevator'),
+    shaft: z.array(Vec2).length(4).optional(),
+    floors: z.array(z.string()).min(2).optional(),
+    doorEdge: z.number().int().min(0).max(3).optional(),
+      from: z.object({ room: z.string(), position: Vec3 }).optional(),
+    to: z.object({ room: z.string(), position: Vec3 }).optional(),
+    traversal: z.object({ waitSeconds: z.number().nonnegative().default(3), secondsPerFloor: z.number().nonnegative().default(4) }).prefault({}),
+    waitSeconds: z.number().nonnegative().default(3),
+    secondsPerFloor: z.number().nonnegative().default(4),
+  }),
+  z.object({
+    id: z.string(),
+    type: z.literal('ramp'),
+    floors: z.tuple([z.string(), z.string()]),
+    footprint: z.array(Vec2).length(4),
+    bottomEdge: z.number().int().min(0).max(3),
+    maxSlope: z.number().positive().default(1 / 12),
+    railing: z.boolean().default(true),
+    speed: z.number().positive().optional(),
+  }),
+]);
+export type VerticalLink = z.infer<typeof VerticalLink>;
 
 export const WorldConfig = z.object({
   id: z.string(),
@@ -153,6 +215,8 @@ export const WorldConfig = z.object({
       railing: z.number().default(1.0),
       stairLanding: z.number().default(1.2), // front (floor-level) landing depth of U-stairs
       stairMidLanding: z.number().default(1.0),
+      stairRiser: z.number().positive().default(0.17),
+      stairWidth: z.number().positive().optional(),
     })
     .prefault({}),
   /** Procedural prop catalog (`proc:<kind>` asset ids), meters. Geometry is built by the renderer from these. */
@@ -167,15 +231,23 @@ export const WorldConfig = z.object({
   /** Simulation anchors (nav node / room ids) — world-specific, so they live in config, not engine code. */
   simulation: z
     .object({
-      entry: z.string().default('ext:sidewalk-left'), // visitors arrive / leave here
-      exits: z.array(z.string()).default(['ext:sidewalk-left', 'ext:sidewalk-right']),
       visitorHome: z.string().default('lobby'),
       visitorGreeting: z.string().default('Xin chào!'),
       guardPatrol: z.array(z.string()).default(['lobby', 'commons', 'ext:street-door']),
     })
     .prefault({}),
   floors: z.array(Floor).min(1),
+  /** Explicit building/site hierarchy; floors without a declared id use building-0. */
+  buildings: z.array(z.object({ id: z.string(), origin: Vec3.default([0, 0, 0]), rotation: z.number().default(0) })).default([{ id: 'building-0', origin: [0, 0, 0], rotation: 0 }]),
+  wallOverrides: z.array(WallOverride).default([]),
+  /** Explicit root for world connectivity validation. */
+  entry: z.string().optional(),
+  exits: z.array(z.string()).default([]),
   connections: z.array(Connection).default([]),
+  verticalLinks: z.array(VerticalLink).default([]),
+  /** Per-world presentation overrides. Objects merge recursively; arrays replace defaults. */
+  camera: CameraPresentation.optional(),
+  lighting: LightingPresentation.optional(),
   exterior: z
     .object({
       objects: z.array(PlacedObject).default([]), // world coordinates

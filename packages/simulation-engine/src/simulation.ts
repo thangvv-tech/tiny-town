@@ -1,8 +1,9 @@
 import { createRng, LiveEvent, type Rng, type Vec3 } from '@scene-kit/asset-core';
 import type { InteractionSlot, WorldLayout } from '@scene-kit/world-engine';
+import { hashString } from '@scene-kit/asset-core';
 import { z } from 'zod';
 import { AgentCommand, type QueuedCommand } from './control.ts';
-import { blockAt, checkRoutines, Routines } from './routines.ts';
+import { blockAt, checkRoutines, matchesWhen, Routines, type RoutineTarget } from './routines.ts';
 
 export type AgentState = 'IDLE' | 'WALKING' | 'SITTING' | 'INTERACTING' | 'RESTING' | 'AWAY';
 export type Role = 'resident' | 'guard' | 'visitor';
@@ -72,6 +73,8 @@ export const SimSnapshot = z.object({
   rngState: z.number(),
   agents: z.array(AgentSnapshot),
   reservations: z.record(z.string(), z.string()),
+  /** Transient door animation/traversal state required for deterministic continuation. */
+  doors: z.record(z.string(), z.object({ open: z.number(), hold: z.number() })).default({}),
   layoutRevision: z.string().optional(),
 });
 export type SimSnapshot = z.infer<typeof SimSnapshot>;
@@ -91,6 +94,8 @@ export interface SimOptions {
   maxVisitors?: number;
   /** Daily routines (configs/characters/routines.json). Without them agents use the built-in random behaviour. */
   routines?: unknown;
+  /** Config-driven active world event flags checked by routine steps. */
+  worldEvents?: Iterable<string>;
 }
 
 const WALK_SPEED = 1.3;
@@ -139,17 +144,20 @@ export class Simulation {
   private listeners = new Set<(e: SimEvent) => void>();
   private slots: Map<string, InteractionSlot>;
   private wanderNodes: string[];
-  private opts: Required<Omit<SimOptions, 'routines'>>;
+  private opts: Required<Omit<SimOptions, 'routines' | 'worldEvents'>>;
   private routines: Routines | null;
   /** Doors with a leaf (nav node id -> openness 0..1); transient, not persisted. */
   private doors = new Map<string, { open: number; hold: number }>();
   private residents: ResidentDef[];
   private roomApartment: Map<string, string | undefined>;
+  private roomBuilding: Map<string, string>;
+  private worldEvents: Set<string>;
 
   constructor(layout: WorldLayout, residents: ResidentDef[], opts: SimOptions) {
     this.layout = layout;
-    const { routines, ...rest } = opts;
+    const { routines, worldEvents, ...rest } = opts;
     this.opts = { step: 0.1, startHour: 8, minutesPerSecond: 1, maxVisitors: 6, ...rest };
+    this.worldEvents = new Set(worldEvents);
     this.routines = routines === undefined ? null : Routines.parse(routines);
     const bad = this.routines ? checkRoutines(this.routines) : [];
     if (bad.length) throw new Error(`invalid routines:\n - ${bad.join('\n - ')}`);
@@ -164,16 +172,25 @@ export class Simulation {
     this.slots = new Map(layout.slots.map((s) => [s.id, s]));
     this.residents = residents;
     this.roomApartment = new Map(layout.config.floors.flatMap((f) => f.rooms.map((r) => [r.id, r.apartment] as const)));
-    const spots = layout.config.floors.flatMap((f) => f.rooms.flatMap((r) => r.spots.map((sp) => `${r.id}:${sp.id}`)));
-    this.wanderNodes = [
-      ...layout.rooms.filter((r) => r.type !== 'stairwell').map((r) => r.centerNode),
-      ...spots,
-      ...layout.nav
-        .allNodes()
-        .filter((n) => n.id.startsWith('ext:'))
-        .map((n) => n.id),
-    ];
+    this.roomBuilding = new Map(layout.config.floors.flatMap((f) => f.rooms.map((r) => [r.id, f.buildingId] as const)));
+    this.wanderNodes = this.wanderTargets();
     for (const r of residents) this.spawn(r);
+  }
+
+  private layoutBoundaries(): string[] {
+    return [...this.layout.entries, ...this.layout.exits].filter((node) => this.layout.nav.has(node));
+  }
+
+  private boundaryNodes(kind: 'entry' | 'exit'): string[] {
+    const configured = kind === 'entry' ? this.layout.entries : this.layout.exits;
+    return configured.filter((node) => this.layout.nav.has(node));
+  }
+
+  private wanderTargets(): string[] {
+    const excluded = new Set(this.routines?.wanderExcludeRoomKinds ?? ['stairwell', 'elevator']);
+    const spots = this.layout.config.floors.flatMap((floor) => floor.rooms.flatMap((room) => room.spots.map((spot) => `${room.id}:${spot.id}`)));
+    const exterior = this.layoutBoundaries();
+    return [...this.layout.rooms.filter((room) => !excluded.has(room.type)).map((room) => room.centerNode), ...spots, ...exterior];
   }
 
   /** Rooms an agent calls home: every room of its apartment, or the single home room. */
@@ -322,7 +339,7 @@ export class Simulation {
     if (a.cmd) this.finish(a, 'done'); // a `wait` ran out
     if (a.state === 'AWAY') {
       // Back from outside: reappear at the street entry, then the routine sends them on.
-      const entry = this.layout.nav.has(this.sim.entry) ? this.sim.entry : a.node;
+      const entry = this.boundaryNodes('entry')[0] ?? a.node;
       a.node = entry;
       a.position = [...this.layout.nav.node(entry).position];
       a.anim = 'idle';
@@ -347,8 +364,8 @@ export class Simulation {
 
   private decide(a: AgentSnapshot) {
     if (a.role === 'visitor' && a.leaveAt !== null && this.time >= a.leaveAt) {
-      if (this.sim.exits.includes(a.node)) return this.despawn(a);
-      return this.goTo(a, this.layout.nav.has(this.sim.entry) ? this.sim.entry : this.layout.rooms[0]!.centerNode, null);
+      if (this.boundaryNodes('exit').includes(a.node)) return this.despawn(a);
+      return this.goTo(a, this.boundaryNodes('entry')[0] ?? this.layout.rooms[0]!.centerNode, null);
     }
     const h = this.hour;
     const night = h >= 22 || h < 6;
@@ -394,7 +411,7 @@ export class Simulation {
   private decideByRoutine(a: AgentSnapshot, hour: number, free: (pred: (s: InteractionSlot) => boolean) => InteractionSlot[]): boolean {
     const r = this.routines!;
     const block = blockAt(r, a.role, hour);
-    if (!block) return false;
+    if (!block || (block.when && !matchesWhen(block.when, hour, this.day, this.worldEvents, this.rng.next()))) return false;
     const pool = Object.entries(block.weights).filter(([, w]) => w > 0);
     while (pool.length) {
       const total = pool.reduce((n, [, w]) => n + w, 0);
@@ -410,9 +427,23 @@ export class Simulation {
   }
 
   /** Starts activity `key` (walk to a matching target). False when it has no free target for this agent. */
+  private resolveRoutineTarget(a: AgentSnapshot, target: RoutineTarget, key: string): string | null {
+    let candidates: string[];
+    if (target.node) candidates = this.layout.nav.has(target.node) ? [target.node] : [];
+    else {
+      const roomIds = target.room ? [target.room] : this.layout.rooms
+        .filter((room) => (!target.unit || this.roomApartment.get(room.id) === target.unit) && (!target.building || this.roomBuilding.get(room.id) === target.building) && (!target.spaceKind || room.type === target.spaceKind))
+        .map((room) => room.id);
+      candidates = this.layout.nav.allNodes().filter((node) => node.roomId !== null && roomIds.includes(node.roomId) && this.mayEnter(a, node.roomId)).map((node) => node.id);
+    }
+    candidates = candidates.filter((node) => this.mayEnter(a, this.layout.nav.node(node).roomId) && this.pathFor(a, a.node, node));
+    if (!candidates.length) return null;
+    return candidates[hashString(`${a.id}:${key}`) % candidates.length]!;
+  }
+
   private tryActivity(a: AgentSnapshot, key: string, free = this.freeSlotsFor(a)): boolean {
     const act = this.routines?.activities[key];
-    if (!act) return false;
+    if (!act || (act.when && !matchesWhen(act.when, this.hour, this.day, this.worldEvents, this.rng.next()))) return false;
     const home = this.homeRooms(a.home);
     const roomMeta = (id: string | null) => (id ? this.layout.rooms.find((x) => x.id === id) : undefined);
     const inScope = (scope: string, roomId: string | null) => {
@@ -423,8 +454,12 @@ export class Simulation {
     };
     let target: string;
     let slot: InteractionSlot | null = null;
-    if (act.away) {
-      const exits = this.sim.exits.filter((n) => this.layout.nav.has(n));
+    if (act.target) {
+      const resolved = this.resolveRoutineTarget(a, act.target, key);
+      if (!resolved) return false;
+      target = resolved;
+    } else if (act.away) {
+      const exits = this.boundaryNodes('exit');
       if (a.role !== 'resident' || !exits.length) return false;
       target = this.rng.pick(exits);
     } else if (act.patrol) {
@@ -502,7 +537,10 @@ export class Simulation {
       }
       if (a.anim !== 'walk') a.anim = 'walk';
       const len = Math.max(dist(from, to), 1e-6);
-      const speed = Math.abs(to[1] - from[1]) > 0.1 ? STAIR_SPEED : WALK_SPEED;
+      const meta = this.layout.nav.edgeMeta(a.path[a.pathIndex]!, a.path[a.pathIndex + 1]!);
+      const floors = Math.max(1, Math.round(Math.abs(to[1] - from[1]) / 3));
+      const traversalSeconds = meta.traversal?.waitSeconds !== undefined && meta.traversal.secondsPerFloor !== undefined ? meta.traversal.waitSeconds + meta.traversal.secondsPerFloor * floors : 0;
+      const speed = meta.traversal?.speed ?? (traversalSeconds > 0 ? len / traversalSeconds : meta.kind === 'stairs' || Math.abs(to[1] - from[1]) > 0.1 ? STAIR_SPEED : WALK_SPEED);
       const remaining = (1 - a.segT) * len;
       const move = Math.min(remaining, speed * budget);
       a.segT += move / len;
@@ -651,7 +689,7 @@ export class Simulation {
     a.cmd = { id: c.id ?? null, type: c.type };
     a.intent = null;
     if (a.state === 'AWAY') {
-      const entry = this.layout.nav.has(this.sim.entry) ? this.sim.entry : a.node;
+      const entry = this.boundaryNodes('entry')[0] ?? a.node;
       a.node = entry;
       a.position = [...this.layout.nav.node(entry).position];
       this.setState(a, 'IDLE');
@@ -764,13 +802,13 @@ export class Simulation {
     switch (ev.type) {
       case 'join': {
         const visitors = this.agents.filter((a) => a.role === 'visitor').length;
-        if (visitors >= this.opts.maxVisitors || this.agents.some((a) => a.id === `visitor:${ev.userId}`) || !this.layout.nav.has(this.sim.entry)) {
+        if (visitors >= this.opts.maxVisitors || this.agents.some((a) => a.id === `visitor:${ev.userId}`) || !this.layout.nav.has(this.entry)) {
           handled = false;
           break;
         }
         const v = this.spawn(
           { id: `visitor:${ev.userId}`, name: ev.username.slice(0, 24), seed: `visitor:${ev.userId}`, role: 'visitor', home: this.sim.visitorHome },
-          this.sim.entry,
+          this.entry,
         );
         v.bubble = { text: `${this.sim.visitorGreeting} (${v.name})`, until: this.time + 4 };
         break;
@@ -802,6 +840,7 @@ export class Simulation {
       rngState: this.rng.state(),
       agents: this.agents,
       reservations: Object.fromEntries(this.reservations),
+      doors: Object.fromEntries(this.doors),
       layoutRevision: layoutRevisionHash(this.layout),
     });
   }
@@ -826,6 +865,7 @@ export class Simulation {
         ([slot, agent]) => this.slots.has(slot) && this.agents.some((a) => a.id === agent && valid.has(a.id) && a.slot === slot),
       ),
     );
+    for (const [id, door] of Object.entries(s.doors)) if (this.doors.has(id)) this.doors.set(id, door);
     const currentRevision = layoutRevisionHash(this.layout);
     const migrated = s.worldId !== this.layout.config.id || (s.layoutRevision !== undefined && s.layoutRevision !== currentRevision);
     for (const a of this.agents) {
@@ -844,5 +884,9 @@ export class Simulation {
 
   private get sim() {
     return this.layout.config.simulation;
+  }
+
+  private get entry() {
+    return this.layout.entries[0] ?? '';
   }
 }

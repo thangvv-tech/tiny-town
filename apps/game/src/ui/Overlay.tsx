@@ -58,7 +58,7 @@ export function Toolbar({ world }: { world: GameWorld }) {
       </div>
       <div className="group readout">
         <Icon name="clock" />
-        <b data-testid="clock">{fmtHour(hour)}</b>
+        <b data-testid="clock" data-visual-mask>{fmtHour(hour)}</b>
         <span className="dim">ngày {sim.day + 1}</span>
         <Icon name={weather === 'rain' ? 'rain' : hour < 6 || hour >= 18.5 ? 'moon' : 'sun'} />
         <span className="dim">{weather === 'rain' ? 'Mưa' : 'Quang'}</span>

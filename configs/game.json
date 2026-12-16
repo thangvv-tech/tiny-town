@@ -1,7 +1,7 @@
 {
   "$comment": "Which world the game loads (configs/worlds/<world>.json). Override per session with ?world=<id>.",
   "world": "ktt-404",
-  "residents": { "ktt-404": "residents", "room404-demo": "residents-demo" },
+  "residents": { "ktt-404": "residents", "room404-demo": "residents-demo", "song-viet-court": "residents-song-viet-court" },
   "seed": "demo",
   "startHour": 17,
   "brand": { "name": "ROOM404", "highlight": "404", "tagline": "Your Second Life", "studio": "Studio", "assetStudio": "Asset Studio" },

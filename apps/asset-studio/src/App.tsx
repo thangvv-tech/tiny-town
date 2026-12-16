@@ -6,13 +6,15 @@ import gameConfig from '../../../configs/game.json';
 import { CharacterTab } from './Characters.tsx';
 import { ReportTab } from './Report.tsx';
 import { WorldEditor } from './WorldEditor.tsx';
+import { ConfiguredWorldEditor } from './ConfiguredWorldEditor.tsx';
 
-type Tab = 'catalog' | 'characters' | 'report' | 'editor';
+type Tab = 'catalog' | 'characters' | 'report' | 'editor' | 'world';
 
 const kb = (n: number) => (n > 1048576 ? `${(n / 1048576).toFixed(2)} MB` : `${(n / 1024).toFixed(1)} KB`);
 
 export function App({ registry }: { registry: AssetRegistry }) {
-  const [tab, setTab] = useState<Tab>((new URLSearchParams(location.search).get('tab') as Tab) ?? 'catalog');
+  const params = new URLSearchParams(location.search);
+  const [tab, setTab] = useState<Tab>((params.get('visual') === '1' ? 'world' : params.get('tab') as Tab) ?? 'catalog');
   return (
     <div className="app">
       <header>
@@ -21,9 +23,9 @@ export function App({ registry }: { registry: AssetRegistry }) {
           <span>{gameConfig.brand.highlight}</span> <small>{gameConfig.brand.assetStudio}</small>
         </b>
         <nav className="tabs">
-          {(['catalog', 'characters', 'report', 'editor'] as Tab[]).map((t) => (
+          {(['catalog', 'characters', 'report', 'editor', 'world'] as Tab[]).map((t) => (
             <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
-              {t === 'catalog' ? 'Catalog' : t === 'characters' ? 'Character generator' : t === 'editor' ? 'World Editor' : 'Missing & report'}
+              {t === 'catalog' ? 'Catalog' : t === 'characters' ? 'Character generator' : t === 'editor' ? 'Prefab Editor' : t === 'world' ? 'World Editor' : 'Missing & report'}
             </button>
           ))}
         </nav>
@@ -35,6 +37,7 @@ export function App({ registry }: { registry: AssetRegistry }) {
       {tab === 'characters' && <CharacterTab registry={registry} />}
       {tab === 'report' && <ReportTab registry={registry} />}
       {tab === 'editor' && <WorldEditor registry={registry} />}
+      {tab === 'world' && <ConfiguredWorldEditor registry={registry} />}
     </div>
   );
 }
@@ -130,7 +133,7 @@ function Catalog({ registry }: { registry: AssetRegistry }) {
 function Detail({ entry, registry }: { entry: RegistryEntry; registry: AssetRegistry }) {
   const [opts, setOpts] = useState<ViewOptions>({ grid: true, bounds: false, wireframe: false, skeleton: false, lighting: 'studio' });
   const [info, setInfo] = useState<ModelInfo | null>(null);
-  const [clip, setClip] = useState<string | null>(entry.animations.find((a) => a.name === 'idle')?.name ?? null);
+  const [clip, setClip] = useState<string | null>(entry.animations.find((a) => a.canonical === 'idle')?.name ?? null);
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
   const onInfo = useCallback((i: ModelInfo) => setInfo(i), []);

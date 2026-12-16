@@ -109,6 +109,8 @@ function viewFor(layout: WorldLayout, cfg: GameWorld['camera'], aspect: number, 
 }
 
 export function CameraRig({ world }: { world: GameWorld }) {
+  const params = new URLSearchParams(location.search);
+  const visual = params.get('visual') === '1';
   const cam = useRef<OrthoCam>(null);
   const mode = useUi((s) => s.cameraMode);
   const presentation = useUi((s) => s.presentation);
@@ -136,6 +138,7 @@ export function CameraRig({ world }: { world: GameWorld }) {
     const ev = ui.eventShot && ui.eventShot.until > performance.now() ? ui.eventShot : null;
     const shot: Shot = ev
       ? { mode: ev.mode, floor: null, room: null, agent: ev.agent }
+      : visual && !params.has('camera') ? { mode: 'building', floor: null, room: null, agent: null }
       : ui.cameraMode === 'auto'
         ? directorShot(world, clock.elapsedTime)
         : { mode: ui.cameraMode as Shot['mode'], floor: ui.focusFloor, room: ui.focusRoom, agent: ui.followAgent, apartment: ui.focusApartment };
@@ -150,7 +153,7 @@ export function CameraRig({ world }: { world: GameWorld }) {
     want.height = Math.min(cfg.visibleHeight.max, Math.max(cfg.visibleHeight.min, want.height * zoom.current));
     want.target.clamp(new Vector3(...cfg.bounds.min), new Vector3(...cfg.bounds.max));
     if (!cur.current) cur.current = { target: want.target.clone(), height: want.height };
-    const k = 1 - Math.exp(-dt * cfg.smoothing);
+    const k = visual ? 1 : 1 - Math.exp(-dt * cfg.smoothing);
     cur.current.target.lerp(want.target, k);
     cur.current.height += (want.height - cur.current.height) * k;
     cameraState.height = cur.current.height;

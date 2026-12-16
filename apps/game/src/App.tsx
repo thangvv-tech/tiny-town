@@ -19,13 +19,17 @@ import { QUALITY, useUi } from './store.ts';
 import { connectLive, restoreSnapshot, saveSnapshot } from './live.ts';
 
 const SIM_INTERVAL_MS = 50;
+const visual = new URLSearchParams(location.search).get('visual') === '1';
 
 function SceneReadySignal() {
   const frames = useRef(0);
   useFrame(() => {
     frames.current += 1;
     if (frames.current === 2) {
-      (window as unknown as { sceneReady?: boolean }).sceneReady = true;
+      (window as unknown as { sceneReady?: boolean; __visualReady?: boolean }).sceneReady = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        (window as unknown as { __visualReady?: boolean }).__visualReady = true;
+      }));
     }
   });
   return null;
@@ -54,14 +58,17 @@ export function App({ world }: { world: GameWorld }) {
     (window as unknown as { sceneWorld: GameWorld }).sceneWorld = world; // devtools + e2e inspection
     (window as unknown as { sceneWorldContext: ReturnType<typeof buildWorldContext> }).sceneWorldContext = buildWorldContext(world.layout);
     let onVisibility: (() => void) | undefined;
-    void restoreSnapshot(world.sim).then(() => {
+    if (visual) world.sim.pause();
+    void (visual ? Promise.resolve(false) : restoreSnapshot(world.sim)).then(() => {
       if (disposed) return;
+      if (visual) return;
       stop = connectLive(world.sim);
       // Fixed-step simulation remains independent of requestAnimationFrame when OBS throttles rendering.
       // Cap delta to 4× step to prevent time-warp when the tab is throttled or the browser pauses JS.
       const MAX_DELTA_S = (SIM_INTERVAL_MS / 1000) * 4;
       let last = performance.now();
       onVisibility = () => { if (document.visibilityState === 'visible') last = performance.now(); };
+      if (visual) return;
       document.addEventListener('visibilitychange', onVisibility);
       ticker = setInterval(() => {
         if (document.visibilityState !== 'visible') return;

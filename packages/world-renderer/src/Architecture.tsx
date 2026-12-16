@@ -127,43 +127,40 @@ function buildArchitecture(layout: WorldLayout, P: ArchPalette, propColors: Prop
 
   for (const w of arch.walls) {
     const g = (cut: boolean) => `${w.floorId}:${cut ? 'cut' : 'base'}`;
-    const along = (a: number, b: number, y0: number, y1: number, t: number, colors: Faces, mat: MatKey = 'matte', grime = 1, center = w.center) => {
-      const mid = (a + b) / 2;
-      const c: [number, number, number] = w.axis === 'x' ? [mid, (y0 + y1) / 2, center] : [center, (y0 + y1) / 2, mid];
-      const s: [number, number, number] = w.axis === 'x' ? [b - a, y1 - y0, t] : [t, y1 - y0, b - a];
-      // Camera-facing walls are split at the stub height: the upper part hides in cutaway views.
+    const [start, end] = w.points;
+    const dx = end[0] - start[0], dz = end[1] - start[1], len = Math.hypot(dx, dz);
+    const yaw = Math.atan2(-dz, dx);
+    const nx = -dz / len, nz = dx / len;
+    const along = (a: number, b: number, y0: number, y1: number, t: number, colors: Faces, mat: MatKey = 'matte', grime = 1, normal = w.normalOffset) => {
+      const d = (a + b) / 2;
+      const c: [number, number, number] = [start[0] + (dx * d) / len + nx * normal, (y0 + y1) / 2, start[1] + (dz * d) / len + nz * normal];
+      const s: [number, number, number] = [b - a, y1 - y0, t];
       const stub = w.y0 + P.stub;
       if (w.cut && y0 < stub && y1 > stub) {
-        batch.box(
-          g(false),
-          mat,
-          w.axis === 'x' ? [c[0], (y0 + stub) / 2, c[2]] : [c[0], (y0 + stub) / 2, c[2]],
-          [s[0], stub - y0, s[2]],
-          colors,
-          undefined,
-          grime,
-        );
-        batch.box(g(true), mat, w.axis === 'x' ? [c[0], (stub + y1) / 2, c[2]] : [c[0], (stub + y1) / 2, c[2]], [s[0], y1 - stub, s[2]], colors);
-      } else batch.box(g(w.cut && y0 >= stub - 1e-3), mat, c, s, colors, undefined, grime);
+        batch.box(g(false), mat, [c[0], (y0 + stub) / 2, c[2]], [s[0], stub - y0, s[2]], colors, [0, yaw, 0], grime);
+        batch.box(g(true), mat, [c[0], (stub + y1) / 2, c[2]], [s[0], y1 - stub, s[2]], colors, [0, yaw, 0]);
+      } else batch.box(g(w.cut && y0 >= stub - 1e-3), mat, c, s, colors, [0, yaw, 0], grime);
     };
-    // Face colours: each side shows the room it faces (paint) or the facade outside.
+    // Face colours: each side shows the room it faces (paint) or facade outside.
     const negC = tint(w.rooms[0]);
     const posC = tint(w.rooms[1]);
-    const wallFaces = w.axis === 'x' ? faces(P.plaster, { pz: posC, nz: negC }) : faces(P.plaster, { px: posC, nx: negC });
+    const wallFaces = faces(P.plaster, { pz: posC, nz: negC });
+    const from = 0, to = len;
     const top = w.y0 + w.height;
 
     if (w.kind === 'railing') {
       batch.box(
         g(false),
         'matte',
-        w.axis === 'x' ? [(w.from + w.to) / 2, w.y0 + 0.06, w.center] : [w.center, w.y0 + 0.06, (w.from + w.to) / 2],
-        w.axis === 'x' ? [w.to - w.from, 0.12, 0.14] : [0.14, 0.12, w.to - w.from],
+        [start[0] + dx / 2 + nx * w.normalOffset, w.y0 + 0.06, start[1] + dz / 2 + nz * w.normalOffset],
+        [len, 0.12, 0.14],
         P.concrete,
+        [0, yaw, 0],
       );
-      for (const y of [w.y0 + w.height, w.y0 + 0.16]) along(w.from, w.to, y - 0.03, y + 0.02, 0.05, faces(P.railing, {}), 'metal');
-      const n = Math.max(2, Math.round((w.to - w.from) / 0.13));
+      for (const y of [w.y0 + w.height, w.y0 + 0.16]) along(from, to, y - 0.03, y + 0.02, 0.05, faces(P.railing, {}), 'metal');
+      const n = Math.max(2, Math.round(len / 0.13));
       for (let i = 0; i <= n; i++) {
-        const a = w.from + ((w.to - w.from) * i) / n;
+        const a = (len * i) / n;
         const thick = i % 8 === 0 ? 0.05 : 0.018;
         along(a - thick / 2, a + thick / 2, w.y0 + 0.12, w.y0 + w.height, thick, faces(P.railing, {}), 'metal');
       }
@@ -171,24 +168,22 @@ function buildArchitecture(layout: WorldLayout, P: ArchPalette, propColors: Prop
     }
     if (w.kind === 'parapet') {
       along(
-        w.from,
-        w.to,
+        from,
+        to,
         w.y0,
         top,
         w.thickness,
-        w.axis === 'x'
-          ? faces(P.plaster, { pz: w.rooms[1] ? P.plaster : P.facade, nz: w.rooms[0] ? P.plaster : P.facade })
-          : faces(P.plaster, { px: w.rooms[1] ? P.plaster : P.facade, nx: w.rooms[0] ? P.plaster : P.facade }),
+        faces(P.plaster, { pz: w.rooms[1] ? P.plaster : P.facade, nz: w.rooms[0] ? P.plaster : P.facade }),
         'matte',
         P.grime,
       );
-      along(w.from - 0.04, w.to + 0.04, top, top + 0.06, w.thickness + 0.08, faces(P.concrete, {}));
+      along(from - 0.04, to + 0.04, top, top + 0.06, w.thickness + 0.08, faces(P.concrete, {}));
       continue;
     }
 
     // Solid wall with openings.
     const ops = [...w.openings].sort((p, q) => p.at - q.at);
-    let x = w.from;
+    let x = from;
     for (const o of ops) {
       const [a, b] = [o.at - o.width / 2, o.at + o.width / 2];
       along(x, a, w.y0, top, w.thickness, wallFaces, 'matte', P.grime);
@@ -197,7 +192,7 @@ function buildArchitecture(layout: WorldLayout, P: ArchPalette, propColors: Prop
       opening(w, o, along, g, lit);
       x = b;
     }
-    along(x, w.to, w.y0, top, w.thickness, wallFaces, 'matte', P.grime);
+    along(x, to, w.y0, top, w.thickness, wallFaces, 'matte', P.grime);
   }
 
   function opening(
@@ -238,7 +233,7 @@ function buildArchitecture(layout: WorldLayout, P: ArchPalette, propColors: Prop
                 ? 1
                 : 0;
       if (o.style === 'grille' && outside) {
-        const off = w.center + outside * (w.thickness / 2 + 0.04);
+        const off = w.normalOffset + outside * (w.thickness / 2 + 0.04);
         for (let x = a + 0.08; x < b - 0.04; x += 0.11) along(x - 0.008, x + 0.008, y0, y1, 0.016, faces(P.grille, {}), 'metal', 1, off);
         for (const y of [y0 + 0.02, (y0 + y1) / 2, y1 - 0.02]) along(a, b, y - 0.01, y + 0.01, 0.02, faces(P.grille, {}), 'metal', 1, off);
       }
@@ -247,13 +242,15 @@ function buildArchitecture(layout: WorldLayout, P: ArchPalette, propColors: Prop
     }
     if (o.style === 'opening') return;
     // Door leaf: animated by the simulation's door state (see DoorLeaves); swings into the private / inner room.
-    const intoNeg = w.rooms[0] !== null && (w.axis === 'x' || !w.rooms[1]);
+    const [start, end] = w.points;
+  const dx = end[0] - start[0], dz = end[1] - start[1], len = Math.hypot(dx, dz);
+  const yaw = Math.atan2(-dz, dx), intoNeg = w.rooms[0] !== null;
     leaves.push({
       id: o.id,
       floorId: w.floorId,
-      hinge: w.axis === 'x' ? [a + 0.04, w.y0, w.center] : [w.center, w.y0, a + 0.04],
-      base: w.axis === 'x' ? 0 : -Math.PI / 2,
-      swing: w.axis === 'x' ? (intoNeg ? 1 : -1) : intoNeg ? -1 : 1,
+      hinge: [start[0] + (dx * (a + 0.04)) / len, w.y0, start[1] + (dz * (a + 0.04)) / len],
+      base: yaw,
+      swing: intoNeg ? 1 : -1,
       width: o.width - 0.08,
       height: o.height - 0.06,
       color: P.doors[o.style] ?? P.doors.wood!,
@@ -262,12 +259,27 @@ function buildArchitecture(layout: WorldLayout, P: ArchPalette, propColors: Prop
     });
   }
 
+  // Ramps use same concrete/tread palette as stairs.
+  for (const ramp of arch.ramps) {
+    const g = `${ramp.floorId}:base`;
+    const dx = ramp.upper[0] - ramp.lower[0], dz = ramp.upper[2] - ramp.lower[2];
+    const run = Math.hypot(dx, dz), rise = ramp.upper[1] - ramp.lower[1];
+    const yaw = Math.atan2(dx, dz), pitch = -Math.atan2(rise, run);
+    const center: [number, number, number] = [(ramp.lower[0] + ramp.upper[0]) / 2, (ramp.lower[1] + ramp.upper[1]) / 2 - 0.08, (ramp.lower[2] + ramp.upper[2]) / 2];
+    batch.box(g, 'matte', center, [ramp.width, 0.16, Math.hypot(run, rise)], faces(P.concrete, { py: P.stairTread }), [pitch, yaw, 0]);
+    if (ramp.railing) for (const side of [-1, 1]) {
+      const offset = side * (ramp.width / 2 - 0.04);
+      const railCenter: [number, number, number] = [center[0] + Math.cos(yaw) * offset, center[1] + 0.48, center[2] - Math.sin(yaw) * offset];
+      batch.box(g, 'metal', railCenter, [0.05, 0.06, Math.hypot(run, rise)], faces(P.railing, {}), [pitch, yaw, 0]);
+    }
+  }
+
   // U-stairs: concrete steps with terrazzo treads, sloped soffit, handrail on the inner edge.
   for (const fl of arch.flights) {
     const g = `${fl.floorId}:base`;
     const rise = fl.to[1] - fl.from[1];
     const dz = fl.to[2] - fl.from[2];
-    const n = Math.max(1, Math.round(Math.abs(rise) / 0.17));
+    const n = Math.max(1, Math.round(Math.abs(rise) / fl.riser));
     const riser = rise / n;
     const tread = dz / n;
     for (let k = 0; k < n; k++) {
@@ -301,6 +313,19 @@ function buildArchitecture(layout: WorldLayout, P: ArchPalette, propColors: Prop
       [l.max[0] - l.min[0], l.max[1] - l.min[1], l.max[2] - l.min[2]],
       faces(P.concrete, { py: P.stairTread }),
     );
+
+  // Elevator cab: plain metal box and matching portal leaf. Shaft walls remain canonical room walls.
+  for (const cab of arch.elevators) {
+    const center: [number, number, number] = [(cab.min[0] + cab.max[0]) / 2, (cab.min[1] + cab.max[1]) / 2, (cab.min[2] + cab.max[2]) / 2];
+    batch.box(`${cab.floorId}:base`, 'metal', center, [cab.max[0] - cab.min[0], cab.max[1] - cab.min[1], cab.max[2] - cab.min[2]], faces('#87929a', {}));
+    const portal = arch.walls.flatMap((wall) => wall.openings.map((opening) => ({ wall, opening }))).find(({ opening }) => opening.id === cab.doorId);
+    if (portal) {
+      const { wall, opening } = portal;
+      const [start, end] = wall.points;
+      const dx = end[0] - start[0], dz = end[1] - start[1], len = Math.hypot(dx, dz);
+      leaves.push({ id: opening.id, floorId: wall.floorId, hinge: [start[0] + (dx * (opening.at - opening.width / 2 + 0.04)) / len, wall.y0, start[1] + (dz * (opening.at - opening.width / 2 + 0.04)) / len], base: Math.atan2(-dz, dx), swing: wall.rooms[0] !== null ? 1 : -1, width: opening.width - 0.08, height: opening.height - 0.06, color: P.doors.metal ?? P.doors.wood!, cut: wall.cut, y0: wall.y0 });
+    }
+  }
 
   // Procedural props.
   const m = new Matrix4(), _pos = new Vector3(), _q = new Quaternion(), _scl = new Vector3(), _eu = new Euler();

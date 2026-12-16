@@ -117,6 +117,7 @@ export function WorldEditor({ registry }: { registry: AssetRegistry }) {
       const entries = (await response.json()).prefabs as { id: string; revision: number }[];
       if (!active) return;
       serverIds.current = new Set(entries.map((entry) => entry.id));
+      for (const entry of entries) revisions.current[entry.id] = entry.revision;
       setTemplateNames((names) => [...new Set([...names, ...entries.map((entry) => entry.id)])]);
     }).catch(() => { if (active) setStatusMsg('Could not load server prefabs'); });
     return () => { active = false; };

@@ -20,6 +20,11 @@ export function openDb(path: string) {
       id TEXT PRIMARY KEY,
       data TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS world_drafts (
+      id TEXT PRIMARY KEY,
+      data TEXT NOT NULL,
+      revision INTEGER NOT NULL DEFAULT 1
+    );
     CREATE TABLE IF NOT EXISTS live_events (
       id TEXT PRIMARY KEY,
       source TEXT NOT NULL,
@@ -35,12 +40,24 @@ export function openDb(path: string) {
   const updatePrefab = db.prepare('UPDATE prefabs SET data = ?, revision = revision + 1 WHERE id = ? AND revision = ?');
   const getPrefab = db.prepare('SELECT data, revision FROM prefabs WHERE id = ?');
   const listPrefabs = db.prepare('SELECT id, revision FROM prefabs ORDER BY id');
+  const createWorldDraft = db.prepare('INSERT INTO world_drafts (id, data, revision) VALUES (?, ?, 1) ON CONFLICT(id) DO NOTHING');
+  const updateWorldDraft = db.prepare('UPDATE world_drafts SET data = ?, revision = revision + 1 WHERE id = ? AND revision = ?');
+  const getWorldDraft = db.prepare('SELECT data, revision FROM world_drafts WHERE id = ?');
   const insertSnap = db.prepare('INSERT INTO snapshots (world_id, tick, data) VALUES (?, ?, ?)');
   const latestSnap = db.prepare('SELECT id, tick, created_at, data FROM snapshots WHERE world_id = ? ORDER BY id DESC LIMIT 1');
   const prune = db.prepare('DELETE FROM snapshots WHERE world_id = ? AND id NOT IN (SELECT id FROM snapshots WHERE world_id = ? ORDER BY id DESC LIMIT 20)');
   const insertEvent = db.prepare('INSERT OR IGNORE INTO live_events (id, source, type, user_id, ts, data) VALUES (?, ?, ?, ?, ?, ?)');
   return {
     db,
+    saveWorldDraft(id: string, world: unknown, expectedRevision: number | null): number | null {
+      const data = JSON.stringify(world);
+      const result = expectedRevision === null ? createWorldDraft.run(id, data) : updateWorldDraft.run(data, id, expectedRevision);
+      return result.changes === 1 ? (expectedRevision ?? 0) + 1 : null;
+    },
+    getWorldDraft(id: string): { world: unknown; revision: number } | null {
+      const row = getWorldDraft.get(id) as { data: string; revision: number } | undefined;
+      return row ? { world: JSON.parse(row.data), revision: row.revision } : null;
+    },
     savePrefab(id: string, prefab: unknown, expectedRevision: number | null): number | null {
       const data = JSON.stringify(prefab);
       const result = expectedRevision === null ? createPrefab.run(id, data) : updatePrefab.run(data, id, expectedRevision);

@@ -1,4 +1,6 @@
 export * from './schema.ts';
+export * from './presentation.ts';
+export * from './topology.ts';
 export * from './layout.ts';
 export * from './nav.ts';
 export * from './architecture.ts';
@@ -7,3 +9,4 @@ export * from './profiles.ts';
 export * from './placement.ts';
 export * from './context.ts';
 export * from './editor.ts';
+export * from './worldConfigEditor.ts';

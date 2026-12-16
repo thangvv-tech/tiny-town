@@ -2486,11 +2486,6 @@
     }
   },
   "simulation": {
-    "entry": "ext:sidewalk-left",
-    "exits": [
-      "ext:sidewalk-left",
-      "ext:sidewalk-right"
-    ],
     "visitorHome": "lobby",
     "visitorGreeting": "Xin chào!",
     "guardPatrol": [
@@ -5101,5 +5096,26 @@
         ]
       }
     ]
-  }
+  },
+  "entry": "ext:sidewalk-left",
+  "exits": [
+    "ext:sidewalk-left",
+    "ext:sidewalk-right"
+  ],
+  "verticalLinks": [
+    {
+      "id": "stairs:main",
+      "type": "stairs",
+      "stairwell": "main",
+      "floors": [
+        "floor-1",
+        "floor-2",
+        "floor-3",
+        "floor-4",
+        "floor-5",
+        "roof"
+      ],
+      "stairs": {}
+    }
+  ]
 }

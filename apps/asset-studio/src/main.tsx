@@ -5,6 +5,8 @@ import { App } from './App.tsx';
 import gameConfig from '../../../configs/game.json';
 import './styles.css';
 
+const visual = new URLSearchParams(location.search).get('visual') === '1';
+if (visual) Object.defineProperty(window, 'devicePixelRatio', { configurable: true, value: 1 });
 const root = createRoot(document.getElementById('root')!);
 fetch(assetUrl('manifests/registry.json'))
   .then((r) => {
