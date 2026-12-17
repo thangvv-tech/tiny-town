@@ -40,7 +40,7 @@ describe('world config editor', () => {
   });
 
   it('edits a single unit without changing other instances of its template', () => {
-    const session = new WorldConfigSession(readJson('configs/worlds/ktt-404.json'), registry());
+    const session = new WorldConfigSession(readJson('configs/worlds/song-viet-court.json'), registry());
     const floor = session.world.floors.find((f) => f.units.length >= 2)!;
     const [first, second] = floor.units;
     const oldTemplate = first!.template;

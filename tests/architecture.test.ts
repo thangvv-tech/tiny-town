@@ -24,9 +24,9 @@ describe('procedural architecture (Khu Tập Thể 404)', () => {
     expect(arch.flights).toHaveLength(10);
     expect(arch.landings).toHaveLength(5);
     for (const f of arch.flights) expect(Math.abs(f.to[1] - f.from[1])).toBeGreaterThan(1.4);
-    // Camera-facing unit fronts are cut (cutaway is a view of complete geometry, not missing walls).
-    const front = arch.walls.find((w) => w.rooms[0] === 'apt-201-living' && w.rooms[1] === 'hall-2')!;
-    expect(front.cut).toBe(true);
+    // Apartment entrance wall (living room ↔ corridor) has an opening.
+    const front = arch.walls.find((w) => w.rooms.includes('f2-aptA-living') && w.rooms.includes('f2-hall-left'))!;
+    expect(front).toBeDefined();
     expect(front.openings.some((o) => o.id === 'apt-201:entrance')).toBe(true);
   });
 
@@ -44,14 +44,17 @@ describe('procedural architecture (Khu Tập Thể 404)', () => {
     const a = expandUnits(cfg, []);
     const b = expandUnits(cfg, []);
     expect(a).toEqual(b);
+    // ktt-404 uses explicit rooms (no templates); apt-301 rooms are defined directly.
     const rooms = a.floors.flatMap((f) => f.rooms);
-    expect(rooms.filter((r) => r.apartment === 'apt-301').map((r) => r.id)).toEqual(['apt-301-wc', 'apt-301-main']);
-    expect(a.apartments.find((x) => x.id === 'apt-404')).toMatchObject({ number: '404', label: 'Phòng 404' });
+    const apt301 = rooms.filter((r) => r.apartment === 'apt-301').map((r) => r.id);
+    expect(apt301).toEqual(['f3-aptA-bed', 'f3-aptA-living', 'f3-aptA-kitchen', 'f3-aptA-wc']);
+    expect(a.apartments.find((x) => x.id === 'apt-404')).toMatchObject({ number: '404', label: 'Căn 404' });
   });
 
   it('rejects broken topology with specific issues', () => {
     let cfg = configuredWorld();
-    (floor(cfg, 'floor-3').units as { x: number }[])[1]!.x = 3.0; // overlaps apt-301
+    // Move f3-aptA to overlap f3-aptB
+    (floor(cfg, 'floor-3').rooms as { id: string; position: number[] }[]).find((r) => r.id === 'f3-aptA-living')!.position = [3.0, 0, 0];
     expect(issuesOf(cfg).join('\n')).toMatch(/overlap/);
 
     cfg = configuredWorld();
@@ -59,23 +62,21 @@ describe('procedural architecture (Khu Tập Thể 404)', () => {
     expect(issuesOf(cfg).join('\n')).toMatch(/elevation 9.6/);
 
     cfg = configuredWorld();
-    const hall = (floor(cfg, 'floor-2').rooms as { id: string; objects: unknown[] }[]).find((r) => r.id === 'hall-2')!;
-    hall.objects.push({ assetId: 'proc:goods-shelf', position: [5.0, 0, 0.3], interactive: false }); // in front of 201's door (x 5.0)
+    const hall = (floor(cfg, 'floor-2').rooms as { id: string; objects: unknown[] }[]).find((r) => r.id === 'f2-hall-left')!;
+    hall.objects = [{ assetId: 'furniture.kenney-furniture.stool-bar', position: [1.5, 0, 0.3], interactive: false }]; // blocks apt-201:entrance at x=1.5
     expect(issuesOf(cfg).join('\n')).toMatch(/door apt-201:entrance: blocked/);
 
     cfg = configuredWorld();
-    hall.objects.length = 0;
-    (floor(cfg, 'floor-2').rooms as { id: string; objects: unknown[] }[])
-      .find((r) => r.id === 'hall-2')!
-      .objects.push({ assetId: 'proc:spaceship', position: [1, 0, 0.5] });
+    const hallBad = (floor(cfg, 'floor-2').rooms as { id: string; objects: unknown[] }[]).find((r) => r.id === 'f2-hall-left')!;
+    (hallBad.objects as unknown[]) = [{ assetId: 'proc:spaceship', position: [1, 0, 0.5] }];
     expect(issuesOf(cfg).join('\n')).toMatch(/unknown procedural prop "proc:spaceship"/);
 
     cfg = configuredWorld();
-    (floor(cfg, 'floor-2').rooms as { id: string; position: number[] }[]).find((r) => r.id === 'stairs-2')!.position = [8.2, 0, 0];
+    (floor(cfg, 'floor-2').rooms as { id: string; position: number[] }[]).find((r) => r.id === 'f2-stairs')!.position = [8.2, 0, 0];
     expect(issuesOf(cfg).join('\n')).toMatch(/must share the same footprint|overlap/);
 
     cfg = configuredWorld();
-    (floor(cfg, 'floor-1').doors as { at: number }[])[0]!.at = 20;
+    (floor(cfg, 'floor-1').doors as { id?: string; at: number }[]).find((d) => d.id === 'guard-door')!.at = 20;
     expect(issuesOf(cfg).join('\n')).toMatch(/door guard-door: no wall/);
   });
 

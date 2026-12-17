@@ -1,0 +1,2282 @@
+{
+  "studio": {
+    "label": "Căn hộ một phòng",
+    "width": 4,
+    "depth": 5.2,
+    "paints": [
+      "#efe3c8",
+      "#e6dcc4",
+      "#dfe3d2"
+    ],
+    "rooms": [
+      {
+        "key": "wc",
+        "type": "bathroom",
+        "label": "WC",
+        "x": 0,
+        "w": 1.2,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.6,
+            "width": 0.5,
+            "sill": 1.6,
+            "height": 0.5,
+            "style": "vent"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.toilet",
+            "position": [
+              0.6,
+              0,
+              0.55
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.bathroom-sink",
+            "position": [
+              0.6,
+              0,
+              1.8
+            ]
+          }
+        ]
+      },
+      {
+        "key": "main",
+        "type": "apartment",
+        "label": "Phòng chính",
+        "x": 1.2,
+        "w": 2.8,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.65,
+            "width": 0.9
+          },
+          {
+            "side": "front",
+            "at": 0.75,
+            "width": 0.9,
+            "sill": 1.1,
+            "height": 1
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.bed-single",
+            "position": [
+              0.65,
+              0,
+              1.2
+            ]
+          },
+          {
+            "assetId": "proc:wood-wardrobe",
+            "position": [
+              2.1199999999999997,
+              0,
+              0.35
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:low-table",
+            "position": [
+              2.0999999999999996,
+              0,
+              2
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.chair",
+            "position": [
+              1.4499999999999997,
+              0,
+              2
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "assetId": "proc:rice-cooker",
+            "position": [
+              2.0999999999999996,
+              0.5,
+              2
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:curtain",
+            "position": [
+              0.65,
+              0.95,
+              0.06
+            ],
+            "interactive": false,
+            "scale": [
+              0.8,
+              1,
+              1
+            ]
+          },
+          {
+            "assetId": "proc:standing-fan",
+            "position": [
+              0.35,
+              0,
+              3.2
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.4,
+              2.45,
+              2.6
+            ],
+            "color": "#ffd39a",
+            "intensity": 4,
+            "distance": 6.5
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "between": [
+          "wc",
+          "main"
+        ],
+        "at": 4.3,
+        "width": 0.7
+      }
+    ],
+    "entrance": {
+      "room": "main",
+      "at": 3.2
+    },
+    "decor": [
+      [
+        {
+          "room": "main",
+          "objects": [
+            {
+              "assetId": "proc:calendar",
+              "position": [
+                1.6,
+                1.5,
+                0.03
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "room": "main",
+          "objects": [
+            {
+              "assetId": "proc:wall-photo",
+              "position": [
+                1.6,
+                1.55,
+                0.03
+              ],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.radio",
+              "position": [
+                2.1199999999999997,
+                1.9,
+                0.35
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "room": "main",
+          "objects": [
+            {
+              "assetId": "proc:potted-plant",
+              "position": [
+                2.4499999999999997,
+                0,
+                3
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "studio-s": {
+    "label": "Căn hộ một phòng",
+    "width": 3.6,
+    "depth": 5.2,
+    "paints": [
+      "#efe3c8",
+      "#e6dcc4",
+      "#dfe3d2"
+    ],
+    "rooms": [
+      {
+        "key": "wc",
+        "type": "bathroom",
+        "label": "WC",
+        "x": 0,
+        "w": 1,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.5,
+            "width": 0.5,
+            "sill": 1.6,
+            "height": 0.5,
+            "style": "vent"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.toilet",
+            "position": [
+              0.5,
+              0,
+              0.55
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.bathroom-sink",
+            "position": [
+              0.5,
+              0,
+              1.8
+            ]
+          }
+        ]
+      },
+      {
+        "key": "main",
+        "type": "apartment",
+        "label": "Phòng chính",
+        "x": 1,
+        "w": 2.6,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.65,
+            "width": 0.9
+          },
+          {
+            "side": "front",
+            "at": 0.75,
+            "width": 0.9,
+            "sill": 1.1,
+            "height": 1
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.bed-single",
+            "position": [
+              0.65,
+              0,
+              1.2
+            ]
+          },
+          {
+            "assetId": "proc:wood-wardrobe",
+            "position": [
+              0.55,
+              0,
+              0.35
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:low-table",
+            "position": [
+              1.9000000000000001,
+              0,
+              2
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.chair",
+            "position": [
+              1.25,
+              0,
+              2
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "assetId": "proc:rice-cooker",
+            "position": [
+              1.9000000000000001,
+              0.5,
+              2
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:curtain",
+            "position": [
+              0.65,
+              0.95,
+              0.06
+            ],
+            "interactive": false,
+            "scale": [
+              0.8,
+              1,
+              1
+            ]
+          },
+          {
+            "assetId": "proc:standing-fan",
+            "position": [
+              0.35,
+              0,
+              3.2
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.3,
+              2.45,
+              2.6
+            ],
+            "color": "#ffd39a",
+            "intensity": 4,
+            "distance": 6.5
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "between": [
+          "wc",
+          "main"
+        ],
+        "at": 4.3,
+        "width": 0.7
+      }
+    ],
+    "entrance": {
+      "room": "main",
+      "at": 2.8
+    },
+    "decor": [
+      [
+        {
+          "room": "main",
+          "objects": [
+            {
+              "assetId": "proc:calendar",
+              "position": [
+                1.6,
+                1.5,
+                0.03
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "room": "main",
+          "objects": [
+            {
+              "assetId": "proc:wall-photo",
+              "position": [
+                1.6,
+                1.55,
+                0.03
+              ],
+              "interactive": false
+            },
+            {
+              "assetId": "props.kenney-furniture.radio",
+              "position": [
+                1.92,
+                1.9,
+                0.35
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "room": "main",
+          "objects": [
+            {
+              "assetId": "proc:potted-plant",
+              "position": [
+                2.25,
+                0,
+                3
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "one-bed": {
+    "label": "Căn hộ một phòng ngủ",
+    "width": 8.4,
+    "depth": 5.2,
+    "paints": [
+      "#efe3c8",
+      "#e9ddc2",
+      "#e3e6d6"
+    ],
+    "rooms": [
+      {
+        "key": "wc",
+        "type": "bathroom",
+        "label": "WC",
+        "x": 0,
+        "w": 1.2,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.6,
+            "width": 0.5,
+            "sill": 1.6,
+            "height": 0.5,
+            "style": "vent"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.toilet",
+            "position": [
+              0.6,
+              0,
+              0.55
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.bathroom-sink",
+            "position": [
+              0.6,
+              0,
+              1.8
+            ]
+          }
+        ]
+      },
+      {
+        "key": "living",
+        "type": "living",
+        "label": "Phòng khách",
+        "x": 1.2,
+        "w": 3.4,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 1,
+            "width": 1
+          },
+          {
+            "side": "front",
+            "at": 1.1,
+            "width": 1,
+            "sill": 1.1,
+            "height": 1
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.lounge-sofa",
+            "position": [
+              1.03,
+              0,
+              0.5
+            ]
+          },
+          {
+            "assetId": "proc:low-table",
+            "position": [
+              1.03,
+              0,
+              1.7
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.kitchen-cabinet",
+            "position": [
+              2.4,
+              0,
+              0.52
+            ]
+          },
+          {
+            "assetId": "proc:rice-cooker",
+            "position": [
+              2.4,
+              0.9,
+              0.35
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.kitchen-fridge",
+            "position": [
+              3.04,
+              0,
+              1.5
+            ],
+            "rotation": [
+              0,
+              -1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "assetId": "proc:altar",
+            "position": [
+              2.4,
+              1.75,
+              0.2
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:calendar",
+            "position": [
+              1.6,
+              1.55,
+              0.03
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:wall-photo",
+            "position": [
+              0.5,
+              1.6,
+              0.03
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.ceiling-fan",
+            "position": [
+              1.7,
+              2.4,
+              2.4
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:standing-fan",
+            "position": [
+              0.35,
+              0,
+              3.1
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:curtain",
+            "position": [
+              1,
+              0.95,
+              0.06
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.7,
+              2.45,
+              2.6
+            ],
+            "color": "#ffd39a",
+            "intensity": 5,
+            "distance": 6.5
+          }
+        ]
+      },
+      {
+        "key": "bedroom",
+        "type": "bedroom",
+        "label": "Phòng ngủ",
+        "x": 4.6,
+        "w": 2.6,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.9,
+            "width": 1
+          },
+          {
+            "side": "front",
+            "at": 1.3,
+            "width": 0.9,
+            "sill": 1.2,
+            "height": 0.9
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.bed-single",
+            "position": [
+              0.65,
+              0,
+              1.2
+            ]
+          },
+          {
+            "assetId": "proc:wood-wardrobe",
+            "position": [
+              1.9000000000000001,
+              0,
+              0.35
+            ],
+            "interactive": false
+          }
+        ]
+      },
+      {
+        "key": "balcony",
+        "type": "balcony",
+        "label": "Ban công",
+        "x": 7.2,
+        "w": 1.2,
+        "d": 5.2,
+        "edges": {
+          "front": "railing",
+          "right": "railing",
+          "back": "wall"
+        },
+        "objects": [
+          {
+            "assetId": "proc:laundry-rack",
+            "position": [
+              0.6,
+              0,
+              1.5
+            ],
+            "interactive": false,
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "assetId": "proc:potted-plant",
+            "position": [
+              0.6,
+              0,
+              3.3
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:awning",
+            "position": [
+              0.6,
+              2.35,
+              2.6
+            ],
+            "interactive": false,
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "between": [
+          "wc",
+          "living"
+        ],
+        "at": 4.3,
+        "width": 0.7
+      },
+      {
+        "between": [
+          "living",
+          "bedroom"
+        ],
+        "at": 4.3,
+        "width": 0.8
+      },
+      {
+        "between": [
+          "bedroom",
+          "balcony"
+        ],
+        "at": 4.3,
+        "width": 0.8
+      }
+    ],
+    "entrance": {
+      "room": "living",
+      "at": 3.6
+    },
+    "decor": [
+      [
+        {
+          "room": "bedroom",
+          "objects": [
+            {
+              "assetId": "proc:calendar",
+              "position": [
+                1.9,
+                1.5,
+                0.03
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "room": "living",
+          "objects": [
+            {
+              "assetId": "proc:potted-plant",
+              "position": [
+                0.35,
+                0,
+                2.4
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "family": {
+    "label": "Căn hộ gia đình",
+    "width": 9.2,
+    "depth": 5.2,
+    "paints": [
+      "#efe3c8",
+      "#e8dbbd",
+      "#e1e5d3"
+    ],
+    "rooms": [
+      {
+        "key": "balcony",
+        "type": "balcony",
+        "label": "Ban công",
+        "x": 0,
+        "w": 1.2,
+        "d": 5.2,
+        "edges": {
+          "front": "railing",
+          "left": "railing",
+          "back": "wall"
+        },
+        "objects": [
+          {
+            "assetId": "proc:laundry-rack",
+            "position": [
+              0.6,
+              0,
+              1.5
+            ],
+            "interactive": false,
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "assetId": "proc:potted-plant",
+            "position": [
+              0.6,
+              0,
+              3.3
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:awning",
+            "position": [
+              0.6,
+              2.35,
+              2.6
+            ],
+            "interactive": false,
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "key": "bedroom",
+        "type": "bedroom",
+        "label": "Phòng ngủ",
+        "x": 1.2,
+        "w": 2.8,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.9,
+            "width": 1
+          },
+          {
+            "side": "front",
+            "at": 1.4,
+            "width": 0.9,
+            "sill": 1.2,
+            "height": 0.9
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.bed-double",
+            "position": [
+              1.08,
+              0,
+              1.12
+            ],
+            "scale": [
+              0.75,
+              0.85,
+              0.75
+            ]
+          },
+          {
+            "assetId": "props.kenney-furniture.television-vintage",
+            "position": [
+              2.3499999999999996,
+              0,
+              0.35
+            ],
+            "interactive": false,
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "key": "living",
+        "type": "living",
+        "label": "Phòng khách",
+        "x": 4,
+        "w": 3.6,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 1,
+            "width": 1
+          },
+          {
+            "side": "front",
+            "at": 1.1,
+            "width": 1,
+            "sill": 1.1,
+            "height": 1
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.lounge-sofa",
+            "position": [
+              1.03,
+              0,
+              0.5
+            ]
+          },
+          {
+            "assetId": "proc:low-table",
+            "position": [
+              1.03,
+              0,
+              1.7
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.kitchen-cabinet",
+            "position": [
+              2.6,
+              0,
+              0.52
+            ]
+          },
+          {
+            "assetId": "proc:rice-cooker",
+            "position": [
+              2.6,
+              0.9,
+              0.35
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.kitchen-fridge",
+            "position": [
+              3.24,
+              0,
+              1.5
+            ],
+            "rotation": [
+              0,
+              -1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "assetId": "proc:altar",
+            "position": [
+              2.6,
+              1.75,
+              0.2
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:calendar",
+            "position": [
+              1.6,
+              1.55,
+              0.03
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:wall-photo",
+            "position": [
+              0.5,
+              1.6,
+              0.03
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.ceiling-fan",
+            "position": [
+              1.8,
+              2.4,
+              2.4
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:standing-fan",
+            "position": [
+              0.35,
+              0,
+              3.1
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:curtain",
+            "position": [
+              1,
+              0.95,
+              0.06
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.8,
+              2.45,
+              2.6
+            ],
+            "color": "#ffd39a",
+            "intensity": 5,
+            "distance": 6.5
+          }
+        ]
+      },
+      {
+        "key": "wc",
+        "type": "bathroom",
+        "label": "WC",
+        "x": 7.6,
+        "w": 1.6,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.8,
+            "width": 0.5,
+            "sill": 1.6,
+            "height": 0.5,
+            "style": "vent"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.toilet",
+            "position": [
+              0.8,
+              0,
+              0.55
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.bathroom-sink",
+            "position": [
+              0.8,
+              0,
+              1.8
+            ]
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "between": [
+          "balcony",
+          "bedroom"
+        ],
+        "at": 4.3,
+        "width": 0.8
+      },
+      {
+        "between": [
+          "bedroom",
+          "living"
+        ],
+        "at": 4.3,
+        "width": 0.8
+      },
+      {
+        "between": [
+          "living",
+          "wc"
+        ],
+        "at": 4.3,
+        "width": 0.7
+      }
+    ],
+    "entrance": {
+      "room": "living",
+      "at": 6.2
+    },
+    "decor": [
+      [
+        {
+          "room": "living",
+          "objects": [
+            {
+              "assetId": "proc:potted-plant",
+              "position": [
+                0.35,
+                0,
+                2.4
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "room": "bedroom",
+          "objects": [
+            {
+              "assetId": "proc:calendar",
+              "position": [
+                2.4,
+                1.5,
+                0.03
+              ],
+              "interactive": false
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "special": {
+    "label": "Phòng 404",
+    "width": 3.6,
+    "depth": 5.2,
+    "paints": [
+      "#c9bfa6"
+    ],
+    "rooms": [
+      {
+        "key": "room",
+        "type": "apartment",
+        "label": "Phòng 404",
+        "x": 0,
+        "w": 3.6,
+        "d": 5.2,
+        "windows": [
+          {
+            "side": "back",
+            "at": 1.8,
+            "width": 0.9,
+            "style": "grille"
+          },
+          {
+            "side": "front",
+            "at": 0.7,
+            "width": 0.6,
+            "sill": 1.3,
+            "height": 0.7,
+            "style": "grille"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.bookcase-open",
+            "position": [
+              0.5,
+              0,
+              0.32
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "props.kenney-furniture.cardboard-box-closed",
+            "position": [
+              1.5,
+              0,
+              0.4
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "props.kenney-furniture.cardboard-box-open",
+            "position": [
+              2.2,
+              0,
+              0.45
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.chair",
+            "position": [
+              2.6,
+              0,
+              2.2
+            ],
+            "rotation": [
+              0,
+              -0.6,
+              0
+            ]
+          },
+          {
+            "assetId": "props.kenney-furniture.radio",
+            "position": [
+              3.1,
+              0,
+              0.3
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:wall-photo",
+            "position": [
+              1.8,
+              1.7,
+              0.03
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:calendar",
+            "position": [
+              3.2,
+              1.5,
+              0.03
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.8,
+              2.3,
+              2.4
+            ],
+            "color": "#9fc0e8",
+            "intensity": 2.2,
+            "distance": 5
+          }
+        ]
+      }
+    ],
+    "doors": [],
+    "entrance": {
+      "room": "room",
+      "at": 1.8,
+      "style": "old-wood"
+    }
+  },
+  "creative-studio": {
+    "label": "Studio sáng tạo",
+    "width": 4,
+    "depth": 5.2,
+    "paints": [
+      "#f2e4d8",
+      "#e6ece4",
+      "#f4ead5"
+    ],
+    "rooms": [
+      {
+        "key": "wc",
+        "type": "bathroom",
+        "label": "WC",
+        "x": 0,
+        "z": 0,
+        "w": 1.4,
+        "d": 2.2,
+        "laneZ": 1.6,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.7,
+            "width": 0.6,
+            "style": "vent"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.toilet",
+            "position": [
+              0.6,
+              0,
+              0.55
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              0.7,
+              2.3,
+              1.1
+            ],
+            "intensity": 4,
+            "distance": 4
+          }
+        ]
+      },
+      {
+        "key": "nook",
+        "type": "bedroom",
+        "label": "Góc nghỉ ngơi",
+        "x": 0,
+        "z": 2.2,
+        "w": 1.4,
+        "d": 3,
+        "laneZ": 2.4,
+        "edges": {
+          "right": "open"
+        },
+        "windows": [
+          {
+            "side": "front",
+            "at": 0.7,
+            "width": 0.8
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kaykit-furniture.lamp-standing",
+            "position": [
+              0.45,
+              0,
+              0.45
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              0.7,
+              2.4,
+              1.5
+            ],
+            "intensity": 4.5,
+            "distance": 5
+          }
+        ]
+      },
+      {
+        "key": "main",
+        "type": "studio",
+        "label": "Xưởng sáng tác",
+        "x": 1.4,
+        "z": 0,
+        "w": 2.6,
+        "d": 5.2,
+        "laneZ": 3.8,
+        "edges": {
+          "left": "open"
+        },
+        "windows": [
+          {
+            "side": "back",
+            "at": 1.3,
+            "width": 1.2
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kaykit-furniture.table-small",
+            "position": [
+              1.3,
+              0,
+              0.55
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kaykit-furniture.chair-stool-wood",
+            "position": [
+              1.3,
+              0,
+              1.15
+            ]
+          },
+          {
+            "assetId": "props.kaykit-furniture.pictureframe-standing-a",
+            "position": [
+              2.1,
+              0,
+              0.45
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:potted-plant",
+            "position": [
+              2.1,
+              0,
+              4.7
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.3,
+              2.4,
+              2.6
+            ],
+            "intensity": 6.5,
+            "distance": 7
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "between": [
+          "main",
+          "wc"
+        ],
+        "at": 1.6,
+        "width": 0.8,
+        "style": "wood"
+      }
+    ],
+    "entrance": {
+      "room": "main",
+      "at": 2.7,
+      "style": "wood"
+    },
+    "decor": []
+  },
+  "home-office": {
+    "label": "Căn hộ làm việc",
+    "width": 3.6,
+    "depth": 5.2,
+    "paints": [
+      "#dfe5ec",
+      "#e8eef2"
+    ],
+    "rooms": [
+      {
+        "key": "office",
+        "type": "office",
+        "label": "Phòng làm việc",
+        "x": 0,
+        "z": 0,
+        "w": 2.2,
+        "d": 2.6,
+        "laneZ": 1.8,
+        "windows": [
+          {
+            "side": "back",
+            "at": 1.1,
+            "width": 1
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.desk",
+            "position": [
+              1.3,
+              0,
+              0.55
+            ]
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.1,
+              2.4,
+              1.3
+            ],
+            "intensity": 6,
+            "distance": 6
+          }
+        ]
+      },
+      {
+        "key": "wc",
+        "type": "bathroom",
+        "label": "WC",
+        "x": 2.2,
+        "z": 0,
+        "w": 1.4,
+        "d": 2.6,
+        "laneZ": 1.8,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.7,
+            "width": 0.6,
+            "style": "vent"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.toilet",
+            "position": [
+              0.7,
+              0,
+              0.55
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              0.7,
+              2.3,
+              1.3
+            ],
+            "intensity": 4,
+            "distance": 4
+          }
+        ]
+      },
+      {
+        "key": "main",
+        "type": "living",
+        "label": "Phòng khách & ngủ",
+        "x": 0,
+        "z": 2.6,
+        "w": 3.6,
+        "d": 2.6,
+        "laneZ": 1.5,
+        "windows": [
+          {
+            "side": "front",
+            "at": 0.8,
+            "width": 0.9
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kaykit-furniture.chair-b",
+            "position": [
+              2,
+              0,
+              0.55
+            ]
+          },
+          {
+            "assetId": "proc:potted-plant",
+            "position": [
+              3.1,
+              0,
+              2.1
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.8,
+              2.4,
+              1.3
+            ],
+            "intensity": 6,
+            "distance": 6
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "between": [
+          "main",
+          "office"
+        ],
+        "at": 1.1,
+        "width": 0.85,
+        "style": "wood"
+      },
+      {
+        "between": [
+          "main",
+          "wc"
+        ],
+        "at": 2.9,
+        "width": 0.8,
+        "style": "wood"
+      }
+    ],
+    "entrance": {
+      "room": "main",
+      "at": 2.4,
+      "style": "wood"
+    },
+    "decor": []
+  },
+  "penthouse": {
+    "label": "Căn hộ áp mái",
+    "width": 4,
+    "depth": 5.2,
+    "paints": [
+      "#f4f4f0",
+      "#eaeae4"
+    ],
+    "rooms": [
+      {
+        "key": "wc",
+        "type": "bathroom",
+        "label": "WC",
+        "x": 0,
+        "z": 0,
+        "w": 1.4,
+        "d": 3.6,
+        "laneZ": 1.8,
+        "windows": [
+          {
+            "side": "back",
+            "at": 0.7,
+            "width": 0.6,
+            "style": "vent"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.toilet",
+            "position": [
+              0.7,
+              0,
+              0.6
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.bathroom-sink",
+            "position": [
+              0.7,
+              0,
+              3
+            ]
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              0.7,
+              2.3,
+              1.8
+            ],
+            "intensity": 4.5,
+            "distance": 5
+          }
+        ]
+      },
+      {
+        "key": "main",
+        "type": "living",
+        "label": "Phòng khách áp mái",
+        "x": 1.4,
+        "z": 0,
+        "w": 2.6,
+        "d": 3.6,
+        "laneZ": 2.6,
+        "edges": {
+          "front": "open"
+        },
+        "windows": [
+          {
+            "side": "back",
+            "at": 1.3,
+            "width": 1.2
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.lounge-sofa",
+            "position": [
+              1.3,
+              0,
+              0.65
+            ]
+          },
+          {
+            "assetId": "furniture.kaykit-furniture.lamp-standing",
+            "position": [
+              2.2,
+              0,
+              0.45
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.3,
+              2.4,
+              1.8
+            ],
+            "intensity": 7,
+            "distance": 7
+          }
+        ]
+      },
+      {
+        "key": "terrace",
+        "type": "terrace",
+        "label": "Sân thượng riêng",
+        "x": 0,
+        "z": 3.6,
+        "w": 4,
+        "d": 1.6,
+        "laneZ": 0.8,
+        "edges": {
+          "back": "open",
+          "front": "railing",
+          "left": "railing",
+          "right": "railing"
+        },
+        "objects": [
+          {
+            "assetId": "proc:potted-plant",
+            "position": [
+              0.4,
+              0,
+              1.3
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:potted-plant",
+            "position": [
+              3.6,
+              0,
+              1.3
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              2,
+              2.4,
+              0.8
+            ],
+            "intensity": 5,
+            "distance": 6
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "between": [
+          "main",
+          "wc"
+        ],
+        "at": 1.8,
+        "width": 0.8,
+        "style": "wood"
+      }
+    ],
+    "entrance": {
+      "room": "terrace",
+      "at": 2,
+      "style": "wood"
+    },
+    "decor": []
+  },
+  "golden-one-bedroom-v1": {
+    "label": "Golden One-Bedroom v1",
+    "width": 8.4,
+    "depth": 5.2,
+    "paints": [
+      "#f2eadc"
+    ],
+    "rooms": [
+      {
+        "key": "bedroom",
+        "type": "bedroom",
+        "label": "Phòng ngủ",
+        "x": 0,
+        "z": 0,
+        "w": 3.2,
+        "d": 3.2,
+        "laneZ": 2.75,
+        "floorFinish": "bedroom",
+        "windows": [
+          {
+            "side": "back",
+            "at": 1.6,
+            "width": 1.2
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.bed-single",
+            "position": [
+              0.75,
+              0,
+              1.25
+            ]
+          },
+          {
+            "assetId": "furniture.kaykit-furniture.rug-oval-a",
+            "position": [
+              1.5,
+              0.01,
+              1.4
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.side-table",
+            "position": [
+              1.5,
+              0,
+              0.45
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kaykit-furniture.lamp-table",
+            "position": [
+              1.5,
+              0.55,
+              0.45
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:wood-wardrobe",
+            "position": [
+              2.45,
+              0,
+              0.35
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:curtain",
+            "position": [
+              1.6,
+              0.95,
+              0.06
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "props.kaykit-furniture.cactus-medium-a",
+            "position": [
+              2.85,
+              0,
+              1.3
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1.6,
+              2.4,
+              1.6
+            ],
+            "color": "#ffd296",
+            "intensity": 3,
+            "distance": 6
+          }
+        ]
+      },
+      {
+        "key": "wc",
+        "type": "bathroom",
+        "label": "Phòng tắm",
+        "x": 0,
+        "z": 3.2,
+        "w": 2,
+        "d": 2,
+        "laneZ": 1.5,
+        "floorFinish": "bathroom",
+        "windows": [
+          {
+            "side": "left",
+            "at": 1,
+            "width": 0.6,
+            "sill": 1.5,
+            "height": 0.6,
+            "style": "vent"
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.toilet",
+            "position": [
+              0.55,
+              0,
+              0.55
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.bathroom-sink",
+            "position": [
+              1.05,
+              0,
+              0.45
+            ]
+          },
+          {
+            "assetId": "furniture.kenney-furniture.bathroom-cabinet",
+            "position": [
+              1.55,
+              1.1,
+              0.45
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              1,
+              2.4,
+              1
+            ],
+            "color": "#fff2e0",
+            "intensity": 2.8,
+            "distance": 5
+          }
+        ]
+      },
+      {
+        "key": "entry",
+        "type": "lobby",
+        "label": "Sảnh vào",
+        "x": 2,
+        "z": 3.2,
+        "w": 1.2,
+        "d": 2,
+        "laneZ": 1,
+        "floorFinish": "kitchen",
+        "edges": {
+          "right": "open"
+        },
+        "objects": [],
+        "lights": [
+          {
+            "position": [
+              0.6,
+              2.4,
+              1
+            ],
+            "color": "#ffe4bd",
+            "intensity": 2.6,
+            "distance": 5
+          }
+        ]
+      },
+      {
+        "key": "living",
+        "type": "living",
+        "label": "Phòng khách",
+        "x": 3.2,
+        "z": 0,
+        "w": 4.2,
+        "d": 3.2,
+        "laneZ": 2.3,
+        "floorFinish": "living",
+        "edges": {
+          "front": "open"
+        },
+        "windows": [
+          {
+            "side": "back",
+            "at": 2.1,
+            "width": 1.4
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.lounge-sofa",
+            "position": [
+              1.15,
+              0,
+              0.5
+            ]
+          },
+          {
+            "assetId": "proc:low-table",
+            "position": [
+              1.15,
+              0,
+              1.4
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kaykit-furniture.lamp-standing",
+            "position": [
+              0.4,
+              0,
+              0.45
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.bookcase-open",
+            "position": [
+              2.9,
+              0,
+              0.45
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:curtain",
+            "position": [
+              2.1,
+              0.95,
+              0.06
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "proc:wall-photo",
+            "position": [
+              1.15,
+              1.6,
+              0.03
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              2.1,
+              2.45,
+              1.6
+            ],
+            "color": "#ffd8a8",
+            "intensity": 3.4,
+            "distance": 7
+          }
+        ]
+      },
+      {
+        "key": "kitchen",
+        "type": "kitchen",
+        "label": "Bếp & Phòng ăn",
+        "x": 3.2,
+        "z": 3.2,
+        "w": 4.2,
+        "d": 2,
+        "laneZ": 0.55,
+        "floorFinish": "kitchen",
+        "edges": {
+          "back": "open",
+          "left": "open"
+        },
+        "windows": [
+          {
+            "side": "front",
+            "at": 2.1,
+            "width": 1.2,
+            "sill": 1.1,
+            "height": 1
+          }
+        ],
+        "objects": [
+          {
+            "assetId": "furniture.kenney-furniture.kitchen-cabinet",
+            "position": [
+              2.45,
+              0,
+              1.42
+            ],
+            "rotation": [
+              0,
+              3.141592653589793,
+              0
+            ]
+          },
+          {
+            "assetId": "proc:rice-cooker",
+            "position": [
+              2.45,
+              0.9,
+              1.52
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.kitchen-stove",
+            "position": [
+              2.65,
+              0,
+              1.42
+            ],
+            "rotation": [
+              0,
+              3.141592653589793,
+              0
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kenney-furniture.kitchen-fridge",
+            "position": [
+              3.65,
+              0,
+              1.32
+            ],
+            "rotation": [
+              0,
+              3.141592653589793,
+              0
+            ]
+          },
+          {
+            "assetId": "furniture.kaykit-furniture.table-small",
+            "position": [
+              1.25,
+              0,
+              1.45
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.kaykit-furniture.chair-a-wood",
+            "position": [
+              0.7,
+              0,
+              1.45
+            ],
+            "rotation": [
+              0,
+              1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "assetId": "furniture.kaykit-furniture.chair-a-wood",
+            "position": [
+              1.55,
+              0,
+              1.45
+            ],
+            "rotation": [
+              0,
+              -1.5707963267948966,
+              0
+            ]
+          },
+          {
+            "assetId": "furniture.kenney-furniture.kitchen-sink",
+            "position": [
+              2,
+              0,
+              1.42
+            ],
+            "rotation": [
+              0,
+              3.141592653589793,
+              0
+            ],
+            "interactive": false
+          }
+        ],
+        "lights": [
+          {
+            "position": [
+              2.1,
+              2.45,
+              1
+            ],
+            "color": "#ffe4bd",
+            "intensity": 3,
+            "distance": 6
+          }
+        ]
+      },
+      {
+        "key": "balcony",
+        "type": "balcony",
+        "label": "Ban công",
+        "x": 7.4,
+        "z": 0,
+        "w": 1,
+        "d": 5.2,
+        "laneZ": 2.6,
+        "floorFinish": "balcony",
+        "edges": {
+          "front": "railing",
+          "right": "railing",
+          "back": "wall"
+        },
+        "objects": [
+          {
+            "assetId": "proc:potted-plant",
+            "position": [
+              0.5,
+              0,
+              1
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "props.kaykit-furniture.cactus-small-a",
+            "position": [
+              0.5,
+              0,
+              2.1
+            ],
+            "interactive": false
+          },
+          {
+            "assetId": "furniture.vn-props.vn-plastic-chair",
+            "position": [
+              0.5,
+              0,
+              3.4
+            ]
+          }
+        ]
+      }
+    ],
+    "doors": [
+      {
+        "between": [
+          "entry",
+          "wc"
+        ],
+        "at": 4.65,
+        "width": 0.75
+      },
+      {
+        "between": [
+          "entry",
+          "bedroom"
+        ],
+        "at": 2.6,
+        "width": 0.8
+      },
+      {
+        "between": [
+          "living",
+          "balcony"
+        ],
+        "at": 2.3,
+        "width": 0.85
+      }
+    ],
+    "entrance": {
+      "room": "entry",
+      "at": 2.6
+    },
+    "decor": []
+  }
+}

@@ -59,7 +59,7 @@ describe('canonical polygon topology compiler', () => {
 
   it('keeps KTT canonical wall snapshot stable', () => {
     const walls = buildWorld(configuredWorld(), reg).architecture!.walls;
-    expect(walls).toHaveLength(149); // Legacy rectangle baseline: 149 walls; canonical output preserves count.
+    expect(walls).toHaveLength(264); // ktt-404 redesign: 24m×10m, 6 floors, 4 apts/floor.
     expect(walls.map((w) => w.key)).toMatchSnapshot();
   });
 });

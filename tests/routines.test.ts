@@ -20,7 +20,7 @@ describe('routines', () => {
     const world = layout();
     const cases = [
       [{ room: 'pho' }, 'pho'],
-      [{ unit: 'apt-201' }, 'apt-201'],
+      [{ unit: 'apt-201' }, 'f2-aptA-'],
       [{ building: 'building-0' }, undefined],
       [{ spaceKind: 'shop' }, undefined],
       [{ node: 'pho' }, 'pho'],
@@ -31,7 +31,7 @@ describe('routines', () => {
       const node = targetNode(sim);
       expect(world.nav.has(node)).toBe(true);
       expect(room ? world.nav.node(node).roomId!.startsWith(room) : true).toBe(true);
-      expect(world.nav.node(node).roomId).not.toMatch(/^apt-(?!201)/);
+      expect(world.nav.node(node).roomId).not.toMatch(/^f\d+-apt(?!A-)/);
     }
   });
 

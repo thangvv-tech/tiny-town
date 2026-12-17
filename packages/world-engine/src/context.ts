@@ -49,7 +49,10 @@ export function buildWorldContext(layout: WorldLayout): WorldContext {
   }));
 
   const units = layout.config.apartments.map((a) => {
-    const unitRooms = layout.rooms.filter((r) => r.id.startsWith(`${a.id}-`));
+    const roomIds = layout.config.floors.flatMap((floor) => floor.rooms)
+      .filter((room) => room.apartment === a.id)
+      .map((room) => room.id);
+    const unitRooms = layout.rooms.filter((r) => roomIds.includes(r.id));
     return {
       id: a.id,
       label: a.label,

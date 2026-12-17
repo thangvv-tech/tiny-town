@@ -1,6 +1,6 @@
 {
   "id": "ktt-404",
-  "name": "Khu Tập Thể 404",
+  "name": "Khu tập thể 404",
   "construction": "procedural",
   "module": {
     "width": 2,
@@ -11,198 +11,2756 @@
     "floorTile": "architecture.kenney-furniture.floor-full",
     "slabMaterial": "materials.polyhaven.concrete-floor-02"
   },
-  "laneZ": 4.3,
+  "laneZ": 0.9,
   "cutaway": "front",
   "structure": {
-    "exteriorWall": 0.22,
+    "exteriorWall": 0.25,
     "interiorWall": 0.12,
-    "parapet": 1,
-    "railing": 1.05,
+    "parapet": 1.1,
+    "railing": 1.0,
     "stairLanding": 1.2,
-    "stairMidLanding": 1
+    "stairMidLanding": 0.9
+  },
+  "simulation": {
+    "population": 32,
+    "density": "medium"
   },
   "props": {
-    "water-tank": {
-      "width": 1.1,
-      "depth": 1.1,
-      "height": 1.6,
-      "solid": true
-    },
-    "laundry-rack": {
-      "width": 1.8,
-      "depth": 0.5,
-      "height": 1.6,
-      "solid": true
-    },
-    "laundry-line": {
-      "width": 2.4,
-      "depth": 0.1,
-      "height": 1.9,
-      "solid": false
-    },
-    "scooter": {
-      "width": 0.7,
-      "depth": 1.8,
-      "height": 1.1,
-      "solid": true
-    },
-    "bicycle": {
-      "width": 0.5,
-      "depth": 1.7,
-      "height": 1,
-      "solid": true
-    },
-    "mailboxes": {
-      "width": 1.2,
-      "depth": 0.25,
-      "height": 0.9,
-      "solid": false
-    },
-    "meter-box": {
-      "width": 0.6,
-      "depth": 0.2,
-      "height": 0.8,
-      "solid": false
-    },
-    "pipe": {
-      "width": 0.12,
-      "depth": 0.12,
-      "height": 3,
-      "solid": false
-    },
-    "awning": {
-      "width": 2.4,
-      "depth": 1,
-      "height": 0.3,
-      "solid": false
-    },
-    "notice-board": {
-      "width": 1.2,
-      "depth": 0.06,
-      "height": 0.9,
-      "solid": false
-    },
-    "food-cabinet": {
-      "width": 1.2,
-      "depth": 0.6,
-      "height": 1.5,
-      "solid": true
-    },
-    "rice-cooker": {
-      "width": 0.3,
-      "depth": 0.3,
-      "height": 0.28,
-      "solid": false
-    },
-    "standing-fan": {
-      "width": 0.45,
-      "depth": 0.45,
-      "height": 1.3,
-      "solid": false
-    },
-    "curtain": {
-      "width": 1.2,
-      "depth": 0.06,
-      "height": 1.6,
-      "solid": false
-    },
-    "shoe-rack": {
-      "width": 0.8,
-      "depth": 0.3,
-      "height": 0.6,
-      "solid": true
-    },
-    "calendar": {
-      "width": 0.35,
-      "depth": 0.02,
-      "height": 0.5,
-      "solid": false
-    },
-    "planter-veg": {
-      "width": 1,
-      "depth": 0.4,
-      "height": 0.45,
-      "solid": true
-    },
-    "potted-plant": {
-      "width": 0.45,
-      "depth": 0.45,
-      "height": 0.9,
-      "solid": true
-    },
-    "corrugated-shelter": {
-      "width": 3,
-      "depth": 2,
-      "height": 2.3,
-      "solid": false
-    },
-    "altar": {
-      "width": 0.8,
-      "depth": 0.35,
-      "height": 0.5,
-      "solid": false
-    },
-    "plastic-stool": {
-      "width": 0.3,
-      "depth": 0.3,
-      "height": 0.45,
-      "solid": false
-    },
-    "low-table": {
-      "width": 0.8,
-      "depth": 0.6,
-      "height": 0.5,
-      "solid": true
-    },
-    "goods-shelf": {
-      "width": 1.4,
-      "depth": 0.45,
-      "height": 1.8,
-      "solid": true
-    },
-    "ac-unit": {
-      "width": 0.8,
-      "depth": 0.3,
-      "height": 0.55,
-      "solid": false
-    },
-    "guard-desk": {
-      "width": 1.2,
-      "depth": 0.6,
-      "height": 0.8,
-      "solid": true
-    },
-    "roof-vent": {
-      "width": 0.5,
-      "depth": 0.5,
-      "height": 0.7,
-      "solid": true
-    },
-    "wall-photo": {
-      "width": 0.5,
-      "depth": 0.03,
-      "height": 0.4,
-      "solid": false
-    },
-    "wood-wardrobe": {
-      "width": 1.2,
-      "depth": 0.55,
-      "height": 1.9,
-      "solid": true
-    },
-    "street-tree": {
-      "width": 1.6,
-      "depth": 1.6,
-      "height": 5,
-      "solid": true
-    },
-    "street-stall": {
-      "width": 1.6,
-      "depth": 0.9,
-      "height": 2,
-      "solid": true
-    }
+    "wood-wardrobe": { "width": 1.2, "depth": 0.55, "height": 1.9, "solid": true },
+    "low-table": { "width": 0.8, "depth": 0.6, "height": 0.5, "solid": true },
+    "rice-cooker": { "width": 0.3, "depth": 0.3, "height": 0.28, "solid": false },
+    "curtain": { "width": 1.2, "depth": 0.06, "height": 1.6, "solid": false },
+    "standing-fan": { "width": 0.45, "depth": 0.45, "height": 1.3, "solid": false },
+    "wall-photo": { "width": 0.5, "depth": 0.03, "height": 0.4, "solid": false },
+    "potted-plant": { "width": 0.45, "depth": 0.45, "height": 0.9, "solid": true },
+    "calendar": { "width": 0.35, "depth": 0.02, "height": 0.5, "solid": false },
+    "altar": { "width": 0.8, "depth": 0.35, "height": 0.5, "solid": false },
+    "laundry-rack": { "width": 1.8, "depth": 0.5, "height": 1.6, "solid": true },
+    "awning": { "width": 2.4, "depth": 1, "height": 0.3, "solid": false }
   },
+  "apartments": [
+    {
+      "id": "apt-201",
+      "label": "Căn 201",
+      "number": "201",
+      "floorId": "floor-2"
+    },
+    {
+      "id": "apt-202",
+      "label": "Căn 202",
+      "number": "202",
+      "floorId": "floor-2"
+    },
+    {
+      "id": "apt-203",
+      "label": "Căn 203",
+      "number": "203",
+      "floorId": "floor-2"
+    },
+    {
+      "id": "apt-204",
+      "label": "Căn 204",
+      "number": "204",
+      "floorId": "floor-2"
+    },
+    {
+      "id": "apt-301",
+      "label": "Căn 301",
+      "number": "301",
+      "floorId": "floor-3"
+    },
+    {
+      "id": "apt-302",
+      "label": "Căn 302",
+      "number": "302",
+      "floorId": "floor-3"
+    },
+    {
+      "id": "apt-303",
+      "label": "Căn 303",
+      "number": "303",
+      "floorId": "floor-3"
+    },
+    {
+      "id": "apt-304",
+      "label": "Căn 304",
+      "number": "304",
+      "floorId": "floor-3"
+    },
+    {
+      "id": "apt-401",
+      "label": "Căn 401",
+      "number": "401",
+      "floorId": "floor-4"
+    },
+    {
+      "id": "apt-402",
+      "label": "Căn 402",
+      "number": "402",
+      "floorId": "floor-4"
+    },
+    {
+      "id": "apt-403",
+      "label": "Căn 403",
+      "number": "403",
+      "floorId": "floor-4"
+    },
+    {
+      "id": "apt-404",
+      "label": "Căn 404",
+      "number": "404",
+      "floorId": "floor-4"
+    },
+    {
+      "id": "apt-501",
+      "label": "Căn 501",
+      "number": "501",
+      "floorId": "floor-5"
+    },
+    {
+      "id": "apt-502",
+      "label": "Căn 502",
+      "number": "502",
+      "floorId": "floor-5"
+    },
+    {
+      "id": "apt-503",
+      "label": "Căn 503",
+      "number": "503",
+      "floorId": "floor-5"
+    },
+    {
+      "id": "apt-504",
+      "label": "Căn 504",
+      "number": "504",
+      "floorId": "floor-5"
+    }
+  ],
+  "floors": [
+    {
+      "id": "floor-1",
+      "name": "Tầng 1 (Trệt)",
+      "elevation": 0,
+      "height": 3.5,
+      "rooms": [
+        {
+          "id": "lobby",
+          "type": "lobby",
+          "label": "Sảnh & cầu thang",
+          "stairwell": "main",
+          "position": [
+            10.0,
+            0,
+            0
+          ],
+          "size": [
+            4.0,
+            3.2,
+            10.0
+          ],
+          "edges": {
+            "front": "wall"
+          }
+        },
+        {
+          "id": "guard",
+          "type": "service",
+          "label": "Phòng bảo vệ",
+          "position": [
+            0,
+            0,
+            6.5
+          ],
+          "size": [
+            3.5,
+            3.2,
+            3.5
+          ]
+        },
+        {
+          "id": "pho",
+          "type": "shop",
+          "label": "Bún phở Cô Tám",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            10,
+            3.2,
+            6.5
+          ],
+          "edges": {
+            "front": "shopfront"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.stool-bar",
+              "position": [
+                1.5,
+                0,
+                2.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Ghế 1"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.stool-bar",
+              "position": [
+                3.5,
+                0,
+                2.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Ghế 2"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.stool-bar",
+              "position": [
+                5.5,
+                0,
+                2.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Ghế 3"
+            },
+            {
+              "assetId": "furniture.kenney-furniture.stool-bar",
+              "position": [
+                7.5,
+                0,
+                2.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Ghế 4"
+            }
+          ]
+        },
+        {
+          "id": "grocery",
+          "type": "shop",
+          "label": "Tạp hóa Bà Năm",
+          "position": [
+            14,
+            0,
+            0
+          ],
+          "size": [
+            10,
+            3.2,
+            6.5
+          ],
+          "edges": {
+            "front": "shopfront"
+          }
+        },
+        {
+          "id": "commons",
+          "type": "reception",
+          "label": "Sinh hoạt chung",
+          "position": [
+            14,
+            0,
+            6.5
+          ],
+          "size": [
+            10,
+            3.2,
+            3.5
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "between": [
+            "lobby",
+            "pho"
+          ],
+          "at": 3.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "lobby",
+            "grocery"
+          ],
+          "at": 3.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "lobby",
+            "commons"
+          ],
+          "at": 8.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "pho",
+            "guard"
+          ],
+          "at": 1.75,
+          "width": 0.9,
+          "style": "wood",
+          "id": "guard-door"
+        }
+      ]
+    },
+    {
+      "id": "floor-2",
+      "name": "Tầng 2",
+      "elevation": 3.5,
+      "height": 3.0,
+      "rooms": [
+        {
+          "id": "f2-stairs",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "stairwell": "main",
+          "position": [
+            10.0,
+            0,
+            0
+          ],
+          "size": [
+            4.0,
+            2.7,
+            10.0
+          ]
+        },
+        {
+          "id": "f2-hall-left",
+          "type": "corridor",
+          "label": "Hành lang trái",
+          "position": [
+            0,
+            0,
+            8.0
+          ],
+          "size": [
+            10.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-hall-right",
+          "type": "corridor",
+          "label": "Hành lang phải",
+          "position": [
+            14.0,
+            0,
+            8.0
+          ],
+          "size": [
+            10.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-aptA-bed",
+          "type": "bedroom",
+          "apartment": "apt-201",
+          "label": "Phòng ngủ",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f2-aptA-living",
+          "type": "living",
+          "apartment": "apt-201",
+          "label": "Phòng khách",
+          "position": [
+            0,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f2-aptA-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-201",
+          "label": "Bếp",
+          "position": [
+            3.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-aptA-wc",
+          "type": "bathroom",
+          "apartment": "apt-201",
+          "label": "Vệ sinh",
+          "position": [
+            3.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-aptB-bed",
+          "type": "bedroom",
+          "apartment": "apt-202",
+          "label": "Phòng ngủ",
+          "position": [
+            5,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f2-aptB-living",
+          "type": "living",
+          "apartment": "apt-202",
+          "label": "Phòng khách",
+          "position": [
+            5,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f2-aptB-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-202",
+          "label": "Bếp",
+          "position": [
+            8.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-aptB-wc",
+          "type": "bathroom",
+          "apartment": "apt-202",
+          "label": "Vệ sinh",
+          "position": [
+            8.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-aptC-bed",
+          "type": "bedroom",
+          "apartment": "apt-203",
+          "label": "Phòng ngủ",
+          "position": [
+            14,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f2-aptC-living",
+          "type": "living",
+          "apartment": "apt-203",
+          "label": "Phòng khách",
+          "position": [
+            14,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f2-aptC-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-203",
+          "label": "Bếp",
+          "position": [
+            17.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-aptC-wc",
+          "type": "bathroom",
+          "apartment": "apt-203",
+          "label": "Vệ sinh",
+          "position": [
+            17.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-aptD-bed",
+          "type": "bedroom",
+          "apartment": "apt-204",
+          "label": "Phòng ngủ",
+          "position": [
+            19,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f2-aptD-living",
+          "type": "living",
+          "apartment": "apt-204",
+          "label": "Phòng khách",
+          "position": [
+            19,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f2-aptD-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-204",
+          "label": "Bếp",
+          "position": [
+            22.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f2-aptD-wc",
+          "type": "bathroom",
+          "apartment": "apt-204",
+          "label": "Vệ sinh",
+          "position": [
+            22.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "between": [
+            "f2-hall-left",
+            "f2-stairs"
+          ],
+          "at": 9.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f2-hall-right",
+            "f2-stairs"
+          ],
+          "at": 9.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f2-aptA-living",
+            "f2-hall-left"
+          ],
+          "at": 1.5,
+          "width": 0.9,
+          "style": "wood",
+          "id": "apt-201:entrance"
+        },
+        {
+          "between": [
+            "f2-aptA-bed",
+            "f2-aptA-living"
+          ],
+          "at": 1.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptA-living",
+            "f2-aptA-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f2-aptA-kitchen",
+            "f2-aptA-wc"
+          ],
+          "at": 4.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptB-living",
+            "f2-hall-left"
+          ],
+          "at": 6.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptB-bed",
+            "f2-aptB-living"
+          ],
+          "at": 6.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptB-living",
+            "f2-aptB-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f2-aptB-kitchen",
+            "f2-aptB-wc"
+          ],
+          "at": 9.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptC-living",
+            "f2-hall-right"
+          ],
+          "at": 15.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptC-bed",
+            "f2-aptC-living"
+          ],
+          "at": 15.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptC-living",
+            "f2-aptC-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f2-aptC-kitchen",
+            "f2-aptC-wc"
+          ],
+          "at": 18.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptD-living",
+            "f2-hall-right"
+          ],
+          "at": 20.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptD-bed",
+            "f2-aptD-living"
+          ],
+          "at": 20.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f2-aptD-living",
+            "f2-aptD-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f2-aptD-kitchen",
+            "f2-aptD-wc"
+          ],
+          "at": 23.0,
+          "width": 0.75,
+          "style": "wood"
+        }
+      ]
+    },
+    {
+      "id": "floor-3",
+      "name": "Tầng 3",
+      "elevation": 6.5,
+      "height": 3.0,
+      "rooms": [
+        {
+          "id": "f3-stairs",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "stairwell": "main",
+          "position": [
+            10.0,
+            0,
+            0
+          ],
+          "size": [
+            4.0,
+            2.7,
+            10.0
+          ]
+        },
+        {
+          "id": "f3-hall-left",
+          "type": "corridor",
+          "label": "Hành lang trái",
+          "position": [
+            0,
+            0,
+            8.0
+          ],
+          "size": [
+            10.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-hall-right",
+          "type": "corridor",
+          "label": "Hành lang phải",
+          "position": [
+            14.0,
+            0,
+            8.0
+          ],
+          "size": [
+            10.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-aptA-bed",
+          "type": "bedroom",
+          "apartment": "apt-301",
+          "label": "Phòng ngủ",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f3-aptA-living",
+          "type": "living",
+          "apartment": "apt-301",
+          "label": "Phòng khách",
+          "position": [
+            0,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f3-aptA-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-301",
+          "label": "Bếp",
+          "position": [
+            3.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-aptA-wc",
+          "type": "bathroom",
+          "apartment": "apt-301",
+          "label": "Vệ sinh",
+          "position": [
+            3.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-aptB-bed",
+          "type": "bedroom",
+          "apartment": "apt-302",
+          "label": "Phòng ngủ",
+          "position": [
+            5,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f3-aptB-living",
+          "type": "living",
+          "apartment": "apt-302",
+          "label": "Phòng khách",
+          "position": [
+            5,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f3-aptB-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-302",
+          "label": "Bếp",
+          "position": [
+            8.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-aptB-wc",
+          "type": "bathroom",
+          "apartment": "apt-302",
+          "label": "Vệ sinh",
+          "position": [
+            8.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-aptC-bed",
+          "type": "bedroom",
+          "apartment": "apt-303",
+          "label": "Phòng ngủ",
+          "position": [
+            14,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f3-aptC-living",
+          "type": "living",
+          "apartment": "apt-303",
+          "label": "Phòng khách",
+          "position": [
+            14,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f3-aptC-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-303",
+          "label": "Bếp",
+          "position": [
+            17.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-aptC-wc",
+          "type": "bathroom",
+          "apartment": "apt-303",
+          "label": "Vệ sinh",
+          "position": [
+            17.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-aptD-bed",
+          "type": "bedroom",
+          "apartment": "apt-304",
+          "label": "Phòng ngủ",
+          "position": [
+            19,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f3-aptD-living",
+          "type": "living",
+          "apartment": "apt-304",
+          "label": "Phòng khách",
+          "position": [
+            19,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f3-aptD-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-304",
+          "label": "Bếp",
+          "position": [
+            22.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f3-aptD-wc",
+          "type": "bathroom",
+          "apartment": "apt-304",
+          "label": "Vệ sinh",
+          "position": [
+            22.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "between": [
+            "f3-hall-left",
+            "f3-stairs"
+          ],
+          "at": 9.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f3-hall-right",
+            "f3-stairs"
+          ],
+          "at": 9.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f3-aptA-living",
+            "f3-hall-left"
+          ],
+          "at": 1.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptA-bed",
+            "f3-aptA-living"
+          ],
+          "at": 1.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptA-living",
+            "f3-aptA-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f3-aptA-kitchen",
+            "f3-aptA-wc"
+          ],
+          "at": 4.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptB-living",
+            "f3-hall-left"
+          ],
+          "at": 6.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptB-bed",
+            "f3-aptB-living"
+          ],
+          "at": 6.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptB-living",
+            "f3-aptB-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f3-aptB-kitchen",
+            "f3-aptB-wc"
+          ],
+          "at": 9.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptC-living",
+            "f3-hall-right"
+          ],
+          "at": 15.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptC-bed",
+            "f3-aptC-living"
+          ],
+          "at": 15.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptC-living",
+            "f3-aptC-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f3-aptC-kitchen",
+            "f3-aptC-wc"
+          ],
+          "at": 18.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptD-living",
+            "f3-hall-right"
+          ],
+          "at": 20.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptD-bed",
+            "f3-aptD-living"
+          ],
+          "at": 20.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f3-aptD-living",
+            "f3-aptD-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f3-aptD-kitchen",
+            "f3-aptD-wc"
+          ],
+          "at": 23.0,
+          "width": 0.75,
+          "style": "wood"
+        }
+      ]
+    },
+    {
+      "id": "floor-4",
+      "name": "Tầng 4",
+      "elevation": 9.5,
+      "height": 3.0,
+      "rooms": [
+        {
+          "id": "f4-stairs",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "stairwell": "main",
+          "position": [
+            10.0,
+            0,
+            0
+          ],
+          "size": [
+            4.0,
+            2.7,
+            10.0
+          ]
+        },
+        {
+          "id": "f4-hall-left",
+          "type": "corridor",
+          "label": "Hành lang trái",
+          "position": [
+            0,
+            0,
+            8.0
+          ],
+          "size": [
+            10.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-hall-right",
+          "type": "corridor",
+          "label": "Hành lang phải",
+          "position": [
+            14.0,
+            0,
+            8.0
+          ],
+          "size": [
+            10.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-aptA-bed",
+          "type": "bedroom",
+          "apartment": "apt-401",
+          "label": "Phòng ngủ",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f4-aptA-living",
+          "type": "living",
+          "apartment": "apt-401",
+          "label": "Phòng khách",
+          "position": [
+            0,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f4-aptA-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-401",
+          "label": "Bếp",
+          "position": [
+            3.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-aptA-wc",
+          "type": "bathroom",
+          "apartment": "apt-401",
+          "label": "Vệ sinh",
+          "position": [
+            3.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-aptB-bed",
+          "type": "bedroom",
+          "apartment": "apt-402",
+          "label": "Phòng ngủ",
+          "position": [
+            5,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f4-aptB-living",
+          "type": "living",
+          "apartment": "apt-402",
+          "label": "Phòng khách",
+          "position": [
+            5,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f4-aptB-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-402",
+          "label": "Bếp",
+          "position": [
+            8.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-aptB-wc",
+          "type": "bathroom",
+          "apartment": "apt-402",
+          "label": "Vệ sinh",
+          "position": [
+            8.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-aptC-bed",
+          "type": "bedroom",
+          "apartment": "apt-403",
+          "label": "Phòng ngủ",
+          "position": [
+            14,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f4-aptC-living",
+          "type": "living",
+          "apartment": "apt-403",
+          "label": "Phòng khách",
+          "position": [
+            14,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f4-aptC-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-403",
+          "label": "Bếp",
+          "position": [
+            17.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-aptC-wc",
+          "type": "bathroom",
+          "apartment": "apt-403",
+          "label": "Vệ sinh",
+          "position": [
+            17.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-aptD-bed",
+          "type": "bedroom",
+          "apartment": "apt-404",
+          "label": "Phòng ngủ",
+          "position": [
+            19,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f4-aptD-living",
+          "type": "living",
+          "apartment": "apt-404",
+          "label": "Phòng khách",
+          "position": [
+            19,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f4-aptD-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-404",
+          "label": "Bếp",
+          "position": [
+            22.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f4-aptD-wc",
+          "type": "bathroom",
+          "apartment": "apt-404",
+          "label": "Vệ sinh",
+          "position": [
+            22.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "between": [
+            "f4-hall-left",
+            "f4-stairs"
+          ],
+          "at": 9.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f4-hall-right",
+            "f4-stairs"
+          ],
+          "at": 9.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f4-aptA-living",
+            "f4-hall-left"
+          ],
+          "at": 1.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptA-bed",
+            "f4-aptA-living"
+          ],
+          "at": 1.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptA-living",
+            "f4-aptA-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f4-aptA-kitchen",
+            "f4-aptA-wc"
+          ],
+          "at": 4.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptB-living",
+            "f4-hall-left"
+          ],
+          "at": 6.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptB-bed",
+            "f4-aptB-living"
+          ],
+          "at": 6.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptB-living",
+            "f4-aptB-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f4-aptB-kitchen",
+            "f4-aptB-wc"
+          ],
+          "at": 9.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptC-living",
+            "f4-hall-right"
+          ],
+          "at": 15.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptC-bed",
+            "f4-aptC-living"
+          ],
+          "at": 15.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptC-living",
+            "f4-aptC-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f4-aptC-kitchen",
+            "f4-aptC-wc"
+          ],
+          "at": 18.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptD-living",
+            "f4-hall-right"
+          ],
+          "at": 20.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptD-bed",
+            "f4-aptD-living"
+          ],
+          "at": 20.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f4-aptD-living",
+            "f4-aptD-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f4-aptD-kitchen",
+            "f4-aptD-wc"
+          ],
+          "at": 23.0,
+          "width": 0.75,
+          "style": "wood"
+        }
+      ]
+    },
+    {
+      "id": "floor-5",
+      "name": "Tầng 5",
+      "elevation": 12.5,
+      "height": 3.0,
+      "rooms": [
+        {
+          "id": "f5-stairs",
+          "type": "stairwell",
+          "label": "Cầu thang",
+          "stairwell": "main",
+          "position": [
+            10.0,
+            0,
+            0
+          ],
+          "size": [
+            4.0,
+            2.7,
+            10.0
+          ]
+        },
+        {
+          "id": "f5-hall-left",
+          "type": "corridor",
+          "label": "Hành lang trái",
+          "position": [
+            0,
+            0,
+            8.0
+          ],
+          "size": [
+            10.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-hall-right",
+          "type": "corridor",
+          "label": "Hành lang phải",
+          "position": [
+            14.0,
+            0,
+            8.0
+          ],
+          "size": [
+            10.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-aptA-bed",
+          "type": "bedroom",
+          "apartment": "apt-501",
+          "label": "Phòng ngủ",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f5-aptA-living",
+          "type": "living",
+          "apartment": "apt-501",
+          "label": "Phòng khách",
+          "position": [
+            0,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f5-aptA-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-501",
+          "label": "Bếp",
+          "position": [
+            3.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-aptA-wc",
+          "type": "bathroom",
+          "apartment": "apt-501",
+          "label": "Vệ sinh",
+          "position": [
+            3.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-aptB-bed",
+          "type": "bedroom",
+          "apartment": "apt-502",
+          "label": "Phòng ngủ",
+          "position": [
+            5,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f5-aptB-living",
+          "type": "living",
+          "apartment": "apt-502",
+          "label": "Phòng khách",
+          "position": [
+            5,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f5-aptB-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-502",
+          "label": "Bếp",
+          "position": [
+            8.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-aptB-wc",
+          "type": "bathroom",
+          "apartment": "apt-502",
+          "label": "Vệ sinh",
+          "position": [
+            8.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-aptC-bed",
+          "type": "bedroom",
+          "apartment": "apt-503",
+          "label": "Phòng ngủ",
+          "position": [
+            14,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f5-aptC-living",
+          "type": "living",
+          "apartment": "apt-503",
+          "label": "Phòng khách",
+          "position": [
+            14,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f5-aptC-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-503",
+          "label": "Bếp",
+          "position": [
+            17.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-aptC-wc",
+          "type": "bathroom",
+          "apartment": "apt-503",
+          "label": "Vệ sinh",
+          "position": [
+            17.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-aptD-bed",
+          "type": "bedroom",
+          "apartment": "apt-504",
+          "label": "Phòng ngủ",
+          "position": [
+            19,
+            0,
+            0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ],
+          "laneZ": 3.5,
+          "edges": {
+            "front": "wall"
+          },
+          "objects": [
+            {
+              "assetId": "furniture.kenney-furniture.bed-single",
+              "position": [
+                1.0,
+                0,
+                1.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "label": "Giường"
+            }
+          ]
+        },
+        {
+          "id": "f5-aptD-living",
+          "type": "living",
+          "apartment": "apt-504",
+          "label": "Phòng khách",
+          "position": [
+            19,
+            0,
+            4.0
+          ],
+          "size": [
+            3.0,
+            2.7,
+            4.0
+          ]
+        },
+        {
+          "id": "f5-aptD-kitchen",
+          "type": "kitchen",
+          "apartment": "apt-504",
+          "label": "Bếp",
+          "position": [
+            22.0,
+            0,
+            4.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        },
+        {
+          "id": "f5-aptD-wc",
+          "type": "bathroom",
+          "apartment": "apt-504",
+          "label": "Vệ sinh",
+          "position": [
+            22.0,
+            0,
+            6.0
+          ],
+          "size": [
+            2.0,
+            2.7,
+            2.0
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "between": [
+            "f5-hall-left",
+            "f5-stairs"
+          ],
+          "at": 9.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f5-hall-right",
+            "f5-stairs"
+          ],
+          "at": 9.0,
+          "width": 1.0,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f5-aptA-living",
+            "f5-hall-left"
+          ],
+          "at": 1.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptA-bed",
+            "f5-aptA-living"
+          ],
+          "at": 1.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptA-living",
+            "f5-aptA-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f5-aptA-kitchen",
+            "f5-aptA-wc"
+          ],
+          "at": 4.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptB-living",
+            "f5-hall-left"
+          ],
+          "at": 6.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptB-bed",
+            "f5-aptB-living"
+          ],
+          "at": 6.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptB-living",
+            "f5-aptB-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f5-aptB-kitchen",
+            "f5-aptB-wc"
+          ],
+          "at": 9.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptC-living",
+            "f5-hall-right"
+          ],
+          "at": 15.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptC-bed",
+            "f5-aptC-living"
+          ],
+          "at": 15.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptC-living",
+            "f5-aptC-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f5-aptC-kitchen",
+            "f5-aptC-wc"
+          ],
+          "at": 18.0,
+          "width": 0.75,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptD-living",
+            "f5-hall-right"
+          ],
+          "at": 20.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptD-bed",
+            "f5-aptD-living"
+          ],
+          "at": 20.5,
+          "width": 0.9,
+          "style": "wood"
+        },
+        {
+          "between": [
+            "f5-aptD-living",
+            "f5-aptD-kitchen"
+          ],
+          "at": 5.0,
+          "width": 0.75,
+          "style": "opening"
+        },
+        {
+          "between": [
+            "f5-aptD-kitchen",
+            "f5-aptD-wc"
+          ],
+          "at": 23.0,
+          "width": 0.75,
+          "style": "wood"
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "name": "Sân thượng",
+      "elevation": 15.5,
+      "height": 2.4,
+      "kind": "rooftop",
+      "rooms": [
+        {
+          "id": "stairs-roof",
+          "type": "stairwell",
+          "label": "Tum cầu thang",
+          "stairwell": "main",
+          "position": [
+            10.0,
+            0,
+            0
+          ],
+          "size": [
+            4,
+            2.0,
+            10
+          ]
+        },
+        {
+          "id": "terrace",
+          "type": "rooftop",
+          "label": "Sân thượng",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            10,
+            0.5,
+            10
+          ],
+          "edges": {
+            "front": "parapet",
+            "back": "parapet",
+            "left": "parapet",
+            "right": "none"
+          }
+        },
+        {
+          "id": "terrace-right",
+          "type": "rooftop",
+          "label": "Sân thượng phải",
+          "position": [
+            14,
+            0,
+            0
+          ],
+          "size": [
+            10,
+            0.5,
+            10
+          ],
+          "edges": {
+            "front": "parapet",
+            "back": "parapet",
+            "left": "none",
+            "right": "parapet"
+          }
+        }
+      ],
+      "doors": [
+        {
+          "between": [
+            "stairs-roof",
+            "terrace"
+          ],
+          "at": 9.0,
+          "width": 0.9,
+          "style": "metal"
+        },
+        {
+          "between": [
+            "stairs-roof",
+            "terrace-right"
+          ],
+          "at": 9.0,
+          "width": 0.9,
+          "style": "metal"
+        }
+      ]
+    }
+  ],
+  "exterior": {
+    "street": {
+      "courtyard": 2.0,
+      "sidewalk": 2.4,
+      "road": 7.2
+    },
+    "spots": [
+      {
+        "id": "sidewalk-left",
+        "position": [
+          -3.0,
+          0,
+          -4.0
+        ],
+        "links": [
+          "sidewalk-right",
+          "left-stall",
+          "lobby",
+          "street-door"
+        ]
+      },
+      {
+        "id": "sidewalk-right",
+        "position": [
+          27.0,
+          0,
+          -4.0
+        ],
+        "links": [
+          "sidewalk-left",
+          "right-stall"
+        ]
+      },
+      {
+        "id": "left-stall",
+        "position": [
+          1.0,
+          0,
+          -2.0
+        ],
+        "links": [
+          "sidewalk-left"
+        ]
+      },
+      {
+        "id": "right-stall",
+        "position": [
+          23.0,
+          0,
+          -2.0
+        ],
+        "links": [
+          "sidewalk-right",
+          "lobby"
+        ]
+      },
+      {
+        "id": "street-door",
+        "position": [
+          12.0,
+          0,
+          -0.5
+        ],
+        "links": [
+          "sidewalk-left",
+          "lobby"
+        ]
+      }
+    ],
+    "neighbors": [
+      {
+        "position": [
+          -28,
+          0,
+          0
+        ],
+        "size": [
+          26,
+          15,
+          10
+        ],
+        "floors": 5,
+        "color": "#c8b88a",
+        "rotation": 0
+      },
+      {
+        "position": [
+          52,
+          0,
+          0
+        ],
+        "size": [
+          26,
+          15,
+          10
+        ],
+        "floors": 5,
+        "color": "#c4b490",
+        "rotation": 0
+      }
+    ],
+    "objects": [],
+    "lights": []
+  },
+  "entry": "ext:sidewalk-left",
+  "exits": [
+    "ext:sidewalk-left",
+    "ext:sidewalk-right"
+  ],
+  "verticalLinks": [
+    {
+      "id": "stairs:main",
+      "type": "stairs",
+      "stairwell": "main",
+      "floors": [
+        "floor-1",
+        "floor-2",
+        "floor-3",
+        "floor-4",
+        "floor-5",
+        "roof"
+      ],
+      "stairs": {
+        "riser": 0.17,
+        "width": 3.5,
+        "form": "u"
+      }
+    }
+  ],
   "templates": {
     "studio": {
       "label": "Căn hộ một phòng",
@@ -2484,2638 +5042,5 @@
       },
       "decor": []
     }
-  },
-  "simulation": {
-    "visitorHome": "lobby",
-    "visitorGreeting": "Xin chào!",
-    "guardPatrol": [
-      "lobby",
-      "commons",
-      "ext:street-door",
-      "ext:courtyard"
-    ]
-  },
-  "floors": [
-    {
-      "id": "floor-1",
-      "name": "Tầng 1",
-      "elevation": 0,
-      "height": 3.4,
-      "slab": 0.2,
-      "rooms": [
-        {
-          "id": "lobby",
-          "type": "stairwell",
-          "label": "Sảnh & cầu thang",
-          "stairwell": "main",
-          "laneZ": 4.6,
-          "position": [
-            8,
-            0,
-            0
-          ],
-          "size": [
-            2.6,
-            3.1999999999999997,
-            5.2
-          ],
-          "edges": {
-            "front": "open",
-            "back": "wall",
-            "left": "wall",
-            "right": "wall"
-          },
-          "windows": [
-            {
-              "side": "back",
-              "at": 1.3,
-              "width": 0.8,
-              "sill": 1.4,
-              "height": 0.9,
-              "style": "vent"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                1.3,
-                2.5,
-                4.4
-              ],
-              "color": "#ffe0b0",
-              "intensity": 2.5,
-              "distance": 5
-            }
-          ],
-          "spots": [
-            {
-              "id": "hall",
-              "position": [
-                1.3,
-                0,
-                4.6
-              ]
-            }
-          ],
-          "objects": [
-            {
-              "assetId": "proc:mailboxes",
-              "position": [
-                0.15,
-                1.05,
-                4.6
-              ],
-              "interactive": false,
-              "rotation": [
-                0,
-                1.5707963267948966,
-                0
-              ]
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                2.47,
-                1.6,
-                4.6
-              ],
-              "interactive": false,
-              "rotation": [
-                0,
-                -1.5707963267948966,
-                0
-              ]
-            }
-          ]
-        },
-        {
-          "id": "guard",
-          "type": "service",
-          "label": "Phòng bảo vệ",
-          "position": [
-            10.6,
-            0,
-            0
-          ],
-          "size": [
-            2.4,
-            3.2,
-            5.2
-          ],
-          "wallTint": "#e2d6b8",
-          "windows": [
-            {
-              "side": "front",
-              "at": 0.55,
-              "width": 0.7,
-              "sill": 1
-            }
-          ],
-          "objects": [
-            {
-              "assetId": "furniture.kenney-furniture.kitchen-bar",
-              "position": [
-                1.2,
-                0,
-                3
-              ]
-            },
-            {
-              "assetId": "proc:guard-desk",
-              "position": [
-                1.2,
-                0,
-                1.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:calendar",
-              "position": [
-                1.6,
-                1.5,
-                0.03
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "props.kenney-furniture.radio",
-              "position": [
-                1.2,
-                0.8,
-                1.1
-              ],
-              "interactive": false
-            }
-          ],
-          "signs": [
-            {
-              "text": "BẢO VỆ",
-              "position": [
-                1.2,
-                2.55,
-                5.32
-              ],
-              "width": 0.9,
-              "color": "#1f5f8b"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                1.2,
-                2.45,
-                2.6
-              ],
-              "color": "#ffd39a",
-              "intensity": 3.5,
-              "distance": 6.5
-            }
-          ]
-        },
-        {
-          "id": "pho",
-          "type": "shop",
-          "label": "Bún phở Cô Tám",
-          "position": [
-            0,
-            0,
-            0
-          ],
-          "size": [
-            4.4,
-            3.2,
-            5.2
-          ],
-          "wallTint": "#e9dcbc",
-          "edges": {
-            "front": "open"
-          },
-          "objects": [
-            {
-              "assetId": "furniture.kenney-furniture.kitchen-stove",
-              "position": [
-                0.52,
-                0,
-                0.52
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.kitchen-sink",
-              "position": [
-                1.4,
-                0,
-                0.52
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.kitchen-cabinet-upper",
-              "position": [
-                0.95,
-                1.6,
-                0.25
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:food-cabinet",
-              "position": [
-                3.6,
-                0,
-                4.85
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:low-table",
-              "position": [
-                1.2,
-                0,
-                2.6
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.bench",
-              "position": [
-                0.45,
-                0,
-                2.6
-              ],
-              "rotation": [
-                0,
-                1.5707963267948966,
-                0
-              ]
-            },
-            {
-              "assetId": "proc:low-table",
-              "position": [
-                3,
-                0,
-                2.6
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.bench",
-              "position": [
-                2.25,
-                0,
-                2.6
-              ],
-              "rotation": [
-                0,
-                1.5707963267948966,
-                0
-              ]
-            },
-            {
-              "assetId": "proc:plastic-stool",
-              "position": [
-                1.75,
-                0,
-                2.6
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:plastic-stool",
-              "position": [
-                3.55,
-                0,
-                2.6
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:plastic-stool",
-              "position": [
-                3,
-                0,
-                3.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.ceiling-fan",
-              "position": [
-                2.2,
-                2.75,
-                2.4
-              ],
-              "interactive": false
-            }
-          ],
-          "signs": [
-            {
-              "text": "BÚN PHỞ CÔ TÁM",
-              "position": [
-                2.2,
-                2.72,
-                6.72
-              ],
-              "width": 2.6,
-              "color": "#b3362b"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                2.2,
-                2.45,
-                2.6
-              ],
-              "color": "#ffd39a",
-              "intensity": 6,
-              "distance": 6.5
-            }
-          ]
-        },
-        {
-          "id": "grocery",
-          "type": "shop",
-          "label": "Tạp hóa",
-          "position": [
-            4.4,
-            0,
-            0
-          ],
-          "size": [
-            3.6,
-            3.2,
-            5.2
-          ],
-          "wallTint": "#e6dcc2",
-          "edges": {
-            "front": "open"
-          },
-          "objects": [
-            {
-              "assetId": "proc:goods-shelf",
-              "position": [
-                0.9,
-                0,
-                0.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:goods-shelf",
-              "position": [
-                2.6,
-                0,
-                0.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.kitchen-bar",
-              "position": [
-                2.6,
-                0,
-                3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "props.kenney-furniture.cardboard-box-closed",
-              "position": [
-                0.6,
-                0,
-                3.1
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "props.kenney-furniture.cardboard-box-open",
-              "position": [
-                0.6,
-                0,
-                2.5
-              ],
-              "interactive": false
-            }
-          ],
-          "signs": [
-            {
-              "text": "TẠP HÓA",
-              "position": [
-                1.8,
-                2.78,
-                6.72
-              ],
-              "width": 1.9,
-              "color": "#2f6b4f"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                1.8,
-                2.45,
-                2.6
-              ],
-              "color": "#ffd39a",
-              "intensity": 5,
-              "distance": 6.5
-            }
-          ]
-        },
-        {
-          "id": "commons",
-          "type": "living",
-          "label": "Sinh hoạt chung",
-          "position": [
-            13,
-            0,
-            0
-          ],
-          "size": [
-            4.8,
-            3.2,
-            5.2
-          ],
-          "wallTint": "#e4d8bb",
-          "edges": {
-            "front": "open"
-          },
-          "objects": [
-            {
-              "assetId": "furniture.kenney-furniture.bench-cushion",
-              "position": [
-                1.2,
-                0,
-                0.3
-              ]
-            },
-            {
-              "assetId": "furniture.kenney-furniture.bench-cushion",
-              "position": [
-                2.2,
-                0,
-                0.3
-              ]
-            },
-            {
-              "assetId": "proc:low-table",
-              "position": [
-                1.7,
-                0,
-                1.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.cabinet-television",
-              "position": [
-                3.9,
-                0,
-                0.33
-              ]
-            },
-            {
-              "assetId": "props.kenney-furniture.television-vintage",
-              "position": [
-                3.9,
-                0.62,
-                0.33
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:notice-board",
-              "position": [
-                1.7,
-                1.35,
-                0.04
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.ceiling-fan",
-              "position": [
-                2.4,
-                2.75,
-                2.4
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:plastic-stool",
-              "position": [
-                3.2,
-                0,
-                2.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:plastic-stool",
-              "position": [
-                3.6,
-                0,
-                2.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:potted-plant",
-              "position": [
-                4.4,
-                0,
-                3.4
-              ],
-              "interactive": false
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                2.4,
-                2.45,
-                2.6
-              ],
-              "color": "#ffd39a",
-              "intensity": 5,
-              "distance": 6.5
-            }
-          ]
-        },
-        {
-          "id": "porch",
-          "type": "corridor",
-          "label": "Hiên",
-          "laneZ": 0.8,
-          "position": [
-            0,
-            0,
-            5.2
-          ],
-          "size": [
-            17.8,
-            3.2,
-            1.6
-          ],
-          "wallTint": "#dfd0ae",
-          "edges": {
-            "front": "none",
-            "left": "none",
-            "right": "none"
-          },
-          "objects": [
-            {
-              "assetId": "proc:pipe",
-              "position": [
-                7.9,
-                0,
-                0.08
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:notice-board",
-              "position": [
-                9.3,
-                2.35,
-                0.1
-              ],
-              "interactive": false,
-              "scale": [
-                0.8,
-                0.5,
-                1
-              ]
-            }
-          ],
-          "signs": [
-            {
-              "text": "KHU TẬP THỂ 404",
-              "position": [
-                9.3,
-                2.75,
-                1.52
-              ],
-              "width": 2.3,
-              "color": "#1d4d6b"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                9.3,
-                2.9,
-                0.8
-              ],
-              "color": "#ffd39a",
-              "intensity": 3,
-              "distance": 6
-            }
-          ]
-        }
-      ],
-      "doors": [
-        {
-          "id": "guard-door",
-          "between": [
-            "guard",
-            "porch"
-          ],
-          "at": 12,
-          "style": "metal"
-        }
-      ]
-    },
-    {
-      "id": "floor-2",
-      "name": "Tầng 2",
-      "elevation": 3.4,
-      "height": 3,
-      "slab": 0.2,
-      "rooms": [
-        {
-          "id": "stairs-2",
-          "type": "stairwell",
-          "label": "Cầu thang",
-          "stairwell": "main",
-          "laneZ": 4.6,
-          "position": [
-            8,
-            0,
-            0
-          ],
-          "size": [
-            2.6,
-            2.8,
-            5.2
-          ],
-          "edges": {
-            "front": "open",
-            "back": "wall",
-            "left": "wall",
-            "right": "wall"
-          },
-          "windows": [
-            {
-              "side": "back",
-              "at": 1.3,
-              "width": 0.8,
-              "sill": 1.4,
-              "height": 0.9,
-              "style": "vent"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                1.3,
-                2.5,
-                4.4
-              ],
-              "color": "#ffe0b0",
-              "intensity": 2.5,
-              "distance": 5
-            }
-          ]
-        },
-        {
-          "id": "hall-2",
-          "type": "corridor",
-          "label": "Hành lang tầng 2",
-          "laneZ": 0.8,
-          "position": [
-            0,
-            0,
-            5.2
-          ],
-          "size": [
-            17.8,
-            2.8,
-            1.6
-          ],
-          "edges": {
-            "front": "railing",
-            "left": "railing",
-            "right": "railing"
-          },
-          "wallTint": "#dfd0ae",
-          "objects": [
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                5.95,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                6.1,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                4.15,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                15.149999999999999,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                15.299999999999999,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                13.35,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:potted-plant",
-              "position": [
-                14.799999999999999,
-                0,
-                1.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                3.2,
-                0,
-                1.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                14.4,
-                0,
-                1.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:pipe",
-              "position": [
-                7.9,
-                0,
-                0.1
-              ],
-              "interactive": false
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                4.5,
-                2.5,
-                0.8
-              ],
-              "color": "#ffd8a0",
-              "intensity": 2.6,
-              "distance": 5
-            },
-            {
-              "position": [
-                13.4,
-                2.5,
-                0.8
-              ],
-              "color": "#ffd8a0",
-              "intensity": 2.6,
-              "distance": 5
-            }
-          ]
-        }
-      ],
-      "units": [
-        {
-          "id": "apt-201",
-          "template": "family",
-          "x": -1.2,
-          "entranceTo": "hall-2",
-          "profile": "family-household"
-        },
-        {
-          "id": "apt-202",
-          "template": "golden-one-bedroom-v1",
-          "x": 10.6,
-          "entranceTo": "hall-2",
-          "label": "Golden 1BR · Căn 202"
-        }
-      ]
-    },
-    {
-      "id": "floor-3",
-      "name": "Tầng 3",
-      "elevation": 6.4,
-      "height": 3,
-      "slab": 0.2,
-      "rooms": [
-        {
-          "id": "stairs-3",
-          "type": "stairwell",
-          "label": "Cầu thang",
-          "stairwell": "main",
-          "laneZ": 4.6,
-          "position": [
-            8,
-            0,
-            0
-          ],
-          "size": [
-            2.6,
-            2.8,
-            5.2
-          ],
-          "edges": {
-            "front": "open",
-            "back": "wall",
-            "left": "wall",
-            "right": "wall"
-          },
-          "windows": [
-            {
-              "side": "back",
-              "at": 1.3,
-              "width": 0.8,
-              "sill": 1.4,
-              "height": 0.9,
-              "style": "vent"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                1.3,
-                2.5,
-                4.4
-              ],
-              "color": "#ffe0b0",
-              "intensity": 2.5,
-              "distance": 5
-            }
-          ]
-        },
-        {
-          "id": "hall-3",
-          "type": "corridor",
-          "label": "Hành lang tầng 3",
-          "laneZ": 0.8,
-          "position": [
-            0,
-            0,
-            5.2
-          ],
-          "size": [
-            17.8,
-            2.8,
-            1.6
-          ],
-          "edges": {
-            "front": "railing",
-            "left": "railing",
-            "right": "railing"
-          },
-          "wallTint": "#dfd0ae",
-          "objects": [
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                4.15,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                4.300000000000001,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                2.35,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                8.15,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                8.3,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                6.3500000000000005,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:potted-plant",
-              "position": [
-                7.8,
-                0,
-                1.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                15.149999999999999,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                15.299999999999999,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                13.35,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                3.2,
-                0,
-                1.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                14.4,
-                0,
-                1.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:pipe",
-              "position": [
-                7.9,
-                0,
-                0.1
-              ],
-              "interactive": false
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                4.5,
-                2.5,
-                0.8
-              ],
-              "color": "#ffd8a0",
-              "intensity": 2.6,
-              "distance": 5
-            },
-            {
-              "position": [
-                13.4,
-                2.5,
-                0.8
-              ],
-              "color": "#ffd8a0",
-              "intensity": 2.6,
-              "distance": 5
-            }
-          ]
-        }
-      ],
-      "units": [
-        {
-          "id": "apt-301",
-          "template": "studio",
-          "x": 0,
-          "entranceTo": "hall-3",
-          "profile": "young-professional"
-        },
-        {
-          "id": "apt-302",
-          "template": "creative-studio",
-          "x": 4,
-          "entranceTo": "hall-3",
-          "profile": "artist-musician"
-        },
-        {
-          "id": "apt-303",
-          "template": "one-bed",
-          "x": 10.6,
-          "entranceTo": "hall-3",
-          "profile": "cozy-scandinavian"
-        }
-      ]
-    },
-    {
-      "id": "floor-4",
-      "name": "Tầng 4",
-      "elevation": 9.4,
-      "height": 3,
-      "slab": 0.2,
-      "rooms": [
-        {
-          "id": "stairs-4",
-          "type": "stairwell",
-          "label": "Cầu thang",
-          "stairwell": "main",
-          "laneZ": 4.6,
-          "position": [
-            8,
-            0,
-            0
-          ],
-          "size": [
-            2.6,
-            2.8,
-            5.2
-          ],
-          "edges": {
-            "front": "open",
-            "back": "wall",
-            "left": "wall",
-            "right": "wall"
-          },
-          "windows": [
-            {
-              "side": "back",
-              "at": 1.3,
-              "width": 0.8,
-              "sill": 1.4,
-              "height": 0.9,
-              "style": "vent"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                1.3,
-                2.5,
-                4.4
-              ],
-              "color": "#ffe0b0",
-              "intensity": 2.5,
-              "distance": 5
-            }
-          ]
-        },
-        {
-          "id": "hall-4",
-          "type": "corridor",
-          "label": "Hành lang tầng 4",
-          "laneZ": 0.8,
-          "position": [
-            0,
-            0,
-            5.2
-          ],
-          "size": [
-            17.8,
-            2.8,
-            1.6
-          ],
-          "edges": {
-            "front": "railing",
-            "left": "railing",
-            "right": "railing"
-          },
-          "wallTint": "#dfd0ae",
-          "objects": [
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                5.95,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                6.1,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                4.15,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                14.349999999999998,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                14.499999999999998,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                12.549999999999999,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:potted-plant",
-              "position": [
-                13.999999999999998,
-                0,
-                1.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                16.95,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                17.1,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                15.15,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                3.2,
-                0,
-                1.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                14.4,
-                0,
-                1.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:pipe",
-              "position": [
-                7.9,
-                0,
-                0.1
-              ],
-              "interactive": false
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                4.5,
-                2.5,
-                0.8
-              ],
-              "color": "#ffd8a0",
-              "intensity": 2.6,
-              "distance": 5
-            },
-            {
-              "position": [
-                13.4,
-                2.5,
-                0.8
-              ],
-              "color": "#ffd8a0",
-              "intensity": 2.6,
-              "distance": 5
-            }
-          ]
-        }
-      ],
-      "units": [
-        {
-          "id": "apt-401",
-          "template": "family",
-          "x": -1.2,
-          "entranceTo": "hall-4",
-          "profile": "plant-enthusiast"
-        },
-        {
-          "id": "apt-403",
-          "template": "home-office",
-          "x": 10.6,
-          "entranceTo": "hall-4",
-          "profile": "programmer-gamer"
-        },
-        {
-          "id": "apt-404",
-          "template": "special",
-          "x": 14.2,
-          "label": "Phòng 404",
-          "entranceTo": "hall-4",
-          "profile": "vintage-collector"
-        }
-      ]
-    },
-    {
-      "id": "floor-5",
-      "name": "Tầng 5",
-      "elevation": 12.4,
-      "height": 3,
-      "slab": 0.2,
-      "rooms": [
-        {
-          "id": "stairs-5",
-          "type": "stairwell",
-          "label": "Cầu thang",
-          "stairwell": "main",
-          "laneZ": 4.6,
-          "position": [
-            8,
-            0,
-            0
-          ],
-          "size": [
-            2.6,
-            2.8,
-            5.2
-          ],
-          "edges": {
-            "front": "open",
-            "back": "wall",
-            "left": "wall",
-            "right": "wall"
-          },
-          "windows": [
-            {
-              "side": "back",
-              "at": 1.3,
-              "width": 0.8,
-              "sill": 1.4,
-              "height": 0.9,
-              "style": "vent"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                1.3,
-                2.5,
-                4.4
-              ],
-              "color": "#ffe0b0",
-              "intensity": 2.5,
-              "distance": 5
-            }
-          ]
-        },
-        {
-          "id": "hall-5",
-          "type": "corridor",
-          "label": "Hành lang tầng 5",
-          "laneZ": 0.8,
-          "position": [
-            0,
-            0,
-            5.2
-          ],
-          "size": [
-            17.8,
-            2.8,
-            1.6
-          ],
-          "edges": {
-            "front": "railing",
-            "left": "railing",
-            "right": "railing"
-          },
-          "wallTint": "#dfd0ae",
-          "objects": [
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                4.15,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                4.300000000000001,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                2.35,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                8.15,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                8.3,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                6.3500000000000005,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:potted-plant",
-              "position": [
-                7.8,
-                0,
-                1.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:shoe-rack",
-              "position": [
-                15.149999999999999,
-                0,
-                0.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:ac-unit",
-              "position": [
-                15.299999999999999,
-                2.2,
-                0.18
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:meter-box",
-              "position": [
-                13.35,
-                1.5,
-                0.12
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                3.2,
-                0,
-                1.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                14.4,
-                0,
-                1.5
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:pipe",
-              "position": [
-                7.9,
-                0,
-                0.1
-              ],
-              "interactive": false
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                4.5,
-                2.5,
-                0.8
-              ],
-              "color": "#ffd8a0",
-              "intensity": 2.6,
-              "distance": 5
-            },
-            {
-              "position": [
-                13.4,
-                2.5,
-                0.8
-              ],
-              "color": "#ffd8a0",
-              "intensity": 2.6,
-              "distance": 5
-            }
-          ]
-        }
-      ],
-      "units": [
-        {
-          "id": "apt-501",
-          "template": "penthouse",
-          "x": 0,
-          "entranceTo": "hall-5",
-          "profile": "modern-minimalist"
-        },
-        {
-          "id": "apt-502",
-          "template": "studio",
-          "x": 4,
-          "entranceTo": "hall-5",
-          "profile": "cozy-scandinavian"
-        },
-        {
-          "id": "apt-503",
-          "template": "one-bed",
-          "x": 10.6,
-          "entranceTo": "hall-5",
-          "profile": "young-professional"
-        }
-      ]
-    },
-    {
-      "id": "roof",
-      "name": "Sân thượng",
-      "elevation": 15.4,
-      "height": 2.6,
-      "slab": 0.2,
-      "kind": "rooftop",
-      "rooms": [
-        {
-          "id": "stairs-roof",
-          "type": "stairwell",
-          "label": "Tum cầu thang",
-          "stairwell": "main",
-          "laneZ": 4.6,
-          "position": [
-            8,
-            0,
-            0
-          ],
-          "size": [
-            2.6,
-            2.4,
-            5.2
-          ],
-          "edges": {
-            "front": "wall",
-            "back": "wall",
-            "left": "wall",
-            "right": "wall"
-          },
-          "windows": [
-            {
-              "side": "back",
-              "at": 1.3,
-              "width": 0.8,
-              "sill": 1.4,
-              "height": 0.9,
-              "style": "vent"
-            }
-          ],
-          "lights": [
-            {
-              "position": [
-                1.3,
-                2.5,
-                4.4
-              ],
-              "color": "#ffe0b0",
-              "intensity": 2.5,
-              "distance": 5
-            }
-          ],
-          "wallTint": "#d8ccb0",
-          "signs": [
-            {
-              "text": "ROOM404",
-              "position": [
-                1.3,
-                2.05,
-                5.33
-              ],
-              "width": 1.6,
-              "color": "#ff5a4f",
-              "flicker": true
-            }
-          ]
-        },
-        {
-          "id": "terrace",
-          "type": "rooftop",
-          "label": "Sân thượng",
-          "laneZ": 5.8,
-          "position": [
-            0,
-            0,
-            0
-          ],
-          "size": [
-            8,
-            2.4,
-            6.8
-          ],
-          "edges": {
-            "front": "parapet",
-            "back": "parapet",
-            "left": "parapet",
-            "right": "open"
-          },
-          "objects": [
-            {
-              "assetId": "proc:corrugated-shelter",
-              "position": [
-                2,
-                0,
-                1.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-rack",
-              "position": [
-                2,
-                0,
-                1.2
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:planter-veg",
-              "position": [
-                4.6,
-                0,
-                0.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:planter-veg",
-              "position": [
-                5.7,
-                0,
-                0.3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "furniture.kenney-furniture.bench-cushion",
-              "position": [
-                6.9,
-                0,
-                0.3
-              ]
-            },
-            {
-              "assetId": "proc:potted-plant",
-              "position": [
-                0.4,
-                0,
-                3
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:potted-plant",
-              "position": [
-                7.5,
-                0,
-                3.4
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                4,
-                0,
-                3
-              ],
-              "interactive": false
-            }
-          ],
-          "spots": [
-            {
-              "id": "view",
-              "position": [
-                4,
-                0,
-                5.8
-              ]
-            }
-          ]
-        },
-        {
-          "id": "roof-front",
-          "type": "rooftop",
-          "label": "Sân thượng",
-          "laneZ": 0.6,
-          "position": [
-            8,
-            0,
-            5.2
-          ],
-          "size": [
-            2.6,
-            2.4,
-            1.6
-          ],
-          "edges": {
-            "front": "parapet",
-            "left": "open",
-            "right": "open"
-          }
-        },
-        {
-          "id": "roof-east",
-          "type": "rooftop",
-          "label": "Sân thượng",
-          "laneZ": 5.8,
-          "position": [
-            10.6,
-            0,
-            0
-          ],
-          "size": [
-            7.2,
-            2.4,
-            6.8
-          ],
-          "edges": {
-            "front": "parapet",
-            "back": "parapet",
-            "right": "parapet",
-            "left": "open"
-          },
-          "objects": [
-            {
-              "assetId": "proc:water-tank",
-              "position": [
-                1.2,
-                0,
-                1
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:water-tank",
-              "position": [
-                2.6,
-                0,
-                1
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:roof-vent",
-              "position": [
-                5.4,
-                0,
-                0.8
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:pipe",
-              "position": [
-                3.6,
-                0,
-                0.6
-              ],
-              "interactive": false
-            },
-            {
-              "assetId": "proc:planter-veg",
-              "position": [
-                6.3,
-                0,
-                2.4
-              ],
-              "interactive": false,
-              "rotation": [
-                0,
-                1.5707963267948966,
-                0
-              ]
-            },
-            {
-              "assetId": "proc:laundry-line",
-              "position": [
-                3.6,
-                0,
-                3.4
-              ],
-              "interactive": false
-            }
-          ]
-        }
-      ],
-      "doors": [
-        {
-          "id": "roof-door",
-          "between": [
-            "stairs-roof",
-            "roof-front"
-          ],
-          "at": 9.3,
-          "style": "metal"
-        }
-      ]
-    }
-  ],
-  "exterior": {
-    "ground": {
-      "size": [
-        220,
-        70
-      ],
-      "color": "#7a8067"
-    },
-    "street": {
-      "courtyard": 5.2,
-      "sidewalk": 2.4,
-      "road": 7.2
-    },
-    "objects": [
-      {
-        "assetId": "proc:scooter",
-        "position": [
-          1.2,
-          0,
-          8.6
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.2,
-          0
-        ]
-      },
-      {
-        "assetId": "proc:scooter",
-        "position": [
-          2.2,
-          0,
-          8.7
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.15,
-          0
-        ]
-      },
-      {
-        "assetId": "proc:scooter",
-        "position": [
-          3.2,
-          0,
-          8.5
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.25,
-          0
-        ]
-      },
-      {
-        "assetId": "proc:bicycle",
-        "position": [
-          4.3,
-          0,
-          8.6
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.1,
-          0
-        ]
-      },
-      {
-        "assetId": "proc:scooter",
-        "position": [
-          14.6,
-          0,
-          8.6
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          -0.2,
-          0
-        ]
-      },
-      {
-        "assetId": "proc:scooter",
-        "position": [
-          15.7,
-          0,
-          8.7
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          -0.1,
-          0
-        ]
-      },
-      {
-        "assetId": "proc:street-tree",
-        "position": [
-          -3,
-          0,
-          11.4
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "proc:street-tree",
-        "position": [
-          20.8,
-          0,
-          11.4
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "proc:street-stall",
-        "position": [
-          12.4,
-          0,
-          11.8
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "proc:plastic-stool",
-        "position": [
-          11.6,
-          0,
-          12.7
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "proc:plastic-stool",
-        "position": [
-          12.6,
-          0,
-          12.8
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "environment.kenney-roads.light-square",
-        "position": [
-          -1.6,
-          0,
-          12
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "environment.kenney-roads.light-square",
-        "position": [
-          19.4,
-          0,
-          12
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "vehicles.vn-props.vn-motorbike",
-        "position": [
-          5.5,
-          0,
-          8.4
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          3.14159,
-          0
-        ]
-      },
-      {
-        "assetId": "vehicles.vn-props.vn-motorbike",
-        "position": [
-          7,
-          0,
-          8.4
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          3.14159,
-          0
-        ]
-      },
-      {
-        "assetId": "vehicles.vn-props.vn-motorbike",
-        "position": [
-          8.6,
-          0,
-          8.4
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          2.97,
-          0
-        ]
-      },
-      {
-        "assetId": "vehicles.vn-props.vn-motorbike",
-        "position": [
-          10.2,
-          0,
-          8.4
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          3.28,
-          0
-        ]
-      },
-      {
-        "assetId": "props.vn-props.vn-utility-pole",
-        "position": [
-          -3.5,
-          0,
-          11.2
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "props.vn-props.vn-utility-pole",
-        "position": [
-          21.5,
-          0,
-          11.2
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "proc:street-stall",
-        "position": [
-          0.8,
-          0,
-          11.8
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "props.vn-props.vn-parasol",
-        "position": [
-          0.8,
-          0,
-          12.3
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.5,
-          0
-        ]
-      },
-      {
-        "assetId": "furniture.vn-props.vn-plastic-stool",
-        "position": [
-          -0.3,
-          0,
-          12.9
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.3,
-          0
-        ]
-      },
-      {
-        "assetId": "furniture.vn-props.vn-plastic-stool",
-        "position": [
-          0.8,
-          0,
-          13.1
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          -0.2,
-          0
-        ]
-      },
-      {
-        "assetId": "furniture.vn-props.vn-plastic-stool",
-        "position": [
-          1.9,
-          0,
-          12.8
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.6,
-          0
-        ]
-      },
-      {
-        "assetId": "props.kenney-food.banana",
-        "position": [
-          0.2,
-          0.94,
-          11.8
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "props.kenney-food.apple",
-        "position": [
-          0.8,
-          0.94,
-          11.9
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "props.kenney-food.carton",
-        "position": [
-          1.3,
-          0.94,
-          11.7
-        ],
-        "interactive": false,
-        "scale": [
-          0.6,
-          0.6,
-          0.6
-        ]
-      },
-      {
-        "assetId": "props.vn-props.vn-parasol",
-        "position": [
-          12.4,
-          0,
-          12
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.3,
-          0
-        ]
-      },
-      {
-        "assetId": "furniture.vn-props.vn-plastic-stool",
-        "position": [
-          10.8,
-          0,
-          12.9
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.4,
-          0
-        ]
-      },
-      {
-        "assetId": "furniture.vn-props.vn-plastic-stool",
-        "position": [
-          13.8,
-          0,
-          13
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          -0.4,
-          0
-        ]
-      },
-      {
-        "assetId": "furniture.vn-props.vn-plastic-chair",
-        "position": [
-          11.4,
-          0,
-          13.3
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.5,
-          0
-        ]
-      },
-      {
-        "assetId": "props.kenney-food.bowl-broth",
-        "position": [
-          11.9,
-          0.94,
-          11.7
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "props.kenney-food.bowl-soup",
-        "position": [
-          12.6,
-          0.94,
-          11.9
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "props.kenney-food.bottle-ketchup",
-        "position": [
-          13,
-          0.94,
-          11.6
-        ],
-        "interactive": false,
-        "scale": [
-          0.7,
-          0.7,
-          0.7
-        ]
-      },
-      {
-        "assetId": "props.kenney-food.bottle-oil",
-        "position": [
-          13.2,
-          0.94,
-          11.8
-        ],
-        "interactive": false,
-        "scale": [
-          0.7,
-          0.7,
-          0.7
-        ]
-      },
-      {
-        "assetId": "environment.kenney-nature.tree-palm-short",
-        "position": [
-          -1.5,
-          0,
-          10.5
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          0.8,
-          0
-        ]
-      },
-      {
-        "assetId": "environment.kenney-nature.tree-palm",
-        "position": [
-          21.5,
-          0,
-          10.8
-        ],
-        "interactive": false,
-        "rotation": [
-          0,
-          2.2,
-          0
-        ]
-      },
-      {
-        "assetId": "architecture.kenney-commercial.building-f",
-        "position": [
-          -9,
-          0,
-          2
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "architecture.kenney-commercial.building-a",
-        "position": [
-          -5.1,
-          0,
-          2
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "architecture.kenney-commercial.detail-awning-wide",
-        "position": [
-          -5.1,
-          1.8,
-          3.88
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "architecture.kenney-commercial.building-b",
-        "position": [
-          21.5,
-          0,
-          2
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "architecture.kenney-commercial.building-g",
-        "position": [
-          25.8,
-          0,
-          2
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "architecture.kenney-commercial.detail-awning-wide",
-        "position": [
-          21.5,
-          1.8,
-          3.88
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "vehicles.kenney-cars.sedan",
-        "position": [
-          7.5,
-          0,
-          14.2
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "vehicles.kenney-cars.taxi",
-        "position": [
-          14.5,
-          0,
-          14.2
-        ],
-        "interactive": false
-      },
-      {
-        "assetId": "animals.vuena-animals.animal-cat",
-        "position": [
-          0.8,
-          0,
-          6.2
-        ],
-        "rotation": [
-          0,
-          2.8,
-          0
-        ],
-        "animation": "sit",
-        "interactive": false,
-        "label": "Mèo lười"
-      },
-      {
-        "assetId": "animals.vuena-animals.animal-cat",
-        "position": [
-          -1.2,
-          0,
-          9.4
-        ],
-        "rotation": [
-          0,
-          1.1,
-          0
-        ],
-        "animation": "idle",
-        "interactive": false,
-        "label": "Mèo hoang"
-      }
-    ],
-    "lights": [
-      {
-        "position": [
-          -1.6,
-          4.4,
-          12
-        ],
-        "color": "#ffc27a",
-        "intensity": 7,
-        "distance": 10
-      },
-      {
-        "position": [
-          19.4,
-          4.4,
-          12
-        ],
-        "color": "#ffc27a",
-        "intensity": 7,
-        "distance": 10
-      },
-      {
-        "position": [
-          0.8,
-          2.2,
-          12.5
-        ],
-        "color": "#ffc27a",
-        "intensity": 5,
-        "distance": 8
-      },
-      {
-        "position": [
-          12.4,
-          2.2,
-          12.5
-        ],
-        "color": "#ffb870",
-        "intensity": 5,
-        "distance": 8
-      }
-    ],
-    "neighbors": [
-      {
-        "position": [
-          -14,
-          0,
-          -4
-        ],
-        "size": [
-          10,
-          9.6,
-          8
-        ],
-        "floors": 3,
-        "color": "#d8cbb8"
-      },
-      {
-        "position": [
-          30,
-          0,
-          -4
-        ],
-        "size": [
-          11,
-          12,
-          8
-        ],
-        "floors": 4,
-        "color": "#c4cdd4"
-      },
-      {
-        "position": [
-          -4,
-          0,
-          -34
-        ],
-        "size": [
-          12,
-          9.2,
-          8
-        ],
-        "floors": 3,
-        "color": "#d4beb0"
-      },
-      {
-        "position": [
-          14,
-          0,
-          -36
-        ],
-        "size": [
-          10,
-          11.5,
-          8
-        ],
-        "floors": 4,
-        "color": "#c6cfc4"
-      },
-      {
-        "position": [
-          28,
-          0,
-          -33
-        ],
-        "size": [
-          11,
-          8.8,
-          8
-        ],
-        "floors": 3,
-        "color": "#d9d0be"
-      }
-    ],
-    "spots": [
-      {
-        "id": "street-door",
-        "position": [
-          9.3,
-          0,
-          7.6
-        ],
-        "links": [
-          "porch"
-        ]
-      },
-      {
-        "id": "courtyard",
-        "position": [
-          9.3,
-          0,
-          10.2
-        ],
-        "links": [
-          "street-door"
-        ]
-      },
-      {
-        "id": "sidewalk-left",
-        "position": [
-          -2.5,
-          0,
-          13
-        ],
-        "links": [
-          "courtyard"
-        ]
-      },
-      {
-        "id": "sidewalk-right",
-        "position": [
-          20,
-          0,
-          13
-        ],
-        "links": [
-          "courtyard"
-        ]
-      },
-      {
-        "id": "pho-stall",
-        "position": [
-          12.4,
-          0,
-          12.8
-        ],
-        "links": [
-          "sidewalk-right",
-          "courtyard"
-        ]
-      },
-      {
-        "id": "left-stall",
-        "position": [
-          0.8,
-          0,
-          12.8
-        ],
-        "links": [
-          "sidewalk-left",
-          "courtyard"
-        ]
-      }
-    ]
-  },
-  "entry": "ext:sidewalk-left",
-  "exits": [
-    "ext:sidewalk-left",
-    "ext:sidewalk-right"
-  ],
-  "verticalLinks": [
-    {
-      "id": "stairs:main",
-      "type": "stairs",
-      "stairwell": "main",
-      "floors": [
-        "floor-1",
-        "floor-2",
-        "floor-3",
-        "floor-4",
-        "floor-5",
-        "roof"
-      ],
-      "stairs": {}
-    }
-  ]
+  }
 }

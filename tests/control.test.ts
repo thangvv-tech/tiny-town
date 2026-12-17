@@ -19,19 +19,19 @@ const make = () => {
 describe('AI agent control', () => {
   it('ai agent walks to a public slot, uses it, and holds until commanded', () => {
     const { sim, results, run } = make();
-    const obs = sim.observe('mai')!;
+    const obs = sim.observe('co-huong')!;
     expect(obs.rooms.some((r) => r.id === 'pho')).toBe(true);
-    expect(obs.rooms.some((r) => r.id.startsWith('apt-201'))).toBe(false); // someone else's apartment
-    sim.command({ agent: 'mai', type: 'control', mode: 'ai' });
+    expect(obs.rooms.some((r) => r.id.startsWith('f2-aptA-'))).toBe(false); // someone else's apartment
+    sim.command({ agent: 'co-huong', type: 'control', mode: 'ai' });
     const seat = layout.slots.find((s) => s.roomId === 'pho' && s.action === 'sit')!;
-    expect(sim.command({ agent: 'mai', type: 'goto', target: seat.id, id: 'eat' }).ok).toBe(true);
+    expect(sim.command({ agent: 'co-huong', type: 'goto', target: seat.id, id: 'eat' }).ok).toBe(true);
     run(120);
-    expect(results).toContainEqual(expect.objectContaining({ agent: 'mai', id: 'eat', status: 'done' }));
-    const mai = sim.agents.find((a) => a.id === 'mai')!;
-    expect(mai.slot).toBe(seat.id);
+    expect(results).toContainEqual(expect.objectContaining({ agent: 'co-huong', id: 'eat', status: 'done' }));
+    const huong = sim.agents.find((a) => a.id === 'co-huong')!;
+    expect(huong.slot).toBe(seat.id);
     run(600); // routine would have moved her long ago
-    expect(mai.slot).toBe(seat.id);
-    expect(sim.observe('mai')!.here!.room.id).toBe('pho');
+    expect(huong.slot).toBe(seat.id);
+    expect(sim.observe('co-huong')!.here!.room.id).toBe('pho');
   });
 
   it('queues commands, interrupts walks, rejects bad targets without teleporting', () => {
@@ -47,9 +47,9 @@ describe('AI agent control', () => {
     expect(mine).toEqual(['a:failed', 'b:done', 'c:done']);
     const lan = sim.agents.find((a) => a.id === 'lan')!;
     const before = lan.node;
-    expect(sim.command({ agent: 'lan', type: 'goto', target: 'apt-401-bedroom' }).ok).toBe(false);
+    expect(sim.command({ agent: 'lan', type: 'goto', target: 'f4-aptA-bed' }).ok).toBe(false);
     expect(sim.command({ agent: 'lan', type: 'goto', target: 'nowhere' }).reason).toMatch(/unknown target/);
-    const privateDoor = layout.architecture!.connections.find((c) => c.id === 'apt-401:entrance')!;
+    const privateDoor = layout.architecture!.connections.find((c) => c.rooms.includes('f4-aptA-living') && c.rooms.includes('f4-hall-left'))!;
     expect(sim.command({ agent: 'lan', type: 'goto', target: privateDoor.id }).ok).toBe(false);
     expect(sim.command({ agent: 'ghost', type: 'wait', seconds: 1 }).ok).toBe(false);
     expect(() => sim.command({ agent: 'lan', type: 'fly' })).toThrow();
@@ -59,15 +59,15 @@ describe('AI agent control', () => {
 
   it('releases an occupied slot before moving within the same room', () => {
     const { sim, run } = make();
-    sim.command({ agent: 'mai', type: 'control', mode: 'ai' });
+    sim.command({ agent: 'co-huong', type: 'control', mode: 'ai' });
     const seat = layout.slots.find((s) => s.roomId === 'pho' && s.action === 'sit')!;
-    sim.command({ agent: 'mai', type: 'goto', target: seat.id });
+    sim.command({ agent: 'co-huong', type: 'goto', target: seat.id });
     run(120);
-    expect(sim.reservations.get(seat.id)).toBe('mai');
-    expect(sim.command({ agent: 'mai', type: 'goto', target: 'pho' }).ok).toBe(true);
+    expect(sim.reservations.get(seat.id)).toBe('co-huong');
+    expect(sim.command({ agent: 'co-huong', type: 'goto', target: 'pho' }).ok).toBe(true);
     run(10);
-    expect(sim.reservations.get(seat.id)).not.toBe('mai'); // mai released the slot (someone else may hold it)
-    expect(sim.agents.find((a) => a.id === 'mai')!.slot).toBeNull();
+    expect(sim.reservations.get(seat.id)).not.toBe('co-huong'); // owner released the slot (someone else may hold it)
+    expect(sim.agents.find((a) => a.id === 'co-huong')!.slot).toBeNull();
   });
 
   it('rejects unavailable activities and discards stale reservations on restore', () => {
@@ -88,13 +88,13 @@ describe('AI agent control', () => {
 
   it('runs routine activities on demand and survives snapshot round-trip', () => {
     const { sim, results, run } = make();
-    expect(sim.command({ agent: 'duc', type: 'activity', activity: 'eatOut', id: 'pho' }).ok).toBe(true);
-    sim.command({ agent: 'duc', type: 'wait', seconds: 5, queue: true, id: 'w' });
+    expect(sim.command({ agent: 'co-huong', type: 'activity', activity: 'eatOut', id: 'pho' }).ok).toBe(true);
+    sim.command({ agent: 'co-huong', type: 'wait', seconds: 5, queue: true, id: 'w' });
     const copy = make();
     copy.sim.restore(sim.snapshot());
-    expect(copy.sim.agents.find((a) => a.id === 'duc')!.queue).toHaveLength(1);
-    run(200);
-    expect(results.filter((r) => r.agent === 'duc').map((r) => r.status)).toEqual(['done', 'done']);
+    expect(copy.sim.agents.find((a) => a.id === 'co-huong')!.queue).toHaveLength(1);
+    run(120);
+    expect(results.filter((r) => r.agent === 'co-huong').map((r) => r.status)).toEqual(['done', 'done']);
     expect(commandJsonSchema()).toHaveProperty('oneOf');
   });
 });

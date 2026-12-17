@@ -36,6 +36,24 @@ describe('asset pipeline outputs', () => {
     }
   });
 
+  it('curated animal records resolve processed models, thumbnails and declared clips', () => {
+    const animals = registry().query({ category: 'animals' });
+    expect(animals.map((asset) => asset.id)).toEqual(expect.arrayContaining([
+      'animals.vuena-animals.animal-cat',
+      'animals.quaternius-ultimate.husky',
+      'animals.quaternius-ultimate.cow',
+      'animals.quaternius-ultimate.stag',
+    ]));
+    for (const animal of animals) {
+      expect(animal.model).toBeTruthy();
+      expect(existsSync(root + 'assets/' + animal.model)).toBe(true);
+      expect(existsSync(root + 'assets/' + animal.thumbnail)).toBe(true);
+      expect(animal.skeleton?.rigFamily).not.toBe('unverified');
+      expect(animal.animations.some((clip) => clip.canonical === 'idle')).toBe(true);
+      expect(animal.animations.some((clip) => clip.canonical === 'walk')).toBe(true);
+    }
+  });
+
   it('processed sizes are not larger than sources overall', () => {
     const all = registry().assets.filter((a) => a.stats);
     const before = all.reduce((n, a) => n + a.stats!.originalBytes, 0);
