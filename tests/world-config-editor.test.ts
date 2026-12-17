@@ -161,8 +161,6 @@ describe('world config editor', () => {
         type: 'elevator',
         floors: [floor.id, session.world.floors[1]!.id],
         traversal: { waitSeconds: 3, secondsPerFloor: 4 },
-        waitSeconds: 3,
-        secondsPerFloor: 4,
       }).changed,
     ).toBe(true);
     expect(session.world.buildings[0]!.rotation).toBe(30);

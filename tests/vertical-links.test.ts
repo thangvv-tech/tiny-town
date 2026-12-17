@@ -6,7 +6,7 @@ import { Simulation } from '@scene-kit/simulation-engine';
 const cfg = {
   id: 'elevator', name: 'Elevator', construction: 'procedural', laneZ: 0.5,
   module: { width: 1, wall: 'architecture.kenney-furniture.wall', window: 'architecture.kenney-furniture.wall-window', doorway: 'architecture.kenney-furniture.wall-doorway', door: 'architecture.kenney-furniture.doorway-front', floorTile: 'architecture.kenney-furniture.floor-full', slabMaterial: 'materials.polyhaven.concrete-floor-02' },
-  verticalLinks: [{ id: 'lift', type: 'elevator', shaft: [[0, 0], [1, 0], [1, 1], [0, 1]], floors: ['f1', 'f2'], doorEdge: 1, waitSeconds: 2, secondsPerFloor: 5 }],
+  verticalLinks: [{ id: 'lift', type: 'elevator', shaft: [[0, 0], [1, 0], [1, 1], [0, 1]], floors: ['f1', 'f2'], doorEdge: 1, traversal: { waitSeconds: 2, secondsPerFloor: 5 } }],
   floors: ['f1', 'f2'].map((id, i) => ({ id, elevation: i * 3, height: 3, slab: 0.2, rooms: [{ id: `room-${id}`, type: 'lobby', position: [1, 0, 0], size: [3, 2.7, 1] }], doors: [] })),
   exterior: { objects: [], lights: [], neighbors: [], spots: [], street: {} },
 };

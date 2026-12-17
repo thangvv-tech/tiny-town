@@ -695,7 +695,7 @@ export function buildWorld(input: unknown, registry: AssetRegistry, options?: { 
         nav.connect(nodes[i - 1]!, nodes[i]!, {
           kind: 'elevator',
           linkId: c.id,
-          traversal: { waitSeconds: c.waitSeconds, secondsPerFloor: c.secondsPerFloor },
+          traversal: c.traversal,
         });
       continue;
     }

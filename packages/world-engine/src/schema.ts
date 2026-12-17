@@ -195,8 +195,6 @@ export const VerticalLink = z.discriminatedUnion('type', [
     from: z.object({ room: z.string(), position: Vec3 }).optional(),
     to: z.object({ room: z.string(), position: Vec3 }).optional(),
     traversal: z.object({ waitSeconds: z.number().nonnegative().default(3), secondsPerFloor: z.number().nonnegative().default(4) }).prefault({}),
-    waitSeconds: z.number().nonnegative().default(3),
-    secondsPerFloor: z.number().nonnegative().default(4),
   }),
   z.object({
     id: z.string(),

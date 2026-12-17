@@ -174,8 +174,9 @@ function Slab({ slab, registry, sideMat, finish }: { slab: SlabBox; registry: As
   }, [slab.material, registry, sx, sz, sideMat, finish]);
   const geo = useMemo(() => {
     if (slab.polygon) {
-      const shape = new Shape(slab.polygon.map(([x, z]) => new Vector2(x - slab.min[0], z - slab.min[2])) as never);
-      for (const hole of slab.holes ?? []) shape.holes.push(new Shape(hole.map(([x, z]) => new Vector2(x - slab.min[0], z - slab.min[2])) as never));
+      const cx = (slab.min[0] + slab.max[0]) / 2, cz = (slab.min[2] + slab.max[2]) / 2;
+      const shape = new Shape(slab.polygon.map(([x, z]) => new Vector2(x - cx, z - cz)) as never);
+      for (const hole of slab.holes ?? []) shape.holes.push(new Shape(hole.map(([x, z]) => new Vector2(x - cx, z - cz)) as never));
       const g = new ExtrudeGeometry(shape, { depth: sy, bevelEnabled: false });
       g.rotateX(Math.PI / 2);
       g.translate(0, sy / 2, 0);
