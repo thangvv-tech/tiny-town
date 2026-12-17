@@ -1,7 +1,562 @@
 {
-  "version": 13,
-  "generatedAt": "2026-12-15T14:13:37.386Z",
+  "version": 15,
+  "generatedAt": "2026-12-16T01:54:20.545Z",
   "assets": [
+    {
+      "id": "animals.quaternius-ultimate.cow",
+      "version": 2,
+      "sourceId": "quaternius.ultimate-animated-animals",
+      "sourceFile": "quaternius.ultimate-animated-animals/Ultimate Animated Animals - July 2021/glTF/Cow.gltf",
+      "category": "animals",
+      "subcategory": "livestock",
+      "name": "Cow",
+      "kind": "model",
+      "model": "processed/animals/quaternius-ultimate.cow.glb",
+      "files": [],
+      "thumbnail": "thumbnails/animals.quaternius-ultimate.cow.webp",
+      "dimensions": {
+        "width": 0.694,
+        "height": 1.376,
+        "depth": 2.42
+      },
+      "bounds": {
+        "min": [
+          -0.347,
+          0,
+          -1.21
+        ],
+        "max": [
+          0.347,
+          1.376,
+          1.21
+        ]
+      },
+      "pivot": "bottom-center",
+      "tags": [
+        "animal",
+        "cow",
+        "animated",
+        "livestock"
+      ],
+      "collision": {
+        "type": "none"
+      },
+      "interactionPoints": [],
+      "sockets": [],
+      "dependencies": [],
+      "stats": {
+        "originalBytes": 3114187,
+        "bytes": 610364,
+        "triangles": 2450,
+        "vertices": 4970,
+        "materials": 7,
+        "textures": 0
+      },
+      "skeleton": {
+        "rigFamily": "quaternius-ultimate-bovine",
+        "joints": [
+          "Body",
+          "Back",
+          "Torso",
+          "Torso2",
+          "Torso3",
+          "Neck1",
+          "Neck2",
+          "Neck3",
+          "Head",
+          "FrontShoulder.L",
+          "FrontUpperLeg.L",
+          "FrontLowerLeg.L",
+          "FrontShoulder.R",
+          "FrontUpperLeg.R",
+          "FrontLowerLeg.R",
+          "BackShoulder.L",
+          "BackLeg.L",
+          "BackUpperLeg.L",
+          "BackLowerLeg.L",
+          "BackShoulder.R",
+          "BackLeg.R",
+          "BackUpperLeg.R",
+          "BackLowerLeg.R",
+          "Tail1",
+          "Tail2",
+          "Tail3",
+          "Tail4",
+          "Tail5",
+          "Tail6",
+          "Tail7",
+          "PoleTargetBack.L",
+          "PoleTarget.L",
+          "PoleTargetBack.R",
+          "PoleTarget.R",
+          "IKBackLeg.L",
+          "FFB.L",
+          "IKFrontLeg.L",
+          "FF.L",
+          "IKBackLeg.R",
+          "FFB.R",
+          "IKFrontLeg.R",
+          "FF.R"
+        ]
+      },
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 1.033,
+          "canonical": null
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 1,
+          "canonical": null
+        },
+        {
+          "name": "Death",
+          "duration": 1,
+          "canonical": null
+        },
+        {
+          "name": "Eating",
+          "duration": 6,
+          "canonical": "eat"
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.6,
+          "canonical": "run"
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.467,
+          "canonical": null
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333,
+          "canonical": "idle"
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333,
+          "canonical": null
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333,
+          "canonical": null
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667,
+          "canonical": null
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667,
+          "canonical": null
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.733,
+          "canonical": null
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167,
+          "canonical": "walk"
+        }
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 1,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
+      "processing": {
+        "status": "processed",
+        "profile": "standard",
+        "message": null
+      },
+      "provenance": {
+        "dimensions": "measured",
+        "interactionPoints": "source",
+        "tags": "source"
+      },
+      "license": {
+        "type": "CC0-1.0",
+        "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+        "attribution": null
+      }
+    },
+    {
+      "id": "animals.quaternius-ultimate.husky",
+      "version": 2,
+      "sourceId": "quaternius.ultimate-animated-animals",
+      "sourceFile": "quaternius.ultimate-animated-animals/Ultimate Animated Animals - July 2021/glTF/Husky.gltf",
+      "category": "animals",
+      "subcategory": "pets",
+      "name": "Husky",
+      "kind": "model",
+      "model": "processed/animals/quaternius-ultimate.husky.glb",
+      "files": [],
+      "thumbnail": "thumbnails/animals.quaternius-ultimate.husky.webp",
+      "dimensions": {
+        "width": 0.296,
+        "height": 0.957,
+        "depth": 1.166
+      },
+      "bounds": {
+        "min": [
+          -0.148,
+          0,
+          -0.583
+        ],
+        "max": [
+          0.148,
+          0.957,
+          0.583
+        ]
+      },
+      "pivot": "bottom-center",
+      "tags": [
+        "animal",
+        "dog",
+        "husky",
+        "animated",
+        "pet"
+      ],
+      "collision": {
+        "type": "none"
+      },
+      "interactionPoints": [],
+      "sockets": [],
+      "dependencies": [],
+      "stats": {
+        "originalBytes": 3059335,
+        "bytes": 571104,
+        "triangles": 1920,
+        "vertices": 3900,
+        "materials": 5,
+        "textures": 0
+      },
+      "skeleton": {
+        "rigFamily": "quaternius-ultimate-quadruped",
+        "joints": [
+          "Body",
+          "Back",
+          "Torso",
+          "Torso2",
+          "Torso3",
+          "Neck1",
+          "Neck2",
+          "Neck3",
+          "Head",
+          "Ear1.L",
+          "Ear2.L",
+          "Ear3.L",
+          "Ear4.L",
+          "Ear1.R",
+          "Ear2.R",
+          "Ear3.R",
+          "Ear4.R",
+          "FrontShoulder.L",
+          "FrontUpperLeg.L",
+          "FrontLowerLeg.L",
+          "FrontShoulder.R",
+          "FrontUpperLeg.R",
+          "FrontLowerLeg.R",
+          "BackShoulder.L",
+          "BackLeg.L",
+          "BackUpperLeg.L",
+          "BackLowerLeg.L",
+          "BackShoulder.R",
+          "BackLeg.R",
+          "BackUpperLeg.R",
+          "BackLowerLeg.R",
+          "Tail1",
+          "Tail2",
+          "Tail3",
+          "Tail4",
+          "Tail5",
+          "Tail6",
+          "PoleTargetBack.L",
+          "PoleTarget.L",
+          "PoleTargetBack.R",
+          "PoleTarget.R",
+          "IKBackLeg.L",
+          "FFB.L",
+          "IKFrontLeg.L",
+          "FF.L",
+          "IKBackLeg.R",
+          "FFB.R",
+          "IKFrontLeg.R",
+          "FF.R"
+        ]
+      },
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 1.2,
+          "canonical": null
+        },
+        {
+          "name": "Death",
+          "duration": 1.067,
+          "canonical": null
+        },
+        {
+          "name": "Eating",
+          "duration": 2.667,
+          "canonical": "eat"
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.567,
+          "canonical": "run"
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 0.933,
+          "canonical": null
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333,
+          "canonical": "idle"
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333,
+          "canonical": null
+        },
+        {
+          "name": "Idle_2_HeadLow",
+          "duration": 4,
+          "canonical": null
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667,
+          "canonical": null
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667,
+          "canonical": null
+        },
+        {
+          "name": "Jump_ToIdle",
+          "duration": 1.333,
+          "canonical": null
+        },
+        {
+          "name": "Walk",
+          "duration": 1.067,
+          "canonical": "walk"
+        }
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 1,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
+      "processing": {
+        "status": "processed",
+        "profile": "standard",
+        "message": null
+      },
+      "provenance": {
+        "dimensions": "measured",
+        "interactionPoints": "source",
+        "tags": "source"
+      },
+      "license": {
+        "type": "CC0-1.0",
+        "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+        "attribution": null
+      }
+    },
+    {
+      "id": "animals.quaternius-ultimate.stag",
+      "version": 2,
+      "sourceId": "quaternius.ultimate-animated-animals",
+      "sourceFile": "quaternius.ultimate-animated-animals/Ultimate Animated Animals - July 2021/glTF/Stag.gltf",
+      "category": "animals",
+      "subcategory": "wildlife",
+      "name": "Stag",
+      "kind": "model",
+      "model": "processed/animals/quaternius-ultimate.stag.glb",
+      "files": [],
+      "thumbnail": "thumbnails/animals.quaternius-ultimate.stag.webp",
+      "dimensions": {
+        "width": 0.76,
+        "height": 1.613,
+        "depth": 1.452
+      },
+      "bounds": {
+        "min": [
+          -0.38,
+          0,
+          -0.726
+        ],
+        "max": [
+          0.38,
+          1.613,
+          0.726
+        ]
+      },
+      "pivot": "bottom-center",
+      "tags": [
+        "animal",
+        "deer",
+        "stag",
+        "animated",
+        "wildlife"
+      ],
+      "collision": {
+        "type": "none"
+      },
+      "interactionPoints": [],
+      "sockets": [],
+      "dependencies": [],
+      "stats": {
+        "originalBytes": 3224724,
+        "bytes": 576860,
+        "triangles": 3670,
+        "vertices": 7438,
+        "materials": 5,
+        "textures": 0
+      },
+      "skeleton": {
+        "rigFamily": "quaternius-ultimate-deer",
+        "joints": [
+          "Body",
+          "Back",
+          "Torso",
+          "Torso2",
+          "Torso3",
+          "Neck1",
+          "Neck2",
+          "Neck3",
+          "Head",
+          "FrontShoulder.L",
+          "FrontUpperLeg.L",
+          "FrontLowerLeg.L",
+          "FrontShoulder.R",
+          "FrontUpperLeg.R",
+          "FrontLowerLeg.R",
+          "BackShoulder.L",
+          "BackLeg.L",
+          "BackUpperLeg.L",
+          "BackLowerLeg.L",
+          "BackShoulder.R",
+          "BackLeg.R",
+          "BackUpperLeg.R",
+          "BackLowerLeg.R",
+          "Tail1",
+          "Tail2",
+          "Tail3",
+          "PoleTargetBack.L",
+          "PoleTarget.L",
+          "PoleTargetBack.R",
+          "PoleTarget.R",
+          "IKBackLeg.L",
+          "FFB.L",
+          "IKFrontLeg.L",
+          "FF.L",
+          "IKBackLeg.R",
+          "FFB.R",
+          "IKFrontLeg.R",
+          "FF.R"
+        ]
+      },
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 0.8,
+          "canonical": null
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 0.8,
+          "canonical": null
+        },
+        {
+          "name": "Death",
+          "duration": 1.1,
+          "canonical": null
+        },
+        {
+          "name": "Eating",
+          "duration": 12.1,
+          "canonical": "eat"
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.533,
+          "canonical": "run"
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.4,
+          "canonical": null
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333,
+          "canonical": "idle"
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333,
+          "canonical": null
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333,
+          "canonical": null
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.467,
+          "canonical": null
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.533,
+          "canonical": null
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.533,
+          "canonical": null
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167,
+          "canonical": "walk"
+        }
+      ],
+      "validation": {
+        "errors": 0,
+        "warnings": 1,
+        "validator": "Khronos glTF-Validator 2.0.0-dev.3.10"
+      },
+      "processing": {
+        "status": "processed",
+        "profile": "standard",
+        "message": null
+      },
+      "provenance": {
+        "dimensions": "measured",
+        "interactionPoints": "source",
+        "tags": "source"
+      },
+      "license": {
+        "type": "CC0-1.0",
+        "source": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+        "attribution": null
+      }
+    },
     {
       "id": "animals.vuena-animals.animal-cat",
       "version": 5,

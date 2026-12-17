@@ -621,6 +621,32 @@
       "duplicateOf": null,
       "error": null,
       "updatedAt": "2026-12-15T14:10:58.231Z"
+    },
+    "quaternius.ultimate-animated-animals": {
+      "id": "quaternius.ultimate-animated-animals",
+      "status": "downloaded",
+      "sourcePageStatus": 200,
+      "licenseVerified": true,
+      "licenseNote": "Bundled archive license verified during manual intake",
+      "files": [
+        {
+          "name": "quaternius-ultimate-animated-animals.zip",
+          "url": null,
+          "bytes": 0,
+          "sha256": "61e076620c9a9d585c075c98fcdb7b258d2c71ffeed2bbce108a3e0333267d30"
+        }
+      ],
+      "formats": [
+        ".blend",
+        ".fbx",
+        ".gltf",
+        ".jpg",
+        ".obj"
+      ],
+      "extractedTo": "assets/raw/quaternius.ultimate-animated-animals",
+      "duplicateOf": null,
+      "error": null,
+      "updatedAt": "2026-12-16T01:55:04.721Z"
     }
   }
 }

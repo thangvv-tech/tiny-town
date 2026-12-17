@@ -25,7 +25,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 2.0,
+        "unitScale": 2,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -143,7 +143,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 1.0,
+        "unitScale": 1,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -214,7 +214,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 4.0,
+        "unitScale": 4,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -285,7 +285,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 8.0,
+        "unitScale": 8,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -341,7 +341,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 8.0,
+        "unitScale": 8,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -451,7 +451,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 3.0,
+        "unitScale": 3,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -933,7 +933,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 1.0,
+        "unitScale": 1,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -1008,7 +1008,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 4.0,
+        "unitScale": 4,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -1075,7 +1075,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 1.0,
+        "unitScale": 1,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -1156,7 +1156,7 @@
       "category": "animals",
       "role": "secondary",
       "enabled": true,
-      "notes": "Animated low-poly animals: cat, fox, owl. Full animation set (idle, walk, run, jump, eat, sit, sleep, attack, hit, death). Native GLB \u2014 no Blender required.",
+      "notes": "Animated low-poly animals: cat, fox, owl. Full animation set (idle, walk, run, jump, eat, sit, sleep, attack, hit, death). Native GLB — no Blender required.",
       "acquisition": {
         "method": "github-archive",
         "repo": "Vuena/free-low-poly-animals-cc0",
@@ -1168,7 +1168,7 @@
         "extensions": [
           ".glb"
         ],
-        "unitScale": 1.0,
+        "unitScale": 1,
         "pivot": "bottom-center",
         "rules": [
           {
@@ -1216,6 +1216,82 @@
               "animated"
             ],
             "skip": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "quaternius.ultimate-animated-animals",
+      "provider": "quaternius",
+      "name": "Ultimate Animated Animal Pack",
+      "sourcePage": "https://quaternius.com/packs/ultimateanimatedanimals.html",
+      "license": "CC0-1.0",
+      "licenseEvidence": "Pack page labels CC0; bundled License.txt states CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.",
+      "commercialUse": true,
+      "redistributionAllowed": true,
+      "attribution": null,
+      "category": "animals",
+      "role": "secondary",
+      "enabled": true,
+      "notes": "Curated animated GLTF selection only: Husky (dog), Cow, Stag (deer). Native units measured against project 2.1 m door; 0.3 converts Cow to 1.38 m shoulder-scale and keeps Husky/deer proportional to 1.3–1.5 m Kenney residents. Download served through Quaternius public Google Drive folder; original archive and bundled License.txt verified 2026-12-16. Other nine models intentionally skipped for canonical-species coverage and art-direction consistency.",
+      "acquisition": {
+        "method": "manual",
+        "expectedFile": "quaternius-ultimate-animated-animals.zip",
+        "instructions": "Download from the public Quaternius Ultimate Animated Animal Pack page Download button; place the unmodified ZIP here."
+      },
+      "import": {
+        "key": "quaternius-ultimate",
+        "root": "Ultimate Animated Animals - July 2021/glTF/",
+        "extensions": [
+          ".gltf"
+        ],
+        "unitScale": 0.3,
+        "pivot": "bottom-center",
+        "rules": [
+          {
+            "match": "^Husky$",
+            "category": "animals",
+            "subcategory": "pets",
+            "tags": [
+              "animal",
+              "dog",
+              "husky",
+              "animated",
+              "pet"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^Cow$",
+            "category": "animals",
+            "subcategory": "livestock",
+            "tags": [
+              "animal",
+              "cow",
+              "animated",
+              "livestock"
+            ],
+            "skip": false
+          },
+          {
+            "match": "^Stag$",
+            "category": "animals",
+            "subcategory": "wildlife",
+            "tags": [
+              "animal",
+              "deer",
+              "stag",
+              "animated",
+              "wildlife"
+            ],
+            "skip": false
+          },
+          {
+            "match": ".*",
+            "category": "animals",
+            "subcategory": "skip",
+            "tags": [],
+            "skip": true
           }
         ]
       }

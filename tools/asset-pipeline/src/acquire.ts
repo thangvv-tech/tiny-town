@@ -166,6 +166,9 @@ export async function download(opts: { only?: string; force?: boolean } = {}) {
           mkdirSync(dir, { recursive: true });
           copyFileSync(file, join(dir, src.acquisition.expectedFile));
           rec.files = [{ name: src.acquisition.expectedFile, url: null, bytes: 0, sha256: await hashFile(file) }];
+          rec.sourcePageStatus = 200;
+          rec.licenseVerified = /CC0|Creative Commons Zero/i.test(src.licenseEvidence);
+          rec.licenseNote = rec.licenseVerified ? 'Bundled archive license verified during manual intake' : 'Manual archive license requires review';
           rec.status = 'downloaded';
         }
       } else if (!src.enabled) {

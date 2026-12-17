@@ -6881,5 +6881,50 @@
         "pointer": "/nodes/14"
       }
     ]
+  },
+  "animals.quaternius-ultimate.cow": {
+    "id": "animals.quaternius-ultimate.cow",
+    "validator": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 1,
+    "infos": 1,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/42"
+      }
+    ]
+  },
+  "animals.quaternius-ultimate.husky": {
+    "id": "animals.quaternius-ultimate.husky",
+    "validator": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 1,
+    "infos": 1,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/49"
+      }
+    ]
+  },
+  "animals.quaternius-ultimate.stag": {
+    "id": "animals.quaternius-ultimate.stag",
+    "validator": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 1,
+    "infos": 1,
+    "messages": [
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/39"
+      }
+    ]
   }
 }

@@ -20832,5 +20832,85 @@
     "skinned": true,
     "duplicateOf": null,
     "converter": "gltf-transform"
+  },
+  "animals.quaternius-ultimate.cow": {
+    "id": "animals.quaternius-ultimate.cow",
+    "sourceId": "quaternius.ultimate-animated-animals",
+    "sourceFile": "quaternius.ultimate-animated-animals/Ultimate Animated Animals - July 2021/glTF/Cow.gltf",
+    "sourceSha256": "b04af067688d9fadf1395b4456dbf3117c2f760fb49e704ee5c8b6391fc8adb5",
+    "configHash": "ec0b3d050775f0d37db2a0e7009181cf877a8d8c40571d42278f61e7e0dc8d8c",
+    "kind": "model",
+    "category": "animals",
+    "subcategory": "livestock",
+    "tags": [
+      "animal",
+      "cow",
+      "animated",
+      "livestock"
+    ],
+    "name": "Cow",
+    "staged": [
+      "staging/animals/quaternius-ultimate.cow.glb"
+    ],
+    "originalBytes": 3114187,
+    "unitScale": 0.3,
+    "pivot": "bottom-center",
+    "skinned": true,
+    "duplicateOf": null,
+    "converter": "gltf-transform"
+  },
+  "animals.quaternius-ultimate.husky": {
+    "id": "animals.quaternius-ultimate.husky",
+    "sourceId": "quaternius.ultimate-animated-animals",
+    "sourceFile": "quaternius.ultimate-animated-animals/Ultimate Animated Animals - July 2021/glTF/Husky.gltf",
+    "sourceSha256": "0cfd85ddfcc5c07caf1bdeb296b21017b0da4c8558a92086daf4a172e0bf8d97",
+    "configHash": "ec0b3d050775f0d37db2a0e7009181cf877a8d8c40571d42278f61e7e0dc8d8c",
+    "kind": "model",
+    "category": "animals",
+    "subcategory": "pets",
+    "tags": [
+      "animal",
+      "dog",
+      "husky",
+      "animated",
+      "pet"
+    ],
+    "name": "Husky",
+    "staged": [
+      "staging/animals/quaternius-ultimate.husky.glb"
+    ],
+    "originalBytes": 3059335,
+    "unitScale": 0.3,
+    "pivot": "bottom-center",
+    "skinned": true,
+    "duplicateOf": null,
+    "converter": "gltf-transform"
+  },
+  "animals.quaternius-ultimate.stag": {
+    "id": "animals.quaternius-ultimate.stag",
+    "sourceId": "quaternius.ultimate-animated-animals",
+    "sourceFile": "quaternius.ultimate-animated-animals/Ultimate Animated Animals - July 2021/glTF/Stag.gltf",
+    "sourceSha256": "170b964909d16d1ab4d428b1d714f25016913d32481acd9c3d62923192583be6",
+    "configHash": "ec0b3d050775f0d37db2a0e7009181cf877a8d8c40571d42278f61e7e0dc8d8c",
+    "kind": "model",
+    "category": "animals",
+    "subcategory": "wildlife",
+    "tags": [
+      "animal",
+      "deer",
+      "stag",
+      "animated",
+      "wildlife"
+    ],
+    "name": "Stag",
+    "staged": [
+      "staging/animals/quaternius-ultimate.stag.glb"
+    ],
+    "originalBytes": 3224724,
+    "unitScale": 0.3,
+    "pivot": "bottom-center",
+    "skinned": true,
+    "duplicateOf": null,
+    "converter": "gltf-transform"
   }
 }

@@ -1,6 +1,6 @@
-import ktt404 from '../../../configs/worlds/ktt-404.json' with { type: 'json' };
+import worldTemplates from '../../../configs/worlds/ktt-404-templates.json' with { type: 'json' };
 
-const templates = structuredClone(ktt404.templates);
+const templates = structuredClone(worldTemplates);
 const wardrobe = templates['studio-s'].rooms.find((room) => room.key === 'main')!.objects.find((object) => object.assetId === 'proc:wood-wardrobe')!;
 wardrobe.position[0] = 0.7;
 const studioChair = templates['studio-s'].rooms.find((room) => room.key === 'main')!.objects.find((object) => object.assetId === 'furniture.kenney-furniture.chair')!;

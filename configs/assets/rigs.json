@@ -20,6 +20,21 @@
       "id": "vuena-bird",
       "reference": "processed/animals/vuena-animals.animal-owl.glb",
       "tolerance": 0.005
+    },
+    {
+      "id": "quaternius-ultimate-quadruped",
+      "reference": "processed/animals/quaternius-ultimate.husky.glb",
+      "tolerance": 0.005
+    },
+    {
+      "id": "quaternius-ultimate-bovine",
+      "reference": "processed/animals/quaternius-ultimate.cow.glb",
+      "tolerance": 0.005
+    },
+    {
+      "id": "quaternius-ultimate-deer",
+      "reference": "processed/animals/quaternius-ultimate.stag.glb",
+      "tolerance": 0.005
     }
   ]
 }

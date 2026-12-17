@@ -31105,5 +31105,394 @@
       "morphTargets": 0
     },
     "budget": null
+  },
+  "animals.quaternius-ultimate.cow": {
+    "id": "animals.quaternius-ultimate.cow",
+    "profile": "standard",
+    "inputSha256": "26c866529b861db490540cd71702653d063ae186f9592d1800b65ecd922df6fcstandard",
+    "output": "processed/animals/quaternius-ultimate.cow.glb",
+    "originalBytes": 3114187,
+    "bytes": 610364,
+    "stats": {
+      "triangles": 2450,
+      "vertices": 4970,
+      "materials": 7,
+      "textures": 0,
+      "bounds": {
+        "min": [
+          -0.347,
+          0,
+          -1.21
+        ],
+        "max": [
+          0.347,
+          1.376,
+          1.21
+        ]
+      },
+      "skins": [
+        {
+          "joints": [
+            "Body",
+            "Back",
+            "Torso",
+            "Torso2",
+            "Torso3",
+            "Neck1",
+            "Neck2",
+            "Neck3",
+            "Head",
+            "FrontShoulder.L",
+            "FrontUpperLeg.L",
+            "FrontLowerLeg.L",
+            "FrontShoulder.R",
+            "FrontUpperLeg.R",
+            "FrontLowerLeg.R",
+            "BackShoulder.L",
+            "BackLeg.L",
+            "BackUpperLeg.L",
+            "BackLowerLeg.L",
+            "BackShoulder.R",
+            "BackLeg.R",
+            "BackUpperLeg.R",
+            "BackLowerLeg.R",
+            "Tail1",
+            "Tail2",
+            "Tail3",
+            "Tail4",
+            "Tail5",
+            "Tail6",
+            "Tail7",
+            "PoleTargetBack.L",
+            "PoleTarget.L",
+            "PoleTargetBack.R",
+            "PoleTarget.R",
+            "IKBackLeg.L",
+            "FFB.L",
+            "IKFrontLeg.L",
+            "FF.L",
+            "IKBackLeg.R",
+            "FFB.R",
+            "IKFrontLeg.R",
+            "FF.R"
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 1.033
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 1
+        },
+        {
+          "name": "Death",
+          "duration": 1
+        },
+        {
+          "name": "Eating",
+          "duration": 6
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.6
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.467
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.733
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ],
+      "morphTargets": 0
+    },
+    "budget": null
+  },
+  "animals.quaternius-ultimate.husky": {
+    "id": "animals.quaternius-ultimate.husky",
+    "profile": "standard",
+    "inputSha256": "9be5dcc5df36cc393f6641941b57d1fe01ae2e7e8eed493977321fdba23e25cestandard",
+    "output": "processed/animals/quaternius-ultimate.husky.glb",
+    "originalBytes": 3059335,
+    "bytes": 571104,
+    "stats": {
+      "triangles": 1920,
+      "vertices": 3900,
+      "materials": 5,
+      "textures": 0,
+      "bounds": {
+        "min": [
+          -0.148,
+          0,
+          -0.583
+        ],
+        "max": [
+          0.148,
+          0.957,
+          0.583
+        ]
+      },
+      "skins": [
+        {
+          "joints": [
+            "Body",
+            "Back",
+            "Torso",
+            "Torso2",
+            "Torso3",
+            "Neck1",
+            "Neck2",
+            "Neck3",
+            "Head",
+            "Ear1.L",
+            "Ear2.L",
+            "Ear3.L",
+            "Ear4.L",
+            "Ear1.R",
+            "Ear2.R",
+            "Ear3.R",
+            "Ear4.R",
+            "FrontShoulder.L",
+            "FrontUpperLeg.L",
+            "FrontLowerLeg.L",
+            "FrontShoulder.R",
+            "FrontUpperLeg.R",
+            "FrontLowerLeg.R",
+            "BackShoulder.L",
+            "BackLeg.L",
+            "BackUpperLeg.L",
+            "BackLowerLeg.L",
+            "BackShoulder.R",
+            "BackLeg.R",
+            "BackUpperLeg.R",
+            "BackLowerLeg.R",
+            "Tail1",
+            "Tail2",
+            "Tail3",
+            "Tail4",
+            "Tail5",
+            "Tail6",
+            "PoleTargetBack.L",
+            "PoleTarget.L",
+            "PoleTargetBack.R",
+            "PoleTarget.R",
+            "IKBackLeg.L",
+            "FFB.L",
+            "IKFrontLeg.L",
+            "FF.L",
+            "IKBackLeg.R",
+            "FFB.R",
+            "IKFrontLeg.R",
+            "FF.R"
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 1.2
+        },
+        {
+          "name": "Death",
+          "duration": 1.067
+        },
+        {
+          "name": "Eating",
+          "duration": 2.667
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.567
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 0.933
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2_HeadLow",
+          "duration": 4
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_ToIdle",
+          "duration": 1.333
+        },
+        {
+          "name": "Walk",
+          "duration": 1.067
+        }
+      ],
+      "morphTargets": 0
+    },
+    "budget": null
+  },
+  "animals.quaternius-ultimate.stag": {
+    "id": "animals.quaternius-ultimate.stag",
+    "profile": "standard",
+    "inputSha256": "8289b7b1de39c18124e4643fc79d08ecc4ee0dcfcd2eba8a0890c1e641153b0astandard",
+    "output": "processed/animals/quaternius-ultimate.stag.glb",
+    "originalBytes": 3224724,
+    "bytes": 576860,
+    "stats": {
+      "triangles": 3670,
+      "vertices": 7438,
+      "materials": 5,
+      "textures": 0,
+      "bounds": {
+        "min": [
+          -0.38,
+          0,
+          -0.726
+        ],
+        "max": [
+          0.38,
+          1.613,
+          0.726
+        ]
+      },
+      "skins": [
+        {
+          "joints": [
+            "Body",
+            "Back",
+            "Torso",
+            "Torso2",
+            "Torso3",
+            "Neck1",
+            "Neck2",
+            "Neck3",
+            "Head",
+            "FrontShoulder.L",
+            "FrontUpperLeg.L",
+            "FrontLowerLeg.L",
+            "FrontShoulder.R",
+            "FrontUpperLeg.R",
+            "FrontLowerLeg.R",
+            "BackShoulder.L",
+            "BackLeg.L",
+            "BackUpperLeg.L",
+            "BackLowerLeg.L",
+            "BackShoulder.R",
+            "BackLeg.R",
+            "BackUpperLeg.R",
+            "BackLowerLeg.R",
+            "Tail1",
+            "Tail2",
+            "Tail3",
+            "PoleTargetBack.L",
+            "PoleTarget.L",
+            "PoleTargetBack.R",
+            "PoleTarget.R",
+            "IKBackLeg.L",
+            "FFB.L",
+            "IKFrontLeg.L",
+            "FF.L",
+            "IKBackLeg.R",
+            "FFB.R",
+            "IKFrontLeg.R",
+            "FF.R"
+          ]
+        }
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 0.8
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 0.8
+        },
+        {
+          "name": "Death",
+          "duration": 1.1
+        },
+        {
+          "name": "Eating",
+          "duration": 12.1
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.533
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.4
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.467
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.533
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.533
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ],
+      "morphTargets": 0
+    },
+    "budget": null
   }
 }
